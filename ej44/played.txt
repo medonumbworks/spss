@@ -1,0 +1,2 @@
+# Odigrani retci, jedan po retku, format: 1 2 3 4 5 | 6 7
+# (glavni 1-50 | Euro 1-12). Retci koji počinju s '#' su komentari. Prazno = nema odigranih.

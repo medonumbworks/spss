@@ -1,0 +1,11 @@
+16:23:08 N=44, pokretanja po varijanti=20, dretve=4, prag povrata=88.00 EUR
+16:26:22 stage1: 60 pokretanja, 193 s
+16:26:49 stage1 egzaktno vrednovan
+16:30:21 stageB: 20 pokretanja, 211 s
+16:32:57 stageD: 20 pokretanja, 147 s
+16:33:06 A: any 85.640099% ret 0.150787% hi 0.780795% relabel_identical=True
+16:33:07 B: any 76.920006% ret 0.242688% hi 0.665961% relabel_identical=True
+16:33:08 C: any 85.467471% ret 0.150749% hi 0.780834% relabel_identical=True
+16:33:09 D: any 84.170991% ret 0.163605% hi 0.745733% relabel_identical=True
+16:33:10 A_slobodno: any 85.585162% ret 0.150813% hi 0.780770% relabel_identical=True
+16:33:17 gotovo za 609 s; provjere: 57/57 OK

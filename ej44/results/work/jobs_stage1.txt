@@ -1,0 +1,60 @@
+mode=sa init=/home/user/spss/ej44/results/work/init_A_00.txt out=/home/user/spss/ej44/results/work/A_00.txt seed=1192150348673627234 M=60000 moves=30000 balanced=1 wa=1
+mode=sa init=/home/user/spss/ej44/results/work/init_A_01.txt out=/home/user/spss/ej44/results/work/A_01.txt seed=364483373449418434 M=60000 moves=30000 balanced=1 wa=1
+mode=sa init=/home/user/spss/ej44/results/work/init_A_02.txt out=/home/user/spss/ej44/results/work/A_02.txt seed=3239947727457955707 M=60000 moves=30000 balanced=1 wa=1
+mode=sa init=/home/user/spss/ej44/results/work/init_A_03.txt out=/home/user/spss/ej44/results/work/A_03.txt seed=1948909287475791095 M=60000 moves=30000 balanced=1 wa=1
+mode=sa init=/home/user/spss/ej44/results/work/init_A_04.txt out=/home/user/spss/ej44/results/work/A_04.txt seed=1578025428137134510 M=60000 moves=30000 balanced=1 wa=1
+mode=sa init=/home/user/spss/ej44/results/work/init_A_05.txt out=/home/user/spss/ej44/results/work/A_05.txt seed=1983283551644695228 M=60000 moves=30000 balanced=1 wa=1
+mode=sa init=/home/user/spss/ej44/results/work/init_A_06.txt out=/home/user/spss/ej44/results/work/A_06.txt seed=1029859176445818361 M=60000 moves=30000 balanced=1 wa=1
+mode=sa init=/home/user/spss/ej44/results/work/init_A_07.txt out=/home/user/spss/ej44/results/work/A_07.txt seed=21925157350069193 M=60000 moves=30000 balanced=1 wa=1
+mode=sa init=/home/user/spss/ej44/results/work/init_A_08.txt out=/home/user/spss/ej44/results/work/A_08.txt seed=1371202349416516423 M=60000 moves=30000 balanced=1 wa=1
+mode=sa init=/home/user/spss/ej44/results/work/init_A_09.txt out=/home/user/spss/ej44/results/work/A_09.txt seed=3936541702271017080 M=60000 moves=30000 balanced=1 wa=1
+mode=sa init=/home/user/spss/ej44/results/work/init_A_10.txt out=/home/user/spss/ej44/results/work/A_10.txt seed=2027625142437636284 M=60000 moves=30000 balanced=1 wa=1
+mode=sa init=/home/user/spss/ej44/results/work/init_A_11.txt out=/home/user/spss/ej44/results/work/A_11.txt seed=2414469069179204082 M=60000 moves=30000 balanced=1 wa=1
+mode=sa init=/home/user/spss/ej44/results/work/init_A_12.txt out=/home/user/spss/ej44/results/work/A_12.txt seed=2212242363319002057 M=60000 moves=30000 balanced=1 wa=1
+mode=sa init=/home/user/spss/ej44/results/work/init_A_13.txt out=/home/user/spss/ej44/results/work/A_13.txt seed=584313175405967342 M=60000 moves=30000 balanced=1 wa=1
+mode=sa init=/home/user/spss/ej44/results/work/init_A_14.txt out=/home/user/spss/ej44/results/work/A_14.txt seed=919482240394673838 M=60000 moves=30000 balanced=1 wa=1
+mode=sa init=/home/user/spss/ej44/results/work/init_A_15.txt out=/home/user/spss/ej44/results/work/A_15.txt seed=2445181462187152321 M=60000 moves=30000 balanced=1 wa=1
+mode=sa init=/home/user/spss/ej44/results/work/init_A_16.txt out=/home/user/spss/ej44/results/work/A_16.txt seed=694916070803677400 M=60000 moves=30000 balanced=1 wa=1
+mode=sa init=/home/user/spss/ej44/results/work/init_A_17.txt out=/home/user/spss/ej44/results/work/A_17.txt seed=1445371101358064623 M=60000 moves=30000 balanced=1 wa=1
+mode=sa init=/home/user/spss/ej44/results/work/init_A_18.txt out=/home/user/spss/ej44/results/work/A_18.txt seed=1538572364879690712 M=60000 moves=30000 balanced=1 wa=1
+mode=sa init=/home/user/spss/ej44/results/work/init_A_19.txt out=/home/user/spss/ej44/results/work/A_19.txt seed=3682664502862523102 M=60000 moves=30000 balanced=1 wa=1
+mode=sa init=/home/user/spss/ej44/results/work/init_A_slobodno_00.txt out=/home/user/spss/ej44/results/work/A_slobodno_00.txt seed=3361727605772842680 M=60000 moves=30000 balanced=0 wa=1
+mode=sa init=/home/user/spss/ej44/results/work/init_A_slobodno_01.txt out=/home/user/spss/ej44/results/work/A_slobodno_01.txt seed=171464018917734299 M=60000 moves=30000 balanced=0 wa=1
+mode=sa init=/home/user/spss/ej44/results/work/init_A_slobodno_02.txt out=/home/user/spss/ej44/results/work/A_slobodno_02.txt seed=4452687749628318173 M=60000 moves=30000 balanced=0 wa=1
+mode=sa init=/home/user/spss/ej44/results/work/init_A_slobodno_03.txt out=/home/user/spss/ej44/results/work/A_slobodno_03.txt seed=3575756621162645065 M=60000 moves=30000 balanced=0 wa=1
+mode=sa init=/home/user/spss/ej44/results/work/init_A_slobodno_04.txt out=/home/user/spss/ej44/results/work/A_slobodno_04.txt seed=3858661860309747423 M=60000 moves=30000 balanced=0 wa=1
+mode=sa init=/home/user/spss/ej44/results/work/init_A_slobodno_05.txt out=/home/user/spss/ej44/results/work/A_slobodno_05.txt seed=4178447566129527290 M=60000 moves=30000 balanced=0 wa=1
+mode=sa init=/home/user/spss/ej44/results/work/init_A_slobodno_06.txt out=/home/user/spss/ej44/results/work/A_slobodno_06.txt seed=586228837510510703 M=60000 moves=30000 balanced=0 wa=1
+mode=sa init=/home/user/spss/ej44/results/work/init_A_slobodno_07.txt out=/home/user/spss/ej44/results/work/A_slobodno_07.txt seed=2207428085339622859 M=60000 moves=30000 balanced=0 wa=1
+mode=sa init=/home/user/spss/ej44/results/work/init_A_slobodno_08.txt out=/home/user/spss/ej44/results/work/A_slobodno_08.txt seed=3923088887372313975 M=60000 moves=30000 balanced=0 wa=1
+mode=sa init=/home/user/spss/ej44/results/work/init_A_slobodno_09.txt out=/home/user/spss/ej44/results/work/A_slobodno_09.txt seed=879415379427593613 M=60000 moves=30000 balanced=0 wa=1
+mode=sa init=/home/user/spss/ej44/results/work/init_A_slobodno_10.txt out=/home/user/spss/ej44/results/work/A_slobodno_10.txt seed=2287287320662622424 M=60000 moves=30000 balanced=0 wa=1
+mode=sa init=/home/user/spss/ej44/results/work/init_A_slobodno_11.txt out=/home/user/spss/ej44/results/work/A_slobodno_11.txt seed=853849231782824920 M=60000 moves=30000 balanced=0 wa=1
+mode=sa init=/home/user/spss/ej44/results/work/init_A_slobodno_12.txt out=/home/user/spss/ej44/results/work/A_slobodno_12.txt seed=530919946486536535 M=60000 moves=30000 balanced=0 wa=1
+mode=sa init=/home/user/spss/ej44/results/work/init_A_slobodno_13.txt out=/home/user/spss/ej44/results/work/A_slobodno_13.txt seed=1608212497309367913 M=60000 moves=30000 balanced=0 wa=1
+mode=sa init=/home/user/spss/ej44/results/work/init_A_slobodno_14.txt out=/home/user/spss/ej44/results/work/A_slobodno_14.txt seed=4411146399249231339 M=60000 moves=30000 balanced=0 wa=1
+mode=sa init=/home/user/spss/ej44/results/work/init_A_slobodno_15.txt out=/home/user/spss/ej44/results/work/A_slobodno_15.txt seed=584875853318377264 M=60000 moves=30000 balanced=0 wa=1
+mode=sa init=/home/user/spss/ej44/results/work/init_A_slobodno_16.txt out=/home/user/spss/ej44/results/work/A_slobodno_16.txt seed=4553006234944059409 M=60000 moves=30000 balanced=0 wa=1
+mode=sa init=/home/user/spss/ej44/results/work/init_A_slobodno_17.txt out=/home/user/spss/ej44/results/work/A_slobodno_17.txt seed=1507916672598376005 M=60000 moves=30000 balanced=0 wa=1
+mode=sa init=/home/user/spss/ej44/results/work/init_A_slobodno_18.txt out=/home/user/spss/ej44/results/work/A_slobodno_18.txt seed=1900301129719951738 M=60000 moves=30000 balanced=0 wa=1
+mode=sa init=/home/user/spss/ej44/results/work/init_A_slobodno_19.txt out=/home/user/spss/ej44/results/work/A_slobodno_19.txt seed=111488580939074357 M=60000 moves=30000 balanced=0 wa=1
+mode=sa init=/home/user/spss/ej44/results/work/init_C_00.txt out=/home/user/spss/ej44/results/work/C_00.txt seed=1599730000695632611 M=60000 moves=30000 balanced=1 wa=1e-06 wh=1 thi=1 tret=0 T0=7e-10 amin=0.7535 lam=10
+mode=sa init=/home/user/spss/ej44/results/work/init_C_01.txt out=/home/user/spss/ej44/results/work/C_01.txt seed=1576056510157355492 M=60000 moves=30000 balanced=1 wa=1e-06 wh=1 thi=1 tret=0 T0=7e-10 amin=0.7535 lam=10
+mode=sa init=/home/user/spss/ej44/results/work/init_C_02.txt out=/home/user/spss/ej44/results/work/C_02.txt seed=3322633602219314342 M=60000 moves=30000 balanced=1 wa=1e-06 wh=1 thi=1 tret=0 T0=7e-10 amin=0.7535 lam=10
+mode=sa init=/home/user/spss/ej44/results/work/init_C_03.txt out=/home/user/spss/ej44/results/work/C_03.txt seed=615313252265833068 M=60000 moves=30000 balanced=1 wa=1e-06 wh=1 thi=1 tret=0 T0=7e-10 amin=0.7535 lam=10
+mode=sa init=/home/user/spss/ej44/results/work/init_C_04.txt out=/home/user/spss/ej44/results/work/C_04.txt seed=2649169686450500184 M=60000 moves=30000 balanced=1 wa=1e-06 wh=1 thi=1 tret=0 T0=7e-10 amin=0.7535 lam=10
+mode=sa init=/home/user/spss/ej44/results/work/init_C_05.txt out=/home/user/spss/ej44/results/work/C_05.txt seed=4428342015483645671 M=60000 moves=30000 balanced=1 wa=1e-06 wh=1 thi=1 tret=0 T0=7e-10 amin=0.7535 lam=10
+mode=sa init=/home/user/spss/ej44/results/work/init_C_06.txt out=/home/user/spss/ej44/results/work/C_06.txt seed=3537991830722244860 M=60000 moves=30000 balanced=1 wa=1e-06 wh=1 thi=1 tret=0 T0=7e-10 amin=0.7535 lam=10
+mode=sa init=/home/user/spss/ej44/results/work/init_C_07.txt out=/home/user/spss/ej44/results/work/C_07.txt seed=3828107721179180625 M=60000 moves=30000 balanced=1 wa=1e-06 wh=1 thi=1 tret=0 T0=7e-10 amin=0.7535 lam=10
+mode=sa init=/home/user/spss/ej44/results/work/init_C_08.txt out=/home/user/spss/ej44/results/work/C_08.txt seed=3750244578496677413 M=60000 moves=30000 balanced=1 wa=1e-06 wh=1 thi=1 tret=0 T0=7e-10 amin=0.7535 lam=10
+mode=sa init=/home/user/spss/ej44/results/work/init_C_09.txt out=/home/user/spss/ej44/results/work/C_09.txt seed=3647940864958018511 M=60000 moves=30000 balanced=1 wa=1e-06 wh=1 thi=1 tret=0 T0=7e-10 amin=0.7535 lam=10
+mode=sa init=/home/user/spss/ej44/results/work/init_C_10.txt out=/home/user/spss/ej44/results/work/C_10.txt seed=896520778519639236 M=60000 moves=30000 balanced=1 wa=1e-06 wh=1 thi=1 tret=0 T0=7e-10 amin=0.7535 lam=10
+mode=sa init=/home/user/spss/ej44/results/work/init_C_11.txt out=/home/user/spss/ej44/results/work/C_11.txt seed=309130669381668076 M=60000 moves=30000 balanced=1 wa=1e-06 wh=1 thi=1 tret=0 T0=7e-10 amin=0.7535 lam=10
+mode=sa init=/home/user/spss/ej44/results/work/init_C_12.txt out=/home/user/spss/ej44/results/work/C_12.txt seed=3316411532503986770 M=60000 moves=30000 balanced=1 wa=1e-06 wh=1 thi=1 tret=0 T0=7e-10 amin=0.7535 lam=10
+mode=sa init=/home/user/spss/ej44/results/work/init_C_13.txt out=/home/user/spss/ej44/results/work/C_13.txt seed=1854534488160337851 M=60000 moves=30000 balanced=1 wa=1e-06 wh=1 thi=1 tret=0 T0=7e-10 amin=0.7535 lam=10
+mode=sa init=/home/user/spss/ej44/results/work/init_C_14.txt out=/home/user/spss/ej44/results/work/C_14.txt seed=422972710334407084 M=60000 moves=30000 balanced=1 wa=1e-06 wh=1 thi=1 tret=0 T0=7e-10 amin=0.7535 lam=10
+mode=sa init=/home/user/spss/ej44/results/work/init_C_15.txt out=/home/user/spss/ej44/results/work/C_15.txt seed=3358958210890381263 M=60000 moves=30000 balanced=1 wa=1e-06 wh=1 thi=1 tret=0 T0=7e-10 amin=0.7535 lam=10
+mode=sa init=/home/user/spss/ej44/results/work/init_C_16.txt out=/home/user/spss/ej44/results/work/C_16.txt seed=2001151379143267669 M=60000 moves=30000 balanced=1 wa=1e-06 wh=1 thi=1 tret=0 T0=7e-10 amin=0.7535 lam=10
+mode=sa init=/home/user/spss/ej44/results/work/init_C_17.txt out=/home/user/spss/ej44/results/work/C_17.txt seed=911347643643224467 M=60000 moves=30000 balanced=1 wa=1e-06 wh=1 thi=1 tret=0 T0=7e-10 amin=0.7535 lam=10
+mode=sa init=/home/user/spss/ej44/results/work/init_C_18.txt out=/home/user/spss/ej44/results/work/C_18.txt seed=2489755537062170901 M=60000 moves=30000 balanced=1 wa=1e-06 wh=1 thi=1 tret=0 T0=7e-10 amin=0.7535 lam=10
+mode=sa init=/home/user/spss/ej44/results/work/init_C_19.txt out=/home/user/spss/ej44/results/work/C_19.txt seed=4572928975713941296 M=60000 moves=30000 balanced=1 wa=1e-06 wh=1 thi=1 tret=0 T0=7e-10 amin=0.7535 lam=10
