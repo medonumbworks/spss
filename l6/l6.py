@@ -233,22 +233,25 @@ def build_report(ctx):
                    % L.fmt_eur(ctx["stake"]))
     out.append("")
     out.append("Napomene:")
-    out.append("- P(povrat) i P(≥ PRAG_VELIKI) su procjene: iznosi su parimutuelni (ovise o broju dobitnika), "
-               "a ovdje su prosjeci iz prizes.csv (za razred 6 trenutni jackpot).")
+    if ctx["amounts"]:
+        out.append("- P(povrat) i P(≥ PRAG_VELIKI) su procjene: iznosi su parimutuelni (ovise o broju dobitnika), "
+                   "a ovdje su prosjeci iz prizes.csv (za razred 6 trenutni jackpot).")
     if ctx["amounts"] and ch["ge_stake"] < rnd["ge_stake"]:
         out.append("- P(povrat) je niži od prosjeka slučajnih skupova: manje preklapanja znači češće barem neki "
                    "dobitak, ali rjeđe više dobitaka u istom izvlačenju; očekivani povrat je isti.")
     out.append("- Sve kombinacije jednako su vjerojatne; P(6) = N/8.145.060 i očekivani povrat po euru ne ovise o "
                "metodi (provjereno točnim prebrojavanjem).")
     if max(L.max_common(combos, ctx["played"]) + [0]) <= 3 and (not pf or pf["played_maxc"] <= 3):
+        why = ("to slijedi iz pravila MAX_ZAJEDNICKIH ≤ 3, nije rezultat optimizacije" if cfg["MAX_ZAJEDNICKIH"] <= 3
+               else "bez pravila MAX_ZAJEDNICKIH to je postigla optimizacija (prvi kriterij)")
         out.append("- P(5+) i P(5+1 ili bolje) su na gornjoj granici jer nijedan par%s ne dijeli više od 3 broja "
-                   "(činjenica 4); to nije rezultat optimizacije i ne može se povećati ni jednom metodom."
-                   % (" (ni u portfelju)" if pf else ""))
+                   "(činjenica 4); %s, a više ne može ni jedna metoda." % (" (ni u portfelju)" if pf else "", why))
     out.append("- Optimizirano leksikografski: P(5+), zatim P(4+), zatim P(bilo koji); %d pokretanja SA, među jednako "
                "dobrima (razlika < 0,0001 pp) bira secrets. Sve brojke su točne (svih %s ishoda)."
                % (ctx["runs"], L.fmt_int(L.NOUT)))
-    out.append("- Trošak pravila = P(isti postupak bez pravila) − P(s pravilom)%s; vrijednosti oko 0 su unutar "
-               "šuma pretrage." % (", na portfelju (nove + uplaćene)" if ctx["union"] else ""))
+    if any(isinstance(c, dict) for c in cost.values()):
+        out.append("- Trošak pravila = P(isti postupak bez pravila) − P(s pravilom)%s; vrijednosti oko 0 su unutar "
+                   "šuma pretrage." % (", na portfelju (nove + uplaćene)" if ctx["union"] else ""))
     if ctx["union"]:
         out.append("- Uplaćene kombinacije (played.txt: %d) ulaze u pretragu kao fiksne, pa se optimizira portfelj; "
                    "prva tablica prikazuje samo nove, druga cijeli portfelj." % len(ctx["played"]))

@@ -424,6 +424,19 @@ def test_report_layout():
        "backtest portfelja", len(rep.splitlines()) <= 60 and "```" not in rep and "kombinacije.xlsx" in rep and
        "Uplaćene + nove (500)" in rep and "Portfelj: 10 / 5 / 1" in rep and "300 kombinacija" in rep,
        "%d redaka" % len(rep.splitlines()))
+    ok("bez iznosa i bez aktivnih pravila nema napomena o procjeni iznosa ni o trošku pravila",
+       "parimutuelni" not in rep and "Trošak pravila =" not in rep and "isključeno" in rep)
+    # napomena o cinjenici 4: kad su svi parovi <= 3 zajednicka, razlog ovisi o tome je li to nametnulo pravilo
+    small = dict(ctx, N=2, combos=[L.to_mask(range(1, 7)), L.to_mask(range(7, 13))], played=[L.to_mask(range(13, 19))],
+                 portfolio=dict(pf, M=1, played_maxc=0))
+    rep_free = l6.build_report(small)
+    rep_rule = l6.build_report(dict(small, cfg=dict(ctx["cfg"], MAX_ZAJEDNICKIH=3),
+                                    costs={"BEZ_SUSJEDNIH": "isključeno",
+                                           "MAX_ZAJEDNICKIH": {"any": Fraction(0), "p4": Fraction(0), "p5": Fraction(0)}}))
+    ok("činjenica 4 u izvještaju: bez pravila 'postigla optimizacija', uz MAX_ZAJEDNICKIH = 3 'slijedi iz pravila'; "
+       "trošak pravila samo kad je izračunat",
+       "to je postigla optimizacija" in rep_free and "slijedi iz pravila" not in rep_free and
+       "slijedi iz pravila MAX_ZAJEDNICKIH" in rep_rule and "Trošak pravila =" in rep_rule)
 
 
 def run_l6(d, timeout=1800):
