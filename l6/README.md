@@ -39,6 +39,18 @@ False`, `MAX_ZAJEDNICKIH = 5`, jer pravila ne podižu nijednu vjerojatnost, a ko
 ima i tablicu portfelja (samo uplaćene / uplaćene + nove / uplaćene + slučajne nove / granica).
 Nakon izvlačenja: `python3 check.py 6 16 23 28 39 40 24 --dir dodatnih300` provjeri svih 500.
 
+### Izbor N od zadanih kombinacija (`izbor.py`, `izbor100/`)
+
+`python3 izbor.py --dir izbor100 --iz dodatnih300/kombinacije.xlsx` – iz zadanih kombinacija (ovdje
+300) izdvaja N (`config.py` u `izbor100/`: N = 100) koje uz `played.txt` (200 iz 387b9b9) daju najveće
+vjerojatnosti, leksikografski 5+ → 4+ → bilo koji. Pretraga (treba `numpy`) drži točne brojače
+pokrivenosti za svih 8.145.060 izvlačenja: pohlepni početak i slučajni počeci (seedovi iz `secrets`),
+svaki dorađen zamjenama „izbaci jednu, ubaci jednu” dok ima poboljšanja; 20 pokretanja, konačne
+brojke računa C evaluator i moraju se slagati s brojačima. Usporedbe: uplaćene + slučajno izabranih N
+od kandidata, uplaćene + N novih slučajnih, samo uplaćene, uplaćene + svi kandidati, gornja granica.
+`BEZ_SUSJEDNIH` i `MAX_ZAJEDNICKIH` vrijede kao ograničenja izbora. Nakon izvlačenja:
+`python3 check.py ... --dir izbor100` (played.txt + izabranih 100).
+
 Testovi: `python3 tests.py` (nekoliko minuta). Izlazni kodovi `l6.py`: 0 gotovo, 2 treba upisati ili
 ispraviti ulaz, 3 budžet premašen, 4 C evaluator se ne može pokrenuti, 5 test ili provjera nije prošla.
 

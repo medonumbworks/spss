@@ -5,8 +5,8 @@ Pokriva: Fazu 1 (tocni brojevi jedne kombinacije, razredi, neovisna provjera eva
 Vennovim prebrojavanjem, vrijeme punog prolaza), cinjenice 1-4, Fazu 2 (pravila, i prema
 played.txt), pocetni skup (pojas koristenja), SA (samoprovjera), leksikografski izbor,
 ulaze (config/budzet/predlosci/prizes/played/history), xlsx, check.py, backtest i cijeli tok
-l6.py s privremenom konfiguracijom u privremenom direktoriju, te fetch_history.py (sinteticke
-stranice izvora).
+l6.py s privremenom konfiguracijom u privremenom direktoriju, izbor.py (nabrajanje izvlacenja, pretraga
+prema potpunom pretrazivanju, cijeli tok) te fetch_history.py (sinteticke stranice izvora).
 """
 import io
 import secrets
@@ -439,6 +439,101 @@ def test_report_layout():
        "slijedi iz pravila MAX_ZAJEDNICKIH" in rep_rule and "Trošak pravila =" in rep_rule)
 
 
+def test_izbor(binary):
+    print("\n== izbor.py: nabrajanje izvlacenja, pretraga prema potpunom pretrazivanju, cijeli tok")
+    try:
+        import numpy as np
+    except ImportError:
+        ok("izbor.py treba numpy (nije instaliran)", False)
+        return
+    import itertools
+    import izbor
+    space = izbor.build_space(np)
+    edge = izbor.colex_rank(space, np.array([L.to_mask(range(1, 7)), L.to_mask(range(40, 46))], dtype=np.uint64))
+    ok("colex rang: 1-6 -> 0, 40-45 -> 8.145.059", [int(x) for x in edge] == [0, L.NDRAWS - 1],
+       str([int(x) for x in edge]))
+    tickets = [rand_combo() for _ in range(3)]
+    sizes = {k: [len(izbor.draw_ids(space, t, k)) for t in tickets] for k in (5, 4, 3)}
+    uniq = all(len(np.unique(izbor.draw_ids(space, t, k))) == len(izbor.draw_ids(space, t, k))
+               for t in tickets for k in (3, 4, 5))
+    ok("po kombinaciji: 235 izvlacenja s 5+, 11.350 s 4+, 194.130 s 3+, bez ponavljanja",
+       sizes == {5: [235] * 3, 4: [11_350] * 3, 3: [194_130] * 3} and uniq)
+    st = L.eval_sets(binary, [tickets], detail=False)[0]
+    un = {k: len(np.unique(np.concatenate([izbor.draw_ids(space, t, k) for t in tickets]))) for k in (5, 4, 3)}
+    ok("unija nabrojanih izvlacenja = C evaluator (5+, 4+, bilo koji) za 3 slucajne kombinacije",
+       (un[5] * L.NBON, un[4] * L.NBON, un[3] * L.NBON) == (st["p5"], st["p4"], st["any"]))
+
+    def brute(played, cands, n, maxc):
+        subs = [s for s in itertools.combinations(range(len(cands)), n)
+                if all(L.popcount(cands[a] & cands[b]) <= maxc for a, b in itertools.combinations(s, 2))]
+        ev = L.eval_sets(binary, [played + [cands[i] for i in s] for s in subs], detail=False)
+        return max(((e["p5"], e["p4"], e["any"]) for e in ev), default=None), len(subs)
+
+    def instance(maxc):
+        """9 kandidata + 2 uplacene iz malog bazena brojeva (jaka preklapanja); uz pravilo: postoji dopusten
+        izbor 4 od 9, a pravilo neke izbore iskljucuje."""
+        while True:
+            pool = RNG.sample(range(1, NN + 1), 11 if maxc == KK - 1 else 15)
+            allc = list({L.to_mask(RNG.sample(pool, KK)) for _ in range(40)})
+            played, cands = allc[:2], allc[2:11]
+            if len(cands) < 9 or any(L.popcount(c & q) > maxc for c in cands for q in played):
+                continue
+            best, nsub = brute(played, cands, 4, maxc)
+            if best is not None and (maxc == KK - 1 or nsub < comb(9, 4)):
+                return played, cands, best, nsub
+
+    for maxc in (5, 3):
+        found = []
+        for _ in range(2):
+            played, cands, best, nsub = instance(maxc)
+            conf = None
+            if maxc < KK - 1:
+                conf = np.array([[i != j and L.popcount(a & b) > maxc for j, b in enumerate(cands)]
+                                 for i, a in enumerate(cands)], dtype=np.int32)
+            runs = izbor.search(space, cands, played, 4, np.ones(len(cands), dtype=bool), conf,
+                                [L.new_seed() for _ in range(20)])
+            good = [r for r in runs if not r["fail"]]
+            evr = L.eval_sets(binary, [played + [cands[i] for i in r["sel"]] for r in good], detail=False) if good else []
+            got = max(((e["p5"], e["p4"], e["any"]) for e in evr), default=None)
+            same = all((e["p5"], e["p4"], e["any"]) == tuple(L.NBON * r[k] for k in ("V5", "V4", "V3"))
+                       for e, r in zip(evr, good))
+            legal = all(L.popcount(cands[a] & cands[b]) <= maxc for r in good
+                        for a, b in itertools.combinations(r["sel"], 2))
+            found.append(got == best and same and legal and nsub > 0)
+        ok("pretraga (izbor 4 od 9, 2 primjera, MAX_ZAJEDNICKIH = %d) = leksikografski optimum potpunog pretrazivanja; "
+           "brojaci = C evaluator; pravilo postovano" % maxc, all(found))
+
+    def run_izbor(d, src):
+        p = subprocess.run([sys.executable, str(HERE / "izbor.py"), "--dir", str(d), "--iz", str(src)],
+                           capture_output=True, text=True, timeout=1800)
+        return p.returncode, p.stdout + p.stderr
+
+    with tempfile.TemporaryDirectory() as td:
+        d = Path(td)
+        cands = L.random_set(8, [])
+        played = L.random_set(2, cands)
+        src = d / "kandidati.xlsx"
+        L.write_xlsx(src, "kombinacije", L.XLSX_HEADERS,
+                     [[i + 1] + L.from_mask(m) + [0, "NE"] for i, m in enumerate(cands)])
+        (d / "played.txt").write_text("".join(L.fmt_combo(p) + "\n" for p in played), encoding="utf-8")
+        write_cfg(d, 3, 0.5, 0.25, "BEZ_SUSJEDNIH = False\nMAX_ZAJEDNICKIH = 5\n")
+        code, out = run_izbor(d, src)
+        ok("izbor.py: budzet 3 x 0,25 > 0,50 => stop, nista nije izabrano", code == 3 and "budzet premasen" in out
+           and not (d / "kombinacije.xlsx").exists())
+        write_cfg(d, 9, 5, 0.25, "BEZ_SUSJEDNIH = False\nMAX_ZAJEDNICKIH = 5\n")
+        code, out = run_izbor(d, src)
+        ok("izbor.py: N = 9 > 8 kandidata => stop", code == 2 and "dostupno samo 8" in out)
+        write_cfg(d, 3, 0.75, 0.25, "BEZ_SUSJEDNIH = False\nMAX_ZAJEDNICKIH = 5\n")
+        t0 = time.time()
+        code, out = run_izbor(d, src)
+        rows = L.read_combinations_xlsx(d / "kombinacije.xlsx") if (d / "kombinacije.xlsx").exists() else []
+        rep = (d / "report.md").read_text(encoding="utf-8") if (d / "report.md").exists() else ""
+        ok("izbor.py: cijeli tok (3 od 8 uz 2 uplacene): izlaz 0, 3 kombinacije iz kandidata, izvjestaj",
+           code == 0 and len(rows) == 3 and set(rows) <= set(cands) and "Uplaćene + izabranih 3 (5)" in rep and
+           len(rep.splitlines()) <= 60 and "brojaci pretrage = C evaluator" in out,
+           "%.0f s" % (time.time() - t0) if code == 0 else out[-400:])
+
+
 def run_l6(d, timeout=1800):
     p = subprocess.run([sys.executable, str(HERE / "l6.py"), "--dir", str(d)], capture_output=True, text=True,
                        timeout=timeout)
@@ -634,6 +729,7 @@ def main():
     test_xlsx()
     test_backtest_fn()
     test_report_layout()
+    test_izbor(binary)
     test_fetch_history()
     test_program()
     n_ok = sum(1 for _, g in RESULTS if g)
