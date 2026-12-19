@@ -29,6 +29,16 @@ Potrebno: Python 3.8+ (samo standardna biblioteka) i gcc s OpenMP-om. C program 
 5. Nakon izvlačenja: `python3 check.py 6 16 23 28 39 40 24` (6 brojeva i dopunski; bez argumenata
    pita) – za svaku kombinaciju iz `played.txt` i `kombinacije.xlsx` ispiše pogotke, razred i dobitak.
 
+### Dodatnih 300 uz uplaćenih 200 (`dodatnih300/`)
+
+`python3 l6.py --dir dodatnih300` – ista logika, ulazi i izlazi u tom direktoriju. `played.txt` sadrži
+200 kombinacija iz `kombinacije.xlsx` (commit 387b9b9) kao već uplaćene i fiksne; novih 300 optimizira
+se kao dopuna portfelju od 500 (nijedna nova nije jednaka uplaćenoj). „Max dobitak”: `BEZ_SUSJEDNIH =
+False`, `MAX_ZAJEDNICKIH = 5`, jer pravila ne podižu nijednu vjerojatnost, a kod 200 su koštala P(4+).
+`BUDZET_EUR = 75` nije zadan nego uzet kao 300 × 0,25 (cijena i dalje nije provjerena). `report.md`
+ima i tablicu portfelja (samo uplaćene / uplaćene + nove / uplaćene + slučajne nove / granica).
+Nakon izvlačenja: `python3 check.py 6 16 23 28 39 40 24 --dir dodatnih300` provjeri svih 500.
+
 Testovi: `python3 tests.py` (nekoliko minuta). Izlazni kodovi `l6.py`: 0 gotovo, 2 treba upisati ili
 ispraviti ulaz, 3 budžet premašen, 4 C evaluator se ne može pokrenuti, 5 test ili provjera nije prošla.
 

@@ -25,6 +25,7 @@ CRIT = [("any", "P(bilo koji dobitak)"), ("p4", "P(4+)"), ("p5", "P(5+)"), ("p51
         ("p6", "P(6)")]
 KEYS = tuple(k for k, _ in CRIT)
 MAXC_FREE = L.KK - 1          # 5 = pravilo ne ogranicava (iste kombinacije su ionako zabranjene)
+LIST_MAX = 200                # report.md navodi kombinacije do ovog N (inace samo kombinacije.xlsx): jedna stranica
 
 
 def say(*a):
@@ -171,12 +172,16 @@ def build_report(ctx):
                % (ctx["when"], L.fmt_eur(ctx["stake"]), n, L.fmt_eur(cfg["CIJENA"]), L.fmt_eur(cfg["BUDZET_EUR"]),
                   cfg["BEZ_SUSJEDNIH"], cfg["MAX_ZAJEDNICKIH"], len(ctx["played"])))
     out.append("")
-    cols = 1 if n <= 15 else 2 if n <= 40 else 3 if n <= 90 else 4 if n <= 160 else 5
-    out.append("```text")
-    cells = ["%3d) %s" % (i + 1, L.fmt_combo(m)) for i, m in enumerate(combos)]
-    for r in range(0, len(cells), cols):
-        out.append("  ".join(cells[r:r + cols]))
-    out.append("```")
+    if n <= LIST_MAX:
+        cols = 1 if n <= 15 else 2 if n <= 40 else 3 if n <= 90 else 4 if n <= 160 else 5
+        out.append("```text")
+        cells = ["%3d) %s" % (i + 1, L.fmt_combo(m)) for i, m in enumerate(combos)]
+        for r in range(0, len(cells), cols):
+            out.append("  ".join(cells[r:r + cols]))
+        out.append("```")
+    else:
+        out.append("Svih %d kombinacija je u `kombinacije.xlsx` (list „kombinacije”); izvještaj ih ne ponavlja da "
+                   "ostane na jednoj stranici." % n)
     out.append("")
     ch, rnd, bnd, cost = ctx["chosen_stats"], ctx["rand_avg"], ctx["bounds"], ctx["costs"]
     out.append("| Kriterij | Skup | Prosjek 20 slučajnih | Gornja granica | Trošak BEZ_SUSJEDNIH | Trošak MAX_ZAJEDNICKIH |")
@@ -200,6 +205,23 @@ def build_report(ctx):
     else:
         out.append("| P(povrat), P(≥ PRAG_VELIKI) | nije izračunato: prizes.csv nema iznose | – | – | – | – |")
     out.append("")
+    pf = ctx.get("portfolio")
+    if pf:
+        m_pl = pf["M"]
+        out.append("Portfelj = uplaćene (played.txt: %d) + nove (%d) = %d kombinacija:" % (m_pl, n, m_pl + n))
+        out.append("")
+        out.append("| Kriterij | Samo uplaćene (%d) | Uplaćene + nove (%d) | Uplaćene + %d slučajnih (prosjek 20) | "
+                   "Gornja granica (%d) |" % (m_pl, m_pl + n, n, m_pl + n))
+        out.append("|---|---:|---:|---:|---:|")
+        for key, name in CRIT:
+            if key == "p6":
+                vals = [L.fmt_odds(pf["played"][key]), L.fmt_odds(pf["chosen"][key]), L.fmt_odds(pf["rand"][key]),
+                        L.fmt_odds(pf["bounds"][key])]
+            else:
+                vals = [L.fmt_pct(Fraction(pf["played"][key], L.NOUT)), L.fmt_pct(Fraction(pf["chosen"][key], L.NOUT)),
+                        L.fmt_pct(pf["rand"][key] / L.NOUT), L.fmt_pct(Fraction(pf["bounds"][key], L.NOUT))]
+            out.append("| " + " | ".join([name] + vals) + " |")
+        out.append("")
     if ctx["amounts"]:
         er = ctx["exp_return"]
         out.append("Ulog **%s** · očekivani povrat **%s** · očekivani gubitak **%s** (povrat po euru %s; jednako "
@@ -218,27 +240,31 @@ def build_report(ctx):
                    "dobitak, ali rjeđe više dobitaka u istom izvlačenju; očekivani povrat je isti.")
     out.append("- Sve kombinacije jednako su vjerojatne; P(6) = N/8.145.060 i očekivani povrat po euru ne ovise o "
                "metodi (provjereno točnim prebrojavanjem).")
-    if max(L.max_common(combos, ctx["played"]) + [0]) <= 3:
-        out.append("- P(5+) i P(5+1 ili bolje) su na gornjoj granici jer nijedan par ne dijeli više od 3 broja "
-                   "(činjenica 4); to nije rezultat optimizacije i ne može se povećati ni jednom metodom.")
+    if max(L.max_common(combos, ctx["played"]) + [0]) <= 3 and (not pf or pf["played_maxc"] <= 3):
+        out.append("- P(5+) i P(5+1 ili bolje) su na gornjoj granici jer nijedan par%s ne dijeli više od 3 broja "
+                   "(činjenica 4); to nije rezultat optimizacije i ne može se povećati ni jednom metodom."
+                   % (" (ni u portfelju)" if pf else ""))
     out.append("- Optimizirano leksikografski: P(5+), zatim P(4+), zatim P(bilo koji); %d pokretanja SA, među jednako "
                "dobrima (razlika < 0,0001 pp) bira secrets. Sve brojke su točne (svih %s ishoda)."
                % (ctx["runs"], L.fmt_int(L.NOUT)))
     out.append("- Trošak pravila = P(isti postupak bez pravila) − P(s pravilom)%s; vrijednosti oko 0 su unutar "
                "šuma pretrage." % (", na portfelju (nove + uplaćene)" if ctx["union"] else ""))
     if ctx["union"]:
-        u = ctx["union"]
         out.append("- Uplaćene kombinacije (played.txt: %d) ulaze u pretragu kao fiksne, pa se optimizira portfelj; "
-                   "tablica prikazuje samo nove. Portfelj (nove + uplaćene): P(bilo koji) %s, P(4+) %s, P(5+) %s."
-                   % (len(ctx["played"]), L.fmt_pct(Fraction(u["any"], L.NOUT)), L.fmt_pct(Fraction(u["p4"], L.NOUT)),
-                      L.fmt_pct(Fraction(u["p5"], L.NOUT))))
+                   "prva tablica prikazuje samo nove, druga cijeli portfelj." % len(ctx["played"]))
     if ctx["backtest"]:
         bt = ctx["backtest"]
-        out.append("- Backtest (history.csv, izvlačenja: %d; samo informativno): skup bi imao dobitak u %d, 4+ u %d, "
-                   "5+ u %d izvlačenja; prosjek 20 slučajnih skupova: %s / %s / %s. Prošla izvlačenja ne predviđaju "
-                   "buduća i nisu utjecala na izbor." % (bt["draws"], bt["set"]["any"], bt["set"]["p4"], bt["set"]["p5"],
-                                           L._fmt_dec(bt["rand"]["any"], 1), L._fmt_dec(bt["rand"]["p4"], 1),
-                                           L._fmt_dec(bt["rand"]["p5"], 1)))
+        out.append("- Backtest (history.csv, izvlačenja: %d; samo informativno): %s bi imao dobitak u %d, 4+ u %d, "
+                   "5+ u %d izvlačenja; prosjek 20 slučajnih: %s / %s / %s.%s Prošla izvlačenja ne predviđaju "
+                   "buduća i nisu utjecala na izbor." % (
+                       bt["draws"], "novi skup" if "portfolio" in bt else "skup", bt["set"]["any"], bt["set"]["p4"],
+                       bt["set"]["p5"], L._fmt_dec(bt["rand"]["any"], 1), L._fmt_dec(bt["rand"]["p4"], 1),
+                       L._fmt_dec(bt["rand"]["p5"], 1),
+                       (" Portfelj: %d / %d / %d (samo uplaćene: %d / %d / %d; uplaćene + slučajni: %s / %s / %s)." % (
+                           bt["portfolio"]["any"], bt["portfolio"]["p4"], bt["portfolio"]["p5"],
+                           bt["played"]["any"], bt["played"]["p4"], bt["played"]["p5"],
+                           L._fmt_dec(bt["rand_portfolio"]["any"], 1), L._fmt_dec(bt["rand_portfolio"]["p4"], 1),
+                           L._fmt_dec(bt["rand_portfolio"]["p5"], 1))) if "portfolio" in bt else ""))
     return "\n".join(out) + "\n"
 
 
@@ -379,12 +405,12 @@ def run(d):
     variants = [("BEZ_SUSJEDNIH", nosusj, (False, maxc)), ("MAX_ZAJEDNICKIH", maxc < MAXC_FREE, (nosusj, MAXC_FREE))]
     for rule, active, (ns, mc) in variants:
         if not active:
-            costs[rule] = "iskljuceno" if rule == "BEZ_SUSJEDNIH" else "ne ogranicava (%d)" % MAXC_FREE
+            costs[rule] = "isključeno" if rule == "BEZ_SUSJEDNIH" else "ne ograničava (%d)" % MAXC_FREE
             continue
         say("  trosak %s: %d pokretanja bez tog pravila..." % (rule, L.SA_RUNS))
         alt = optimize(binary, n, uniq_played, ns, mc, "bez " + rule)
         if not alt["ok"]:
-            costs[rule] = "nije izracunato"
+            costs[rule] = "nije izračunato"
             say("  bez %s: %s" % (rule, alt["why"]))
             continue
         alt_u, _, _, _ = evaluate_and_select(binary, alt, uniq_played, None, 0, 0, full=False)
@@ -415,16 +441,28 @@ def run(d):
             one = sum(single_cls[c] * amounts[c] for c in L.CLASSES)
             if st["sum"] != st["n"] * one:
                 errors.append("cinjenica 3: ocekivani povrat ovisi o izboru")
+    portfolio = None
+    mc_list = L.max_common(chosen_set, uniq_played)
     if uniq_played:
         # portfelj (nove + uplacene) prema granici (N+M)*p i prema uplacenima + slucajnim novima
         m_all = n + len(uniq_played)
         rust = L.eval_sets(binary, [uniq_played + s for s in rsets], detail=False)
+        played_only = L.eval_sets(binary, [uniq_played], detail=False)[0]
+        bounds_u = {k: min(L.NOUT, m_all * single_cnt[k]) for k in KEYS}
         for k, name in CRIT:
-            if chosen_u[k] > min(L.NOUT, m_all * single_cnt[k]):
+            if chosen_u[k] > bounds_u[k]:
                 errors.append("portfelj: %s iznad gornje granice" % name)
             if chosen_u[k] * 20 < sum(r[k] for r in rust):
                 errors.append("portfelj: %s ispod prosjeka slucajnih" % name)
-    mc_list = L.max_common(chosen_set, uniq_played)
+            if chosen_u[k] < played_only[k]:
+                errors.append("portfelj: %s manji od samih uplacenih" % name)
+        played_maxc = max(L.max_common(uniq_played, []) + [0])
+        if max(mc_list + [played_maxc]) <= 3 and (chosen_u["p5"] != bounds_u["p5"] or chosen_u["p51"] != bounds_u["p51"]):
+            errors.append("cinjenica 4: portfelj nije na gornjoj granici za 5+ / 5+1 ili bolje")
+        if chosen_u["p6"] != L.NBON * m_all:
+            errors.append("cinjenica 2: portfelj P(6) != (N+M)/8.145.060")
+        portfolio = {"M": len(uniq_played), "played": played_only, "chosen": chosen_u, "bounds": bounds_u,
+                     "rand": {k: Fraction(sum(r[k] for r in rust), 20) for k in KEYS}, "played_maxc": played_maxc}
     if max(mc_list + [0]) <= 3 and chosen_st["p51"] != n * single["p51"]:
         errors.append("cinjenica 4: P(5+1 ili bolje) nije na gornjoj granici")
     if max(mc_list + [0]) <= 3 and chosen_st["p5"] != n * single["p5"]:
@@ -439,6 +477,11 @@ def run(d):
         bt = {"draws": len(history), "set": backtest(history, chosen_set, amounts)}
         rb = [backtest(history, s, amounts) for s in rsets]
         bt["rand"] = {k: Fraction(sum(r[k] for r in rb), 20) for k in ("any", "p4", "p5", "total")}
+        if uniq_played:
+            bt["played"] = backtest(history, uniq_played, amounts)
+            bt["portfolio"] = backtest(history, uniq_played + chosen_set, amounts)
+            rbp = [backtest(history, uniq_played + s, amounts) for s in rsets]
+            bt["rand_portfolio"] = {k: Fraction(sum(r[k] for r in rbp), 20) for k in ("any", "p4", "p5", "total")}
 
     # ---------------- Faza 5: izlaz
     order = sorted(range(n), key=lambda i: L.from_mask(chosen_set[i]))
@@ -452,7 +495,7 @@ def run(d):
     ctx = {"cfg": cfg, "N": n, "combos": combos, "stake": stake, "played": uniq_played,
            "when": datetime.now().strftime("%d.%m.%Y. %H:%M"), "chosen_stats": chosen_st, "rand_avg": rand_avg,
            "bounds": bounds, "costs": costs, "amounts": amounts, "exp_return": exp_return, "union": union,
-           "backtest": bt, "runs": len(main["valid"])}
+           "backtest": bt, "runs": len(main["valid"]), "portfolio": portfolio}
     (d / "report.md").write_text(build_report(ctx), encoding="utf-8")
 
     # ---------------- sazetak
@@ -463,6 +506,14 @@ def run(d):
             % (name, L.fmt_int(chosen_st[k]), L.fmt_pct(Fraction(chosen_st[k], L.NOUT)),
                L.fmt_pct(rand_avg[k] / L.NOUT), L.fmt_pct(Fraction(bounds[k], L.NOUT))))
     say("  P(6) = %s" % L.fmt_odds(chosen_st["p6"]))
+    if portfolio:
+        say("  portfelj (uplacene %d + nove %d = %d):" % (portfolio["M"], n, portfolio["M"] + n))
+        for k, name in CRIT:
+            say("  %-22s portfelj %13s (%s)   samo uplacene %s   uplacene + slucajni %s   granica %s"
+                % (name, L.fmt_int(chosen_u[k]), L.fmt_pct(Fraction(chosen_u[k], L.NOUT)),
+                   L.fmt_pct(Fraction(portfolio["played"][k], L.NOUT)), L.fmt_pct(portfolio["rand"][k] / L.NOUT),
+                   L.fmt_pct(Fraction(portfolio["bounds"][k], L.NOUT))))
+        say("  portfelj P(6) = %s" % L.fmt_odds(chosen_u["p6"]))
     if amounts:
         say("  P(povrat >= ulog)       %s (%s)   P(>= %s) %s  [procjene, parimutuel]"
             % (L.fmt_int(chosen_st["ge_stake"]), L.fmt_pct(Fraction(chosen_st["ge_stake"], L.NOUT)),

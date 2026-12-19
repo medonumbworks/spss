@@ -398,6 +398,34 @@ def test_backtest_fn():
                                                        "total": 100_000_000 + 1_000_000 + 100_000 + 1_500 + 200})
 
 
+def test_report_layout():
+    print("\n== report.md: jedna stranica i za velik N, tablica portfelja")
+    from decimal import Decimal as D
+    n, m = 300, 200
+    st = {"any": L.NOUT - 5, "p4": 170_000_000, "p5": 4_000_000, "p51": n * 273, "p6": n * 39, "ge_stake": 0,
+          "ge_prag": 0}
+    rnd = {k: Fraction(v) for k, v in st.items()}
+    bnd = {k: min(L.NOUT, v) for k, v in st.items()}
+    played = L.random_set(m, [])
+    combos = L.random_set(n, played)
+    pf = {"M": m, "played": dict(st), "chosen": dict(st), "rand": dict(rnd), "bounds": dict(bnd), "played_maxc": 4}
+    ctx = {"cfg": {"BUDZET_EUR": D(75), "CIJENA": D("0.25"), "BEZ_SUSJEDNIH": False, "MAX_ZAJEDNICKIH": 5,
+                   "PRAG_VELIKI": D(10000)},
+           "N": n, "combos": combos, "stake": D(75), "played": played, "when": "19.12.2026. 21:00",
+           "chosen_stats": st, "rand_avg": rnd, "bounds": bnd,
+           "costs": {"BEZ_SUSJEDNIH": "isključeno", "MAX_ZAJEDNICKIH": "ne ograničava (5)"},
+           "amounts": None, "exp_return": None, "union": st,
+           "backtest": {"draws": 10, "set": {"any": 9, "p4": 3, "p5": 0}, "rand": {"any": 8, "p4": 2, "p5": 0},
+                        "played": {"any": 9, "p4": 2, "p5": 0}, "portfolio": {"any": 10, "p4": 5, "p5": 1},
+                        "rand_portfolio": {"any": 9, "p4": 4, "p5": 0}},
+           "runs": 20, "portfolio": pf}
+    rep = l6.build_report(ctx)
+    ok("report.md za N=300 uz 200 uplacenih: najvise 60 redaka, bez popisa (upucuje na xlsx), tablica portfelja, "
+       "backtest portfelja", len(rep.splitlines()) <= 60 and "```" not in rep and "kombinacije.xlsx" in rep and
+       "Uplaćene + nove (500)" in rep and "Portfelj: 10 / 5 / 1" in rep and "300 kombinacija" in rep,
+       "%d redaka" % len(rep.splitlines()))
+
+
 def run_l6(d, timeout=1800):
     p = subprocess.run([sys.executable, str(HERE / "l6.py"), "--dir", str(d)], capture_output=True, text=True,
                        timeout=timeout)
@@ -592,6 +620,7 @@ def main():
     test_inputs()
     test_xlsx()
     test_backtest_fn()
+    test_report_layout()
     test_fetch_history()
     test_program()
     n_ok = sum(1 for _, g in RESULTS if g)
