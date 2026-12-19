@@ -1,52 +1,32 @@
-# Loto 7 – 122 kombinacije za izvlačenje u subotu 19.12.2026
+# Loto 7 – 22 kombinacije za izvlačenje u subotu 19.12.2026
 
-Generirano 19.12.2026. 08:51 · ulog 122,00 EUR (budžet 122,00 EUR) · BEZ_SUSJEDNIH = False · MAX_ZAJEDNICKIH = 6 · već uplaćeno (played.txt): 0
+Generirano 19.12.2026. 09:25 · ulog 22,00 EUR (budžet 22,00 EUR) · BEZ_SUSJEDNIH = False · MAX_ZAJEDNICKIH = 6 · već uplaćeno (played.txt): 0
 
 ```text
-  1) 01 02 03 11 27 30 35     2) 01 02 04 12 13 17 23     3) 01 02 05 10 16 29 34     4) 01 02 06 18 19 22 25
-  5) 01 02 07 09 16 24 31     6) 01 03 05 15 16 19 26     7) 01 03 08 09 13 14 30     8) 01 03 10 12 21 22 23
-  9) 01 03 20 23 27 29 34    10) 01 04 05 24 30 32 33    11) 01 04 07 08 11 18 19    12) 01 04 17 25 31 32 35
- 13) 01 05 06 12 28 30 31    14) 01 05 11 17 21 22 28    15) 01 06 07 13 22 26 27    16) 01 06 14 16 20 33 35
- 17) 01 07 08 12 21 29 35    18) 01 07 14 15 23 28 32    19) 01 08 12 25 26 33 34    20) 01 09 11 17 26 32 34
- 21) 01 10 11 14 15 20 25    22) 01 10 13 19 29 31 32    23) 01 13 15 18 24 28 35    24) 01 14 17 18 21 24 27
- 25) 02 03 04 05 12 14 28    26) 02 03 05 09 20 25 32    27) 02 03 06 15 24 26 34    28) 02 03 08 18 23 31 32
- 29) 02 04 06 08 27 29 33    30) 02 04 08 16 22 26 35    31) 02 04 10 15 18 27 32    32) 02 05 22 23 26 27 33
- 33) 02 06 09 14 23 30 34    34) 02 07 08 14 25 30 31    35) 02 07 11 21 26 29 32    36) 02 07 17 27 28 34 35
- 37) 02 08 10 19 21 26 28    38) 02 10 21 24 25 33 35    39) 02 11 13 20 27 31 34    40) 02 12 19 22 24 32 34
- 41) 02 13 14 22 28 29 31    42) 02 13 16 18 19 30 33    43) 02 15 16 17 20 21 23    44) 03 04 06 11 20 22 31
- 45) 03 04 09 15 23 33 35    46) 03 04 10 19 25 30 34    47) 03 04 12 16 18 25 29    48) 03 05 06 08 11 25 35
- 49) 03 05 07 13 23 29 30    50) 03 05 10 17 27 31 33    51) 03 06 16 17 23 24 32    52) 03 06 19 21 27 28 32
- 53) 03 07 08 20 24 28 33    54) 03 07 09 12 17 22 27    55) 03 07 14 18 22 34 35    56) 03 08 13 20 21 25 26
- 57) 03 09 10 11 18 19 24    58) 03 09 15 17 21 29 31    59) 03 10 14 26 29 32 33    60) 03 12 13 24 30 31 35
- 61) 03 17 18 22 26 28 30    62) 04 05 06 09 13 19 31    63) 04 05 07 15 21 25 27    64) 04 05 08 10 13 22 24
- 65) 04 06 07 12 20 32 34    66) 04 06 07 14 24 25 29    67) 04 07 10 12 26 31 33    68) 04 08 09 21 23 24 34
- 69) 04 09 14 18 20 26 27    70) 04 11 13 16 28 32 33    71) 04 11 16 17 19 27 29    72) 04 14 15 17 22 33 34
- 73) 04 19 23 24 27 28 31    74) 04 20 21 28 29 30 35    75) 05 06 10 18 20 23 28    76) 05 06 15 22 29 32 35
- 77) 05 07 09 11 14 24 35    78) 05 07 16 17 20 30 34    79) 05 08 09 16 17 18 33    80) 05 08 14 19 27 32 34
- 81) 05 11 12 15 18 23 34    82) 05 12 17 20 24 26 29    83) 05 13 21 26 33 34 35    84) 05 16 19 21 23 25 32
- 85) 06 07 11 19 23 33 34    86) 06 07 15 18 21 30 33    87) 06 08 09 11 15 27 28    88) 06 08 13 17 18 29 34
- 89) 06 09 13 20 24 29 33    90) 06 10 11 13 17 21 30    91) 06 10 12 15 17 19 35    92) 06 14 21 23 26 31 35
- 93) 06 16 25 26 27 30 32    94) 07 08 13 15 17 24 32    95) 07 09 10 22 28 30 32    96) 07 10 14 16 19 20 22
- 97) 07 10 17 18 23 25 26    98) 07 11 12 13 19 25 28    99) 07 15 18 19 20 29 31   100) 08 09 10 20 31 34 35
-101) 08 10 12 18 20 27 30   102) 08 10 15 23 25 28 29   103) 08 11 12 14 16 17 31   104) 08 17 19 22 23 30 35
-105) 08 20 21 22 31 32 33   106) 09 11 12 19 20 21 30   107) 09 12 13 14 18 21 32   108) 09 12 16 23 26 28 29
-109) 09 13 15 16 22 25 34   110) 09 14 17 19 25 28 33   111) 09 19 25 26 27 29 35   112) 10 11 18 22 29 33 35
-113) 10 13 14 16 23 27 35   114) 11 14 24 26 28 30 34   115) 11 15 22 24 25 26 31   116) 11 16 18 20 24 32 35
-117) 11 23 25 29 30 31 33   118) 12 14 15 16 24 27 33   119) 12 20 22 25 27 28 35   120) 13 15 20 23 26 30 32
-121) 16 18 21 25 28 31 34   122) 16 21 22 24 27 29 30
+  1) 01 02 04 06 20 28 30     2) 01 02 10 25 27 31 34
+  3) 01 03 09 13 18 21 29     4) 01 04 07 11 23 34 35
+  5) 01 06 12 15 23 25 26     6) 02 03 07 08 16 19 26
+  7) 02 14 15 18 24 33 35     8) 03 04 11 14 22 25 32
+  9) 03 05 06 17 20 27 35    10) 04 05 13 15 16 22 34
+ 11) 04 10 12 17 19 21 33    12) 05 07 09 17 18 25 30
+ 13) 05 08 23 25 28 29 33    14) 05 10 11 21 24 26 28
+ 15) 06 08 09 12 24 32 34    16) 07 12 13 14 22 27 28
+ 17) 08 09 10 11 15 27 30    18) 09 19 20 22 23 24 31
+ 19) 11 12 16 18 20 29 31    20) 13 26 30 31 32 33 35
+ 21) 14 16 21 23 27 30 32    22) 15 17 19 28 29 32 34
 ```
 
 | Kriterij | Skup | Prosjek 20 slučajnih | Gornja granica | Trošak BEZ_SUSJEDNIH | Trošak MAX_ZAJEDNICKIH |
 |---|---:|---:|---:|---:|---:|
-| P(bilo koji dobitak) | 99,99998 % | 99,9946 % | 100,0000 % | iskljuceno | ne ogranicava (6) |
-| P(4+) | 96,6026 % | 89,5607 % | 100,0000 % | iskljuceno | ne ogranicava (6) |
-| P(5+) | 14,5846 % | 13,7404 % | 14,7590 % | iskljuceno | ne ogranicava (6) |
-| P(6+) | 0,35741 % | 0,35685 % | 0,35741 % | iskljuceno | ne ogranicava (6) |
-| P(6+1 ili bolje) | 0,014514 % | 0,014514 % | 0,014514 % | iskljuceno | ne ogranicava (6) |
-| P(7) | 1 : 55.119 | 1 : 55.119 | 1 : 55.119 | – | – |
+| P(bilo koji dobitak) | 87,8954 % | 82,8788 % | 100,0000 % | iskljuceno | ne ogranicava (6) |
+| P(4+) | 37,6213 % | 33,2363 % | 40,1737 % | iskljuceno | ne ogranicava (6) |
+| P(5+) | 2,6615 % | 2,6279 % | 2,6615 % | iskljuceno | ne ogranicava (6) |
+| P(6+) | 0,064451 % | 0,064448 % | 0,064451 % | iskljuceno | ne ogranicava (6) |
+| P(6+1 ili bolje) | 0,0026173 % | 0,0026173 % | 0,0026173 % | iskljuceno | ne ogranicava (6) |
+| P(7) | 1 : 305.660 | 1 : 305.660 | 1 : 305.660 | – | – |
 | P(povrat), P(≥ PRAG_VELIKI) | nije izračunato: prizes.csv nema iznose | – | – | – | – |
 
-Ulog **122,00 EUR** · očekivani povrat i gubitak: nije izračunato (prizes.csv nema iznose).
+Ulog **22,00 EUR** · očekivani povrat i gubitak: nije izračunato (prizes.csv nema iznose).
 
 Napomene:
 - P(povrat) i P(≥ PRAG_VELIKI) su procjene: iznosi su parimutuelni (ovise o broju dobitnika), a ovdje su prosjeci iz prizes.csv (za razred 7 trenutni jackpot).
@@ -54,4 +34,4 @@ Napomene:
 - P(6+) i P(6+1 ili bolje) su na gornjoj granici jer nijedan par ne dijeli više od 4 broja (činjenica 4); to nije rezultat optimizacije i ne može se povećati ni jednom metodom.
 - Optimizirano leksikografski: P(5+), zatim P(4+), zatim P(bilo koji); 20 pokretanja SA, među jednako dobrima (razlika < 0,0001 pp) bira secrets. Sve brojke su točne (svih 188.286.560 ishoda).
 - Trošak pravila = P(isti postupak bez pravila) − P(s pravilom); vrijednosti oko 0 su unutar šuma pretrage.
-- Backtest (history.csv, izvlačenja: 852; samo informativno): skup bi imao dobitak u 852, 4+ u 826, 5+ u 119 izvlačenja; prosjek 20 slučajnih skupova: 852,0 / 760,4 / 114,7. Prošla izvlačenja ne predviđaju buduća i nisu utjecala na izbor.
+- Backtest (history.csv, izvlačenja: 852; samo informativno): skup bi imao dobitak u 742, 4+ u 319, 5+ u 22 izvlačenja; prosjek 20 slučajnih skupova: 706,5 / 279,3 / 21,0. Prošla izvlačenja ne predviđaju buduća i nisu utjecala na izbor.
