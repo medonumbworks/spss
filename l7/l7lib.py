@@ -269,10 +269,10 @@ def load_played(path):
 
 
 # ----------------------------------------------------------------------------- history.csv
-def load_history(path):
-    """Prosla izvlacenja: po retku 7 brojeva i dopunski (datum ili drugi tekst se preskace).
-    Vraca (lista (maska, dopunski), broj preskocenih redaka)."""
-    draws, skipped = [], 0
+def load_history_rows(path):
+    """Prosla izvlacenja: po retku 7 brojeva i dopunski; ostale celije (npr. datum) su oznaka retka.
+    Vraca (lista (oznaka, maska, dopunski), broj preskocenih redaka)."""
+    rows, skipped = [], 0
     text = Path(path).read_text(encoding="utf-8-sig")
     delim = ";" if ";" in text.split("\n", 1)[0] else ","
     for row in csv.reader(io.StringIO(text), delimiter=delim):
@@ -289,8 +289,15 @@ def load_history(path):
         if len(set(main)) != 7 or any(not 1 <= x <= NN for x in nums) or b in main:
             skipped += 1
             continue
-        draws.append((to_mask(main), b))
-    return draws, skipped
+        label = " ".join(c for c in cells if not re.fullmatch(r"\d{1,2}", c))
+        rows.append((label, to_mask(main), b))
+    return rows, skipped
+
+
+def load_history(path):
+    """Kao load_history_rows, bez oznaka: (lista (maska, dopunski), broj preskocenih redaka)."""
+    rows, skipped = load_history_rows(path)
+    return [(m, b) for _, m, b in rows], skipped
 
 
 # ----------------------------------------------------------------------------- razredi

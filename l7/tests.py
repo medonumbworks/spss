@@ -5,7 +5,8 @@ Pokriva: Fazu 1 (tocni brojevi jedne kombinacije, razredi, neovisna provjera eva
 Vennovim prebrojavanjem, vrijeme punog prolaza), cinjenice 1-4, Fazu 2 (pravila, i prema
 played.txt), pocetni skup (pojas koristenja), SA (samoprovjera), leksikografski izbor,
 ulaze (config/budzet/predlosci/prizes/played/history), xlsx, check.py i cijeli tok l7.py
-s privremenom konfiguracijom u privremenom direktoriju.
+s privremenom konfiguracijom u privremenom direktoriju, te backtest.py i fetch_history.py
+(sinteticka izvlacenja i stranice izvora).
 """
 import io
 import itertools
@@ -466,6 +467,105 @@ def test_program():
            "nije izračunato" in rep and "P(povrat >= ulog)" not in out)
 
 
+def test_backtest(binary):
+    """history.csv s datumima, backtest.py (brojanje, ocekivanja, novac, ne mijenja kombinacije)
+    i fetch_history.py (citanje stranica izvora, odvajanje igre 7/39, izbacivanje neispravnih zapisa)."""
+    import backtest
+    import fetch_history as FH
+    with tempfile.TemporaryDirectory() as td:
+        d = Path(td)
+        (d / "history.csv").write_text(
+            "datum,b1,b2,b3,b4,b5,b6,b7,dopunski\n"
+            "2020-01-01,1,2,3,4,5,6,7,8\n"        # 7
+            "2020-01-04,1,2,3,4,5,6,9,7\n"        # 6+1 (dopunski 7 je na listicu)
+            "2020-01-08,1,2,3,4,5,6,9,10\n"       # 6
+            "2020-01-11,1,2,3,8,9,10,11,4\n"      # 3+1
+            "2020-01-15,8,9,10,11,12,13,14,1\n"   # 0+1
+            "2020-01-18,8,9,10,11,12,13,14,20\n"  # nista
+            "2020-01-22,1,2,3,4,5,6,36,8\n"       # broj 36: preskace se
+            "2020-01-25,1,2,3,4,5,6,7,7\n",       # dopunski medu izvucenima: preskace se
+            encoding="utf-8")
+        rows, skipped = L.load_history_rows(d / "history.csv")
+        plain, skipped2 = L.load_history(d / "history.csv")
+        ok("history.csv s datumom: 6 izvlacenja, 2 neispravna preskocena, oznaka = datum",
+           len(rows) == 6 and skipped == 2 and rows[0][0] == "2020-01-01" and
+           plain == [(m, b) for _, m, b in rows] and skipped2 == 2)
+        t = L.to_mask(range(1, 8))
+        r = backtest.run_backtest(rows, [t])
+        ok("backtest: razredi 7 / 6+1 / 6 / 3+1 / 0+1 tocno prebrojani",
+           [r["per_class"][c] for c in L.CLASSES] == [1, 1, 1, 0, 0, 0, 0, 1, 1] and r["any"] == 5 and
+           r["p6"] == 3 and r["p61"] == 2 and r["p7"] == 1 and r["best_in_draw"][None] == 1 and
+           r["hits"][0][1] == "2020-01-01")
+        per = backtest.class_outcomes_per_ticket()
+        single = L.eval_sets(binary, [[t]], detail=False)[0]
+        ok("backtest: ishodi po razredu za jednu kombinaciju (zbroj = C evaluator, 14.593.040)",
+           sum(per.values()) == single["any"] == 14_593_040 and per["7"] == 28 and per["6+1"] == 196 and
+           per["0+1"] == 8_288_280)
+        pay = {"2020-01-08": {c: (0, 0) for c in L.CLASSES}, "2020-01-11": {c: (5, 100) for c in L.CLASSES}}
+        pay["2020-01-08"]["6"] = (3, 150_000)
+        won, pdraws, unk = backtest.money_backtest(rows, [t], pay)
+        ok("backtest: novac po objavljenoj isplati, razred bez dobitnika ide u nepoznato",
+           won == 150_000 + 100 and pdraws == 2 and unk == [])
+        pay["2020-01-11"]["3+1"] = (0, 0)
+        ok("backtest: dobitak u razredu bez objavljenog iznosa se ne izmislja",
+           backtest.money_backtest(rows, [t], pay)[2] == [("2020-01-11", "3+1")])
+        combos = [L.to_mask([1, 3, 5, 7, 9, 11, 13]), L.to_mask([2, 4, 6, 8, 10, 12, 14])]
+        L.write_xlsx(d / "kombinacije.xlsx", "kombinacije", L.XLSX_HEADERS,
+                     [[i + 1] + L.from_mask(m) + [0, "NE"] for i, m in enumerate(combos)])
+        before = (d / "kombinacije.xlsx").read_bytes()
+        with open(d / "payouts.csv", "w", encoding="utf-8") as fh:
+            fh.write("datum,razred,dobitnika,isplata_eur\n")
+            for c in L.CLASSES:
+                fh.write("2020-01-11,%s,4,2.50\n" % c)
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            code = backtest.main(["--dir", str(d), "--random", "3"])
+        md = (d / "backtest.md").read_text(encoding="utf-8")
+        ok("backtest.py: radi, napomena da prosla izvlacenja ne predvidaju buduca, kombinacije nepromijenjene",
+           code == 0 and "Prošla izvlačenja ne predviđaju buduća" in md and "Izvlačenja: **6**" in md and
+           (d / "kombinacije.xlsx").read_bytes() == before and "Uloženo 2,00 EUR" in md)
+
+        # fetch_history: sinteticke stranice u formatu izvora
+        def li(nums, bon=None):
+            s = "".join("<li>%d" % x for x in nums)
+            return s + ('<li class="dbx"> <li>%d' % bon if bon is not None else "")
+
+        def row(day, no, nums, bon=None):
+            return ("<tr class='cy'><td class='cx'>Loto 7  &nbsp; %s  (%d) &nbsp; <a href='x'>Winners</a></tr>"
+                    "<TR><TD class='c1'><ul class='displayball'>%s</ul></tr>" % (day, no, li(nums, bon)))
+        cache = d / "cache"
+        cache.mkdir()
+        (cache / "m_2018-10.html").write_text(
+            row("06.10.2018", 80, [2, 3, 18, 21, 32, 36, 39]) + row("10.10.2018", 81, [1, 4, 16, 17, 28, 30, 31]) +
+            row("13.10.2018", 82, [1, 15, 16, 19, 24, 29, 32], 14) + row("17.10.2018", 83, [7, 13, 17], 30),
+            encoding="utf-8")
+        (cache / "m_2018-11.html").write_text(row("03.11.2018", 88, [13, 14, 15, 27, 31, 33, 35], 17),
+                                              encoding="utf-8")
+        page = ("<title>Loto 7 13.10.2018 - Croatia</title>" +
+                " ".join("Match %s %s %s €" % (c, "1.234" if c == "0+1" else "2", "1.769,30") for c in L.CLASSES))
+        (cache / "w_2018-10-13.html").write_text(page, encoding="utf-8")
+        (cache / "w_2018-11-03.html").write_text(page, encoding="utf-8")   # stranica za drugi datum
+        (cache / "m_2018-12.html").write_text(row("01.12.2018", 96, [3, 10, 12, 15, 21, 26, 34], 35),
+                                              encoding="utf-8")
+        (cache / "w_2018-12-01.html").write_text(   # prazan zapis izvora: 0 dobitnika i u razredu 0+1
+            "<title>Loto 7 01.12.2018</title>" + " ".join("Match %s 0 0,00 €" % c for c in L.CLASSES),
+            encoding="utf-8")
+        out_csv = d / "h.csv"
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            code = FH.main(["--offline", "--cache", str(cache), "--out", str(out_csv),
+                            "--payouts", str(d / "p.csv")])
+        lines = out_csv.read_text(encoding="utf-8").splitlines()
+        plines = (d / "p.csv").read_text(encoding="utf-8").splitlines()
+        ok("fetch_history: 7/39 do zadnjeg broja > 35 izostavljena (i 10.10. bez broja > 35), neispravan zapis izbacen",
+           code == 0 and lines[1:] == ["2018-10-13,1,15,16,19,24,29,32,14", "2018-11-03,13,14,15,27,31,33,35,17",
+                                       "2018-12-01,3,10,12,15,21,26,34,35"]
+           and "izbaceno 2018-10-17" in buf.getvalue(), " | ".join(lines[1:]))
+        ok("fetch_history: isplate samo sa stranice za isti datum (tisuce s tockom, decimalni zarez), prazan zapis izbacen",
+           len(plines) == 1 + 9 and "2018-10-13,0+1,1234,1769.30" in plines and
+           "bez podataka: 2 (2018-11-03, 2018-12-01)" in buf.getvalue(), buf.getvalue().splitlines()[-1])
+
+
 def main():
     t0 = time.time()
     binary = L.ensure_binary()
@@ -476,6 +576,7 @@ def main():
     test_inputs()
     test_xlsx()
     test_program()
+    test_backtest(binary)
     n_ok = sum(1 for _, g in RESULTS if g)
     print("\n" + "=" * 78)
     print("SAZETAK TESTOVA: %d/%d proslo (%.0f s)" % (n_ok, len(RESULTS), time.time() - t0))

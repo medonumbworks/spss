@@ -25,6 +25,15 @@ Homebrewa, npr. `CC=gcc-14 python3 l7.py`; na Windowsima WSL). C program se prev
 5. Nakon izvlačenja: `python3 check.py 3 8 15 21 27 30 34 11` (7 brojeva i dopunski; bez argumenata
    pita) – za svaku kombinaciju iz `played.txt` i `kombinacije.xlsx` ispiše pogotke, razred i dobitak.
 
+6. Prošla izvlačenja (samo informativno): `python3 -I fetch_history.py --payouts payouts.csv` preuzme
+   arhivu (www.lotteryextreme.com, mjesec po mjesec od 1991.; lutrija.hr ne dopušta automatsko
+   preuzimanje) i zapiše `history.csv` samo s igrom 7/35 + dopunski (od 13.10.2018.; ranija izvlačenja
+   su stara igra 7/39) – neispravni zapisi izvora se izbacuju i ispisuju, ništa se ne popravlja.
+   `python3 backtest.py` zatim testira **postojeće** kombinacije iz `kombinacije.xlsx` (ne mijenja ih)
+   na tim izvlačenjima i zapiše `backtest.md`: stvarni rezultat, točno očekivanje za taj skup (C evaluator,
+   uz z-vrijednost), prosjek 20 slučajnih skupova i, gdje izvor ima isplate po izvlačenju, novac.
+   Prošla izvlačenja ne predviđaju buduća; backtest ne utječe na izbor kombinacija.
+
 Testovi: `python3 tests.py` (oko 1–2 minute). Izlazni kodovi `l7.py`: 0 gotovo, 2 treba upisati ili
 ispraviti ulaz, 3 budžet premašen, 4 C evaluator se ne može pokrenuti, 5 test ili provjera nije prošla.
 
