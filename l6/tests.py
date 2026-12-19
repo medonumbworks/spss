@@ -1,0 +1,609 @@
+#!/usr/bin/env python3
+"""tests.py - svi testovi projekta l6.  Pokretanje: python3 tests.py   (izlazni kod 0 = sve proslo)
+
+Pokriva: Fazu 1 (tocni brojevi jedne kombinacije, razredi, neovisna provjera evaluatora
+Vennovim prebrojavanjem, vrijeme punog prolaza), cinjenice 1-4, Fazu 2 (pravila, i prema
+played.txt), pocetni skup (pojas koristenja), SA (samoprovjera), leksikografski izbor,
+ulaze (config/budzet/predlosci/prizes/played/history), xlsx, check.py, backtest i cijeli tok
+l6.py s privremenom konfiguracijom u privremenom direktoriju, te fetch_history.py (sinteticke
+stranice izvora).
+"""
+import io
+import secrets
+import subprocess
+import sys
+import tempfile
+import time
+from contextlib import redirect_stdout
+from decimal import Decimal
+from fractions import Fraction
+from math import comb, prod
+from pathlib import Path
+
+import check
+import l6
+import l6lib as L
+
+HERE = Path(__file__).resolve().parent
+RESULTS = []
+SUMMARY = []
+RNG = secrets.SystemRandom()
+KK, NN = L.KK, L.NN
+SMALL_SAMPLE = 1 << 18          # manji uzorak samo za brze jedinicne testove SA (l6.py koristi L.SA_SAMPLE)
+
+
+def ok(name, cond, detail=""):
+    RESULTS.append((name, bool(cond)))
+    print("%s %s%s" % ("OK  " if cond else "FAIL", name, (" - " + detail) if detail else ""), flush=True)
+    return bool(cond)
+
+
+# ----------------------------------------------------------------------------- neovisni evaluator
+def class_of(k, plus):
+    if k == 6:
+        return "6"
+    if k == 5:
+        return "5+1" if plus else "5"
+    if k in (4, 3):
+        return str(k)
+    return None
+
+
+def venn_eval(tickets, amounts=None, stake=0, prag=0):
+    """Tocno prebrojavanje bez nabrajanja izvlacenja: brojevi se grupiraju u Vennove regije
+    (isti uzorak pripadnosti kombinacijama), izvlacenje je raspodjela 6 brojeva po regijama,
+    dopunski je jedan od preostalih brojeva neke regije. Drugi algoritam od C evaluatora."""
+    reg = {}
+    for x in range(NN):
+        sig = tuple((t >> x) & 1 for t in tickets)
+        reg[sig] = reg.get(sig, 0) + 1
+    sigs = list(reg)
+    sizes = [reg[s] for s in sigs]
+    R = len(sigs)
+    res = dict(any=0, p4=0, p5=0, p51=0, p6=0, ge_stake=0, ge_prag=0, sum=0)
+
+    def comps(r, left):
+        if r == R - 1:
+            if left <= sizes[r]:
+                yield (left,)
+            return
+        for v in range(min(left, sizes[r]) + 1):
+            for rest in comps(r + 1, left - v):
+                yield (v,) + rest
+
+    for xs in comps(0, KK):
+        ways = prod(comb(sizes[r], xs[r]) for r in range(R))
+        ks = [sum(xs[r] for r in range(R) if sigs[r][i]) for i in range(len(tickets))]
+        mk = max(ks)
+        for r in range(R):
+            nb = sizes[r] - xs[r]
+            if nb == 0:
+                continue
+            w = ways * nb
+            cls = [class_of(ks[i], sigs[r][i] == 1) for i in range(len(tickets))]
+            res["any"] += w * any(c is not None for c in cls)
+            res["p4"] += w * (mk >= 4)
+            res["p5"] += w * (mk >= 5)
+            res["p6"] += w * (mk == 6)
+            res["p51"] += w * any(c in ("6", "5+1") for c in cls)
+            if amounts:
+                tot = sum(amounts[c] for c in cls if c)
+                res["sum"] += w * tot
+                res["ge_stake"] += w * (tot >= stake)
+                res["ge_prag"] += w * (tot >= prag)
+    return res
+
+
+def pair_formula(m, k):
+    """Broj izvlacenja u kojima obje kombinacije (m zajednickih) imaju >= k pogodaka."""
+    tot = 0
+    rest = NN - (2 * KK - m)
+    for c in range(m + 1):
+        for a in range(KK - m + 1):
+            for b in range(KK - m + 1):
+                r = KK - c - a - b
+                if 0 <= r <= rest and c + a >= k and c + b >= k:
+                    tot += comb(m, c) * comb(KK - m, a) * comb(KK - m, b) * comb(rest, r)
+    return tot
+
+
+def rand_combo():
+    return L.to_mask(RNG.sample(range(1, NN + 1), KK))
+
+
+def near(t, keep):
+    """Kombinacija koja s t dijeli tocno keep brojeva."""
+    inside = RNG.sample(L.from_mask(t), keep)
+    outside = RNG.sample([x for x in range(1, NN + 1) if not (t >> (x - 1)) & 1], KK - keep)
+    return L.to_mask(inside + outside)
+
+
+def run_sa_small(binary, *a, **kw):
+    old = L.SA_SAMPLE
+    L.SA_SAMPLE = SMALL_SAMPLE
+    try:
+        return L.run_sa(binary, *a, **kw)
+    finally:
+        L.SA_SAMPLE = old
+
+
+# ----------------------------------------------------------------------------- testovi
+def test_eval(binary):
+    print("\n== Faza 1: evaluator")
+    t = L.to_mask(l6.TEST_COMBO)
+    st = L.eval_sets(binary, [[t]])[0]
+    cls = {}
+    for c in L.CLASSES:
+        unit = {k: int(k == c) for k in L.CLASSES}
+        cls[c] = L.eval_sets(binary, [[t]], unit, 1, 1, detail=False)[0]["sum"]
+    exp = L.SINGLE_EXPECTED
+    got = {"bilo koji dobitak": st["any"] / 39, "4+": st["p4"] / 39, "5+": st["p5"] / 39, "6": cls["6"] / 39,
+           "5+1": cls["5+1"] / 39, "3": cls["3"] / 39}
+    for k in exp:
+        ok("jedna kombinacija: %s = %s" % (k, L.fmt_int(exp[k])), got[k] == exp[k], "dobiveno %s" % got[k])
+    ok("postoci 2,3834 % / 0,13935 % / 0,0028852 %",
+       (L.fmt_pct(Fraction(st["any"], L.NOUT)), L.fmt_pct(Fraction(st["p4"], L.NOUT)),
+        L.fmt_pct(Fraction(st["p5"], L.NOUT))) == ("2,3834 %", "0,13935 %", "0,0028852 %"))
+    H = [comb(KK, k) * comb(NN - KK, KK - k) for k in range(KK + 1)]
+    ok("raspodjela pogodaka = C(6,k)*C(39,6-k)", st["H"] == H, str(st["H"]))
+    exp_cls = {"6": 39, "5+1": H[5], "5": H[5] * 38, "4": H[4] * 39, "3": H[3] * 39}
+    ok("ishodi po razredima (u 317.657.340)", cls == exp_cls,
+       ", ".join("%s %s" % (c, L.fmt_int(cls[c])) for c in L.CLASSES))
+    ok("zbroj razreda = bilo koji dobitak", sum(cls.values()) == st["any"])
+    ok("5+1 ili bolje = 273 ishoda, 6 = 39 ishoda", st["p51"] == 273 and st["p6"] == 39)
+    SUMMARY.append("Jedna kombinacija (od 8.145.060 glavnih izvlacenja): bilo koji %s (%s), 4+ %s (%s), 5+ %s (%s), "
+                   "6: 1, 5+1: 234 ishoda (6 u glavnim), 3: %s" % (
+                       L.fmt_int(st["any"] // 39), L.fmt_pct(Fraction(st["any"], L.NOUT)), L.fmt_int(st["p4"] // 39),
+                       L.fmt_pct(Fraction(st["p4"], L.NOUT)), L.fmt_int(st["p5"] // 39),
+                       L.fmt_pct(Fraction(st["p5"], L.NOUT)), L.fmt_int(cls["3"] // 39)))
+    SUMMARY.append("Ishodi po razredima (od 317.657.340): " + ", ".join("%s %s" % (c, L.fmt_int(cls[c]))
+                                                                      for c in L.CLASSES))
+
+    # cinjenica 1
+    combos = [[1, 2, 3, 4, 5, 6], [40, 41, 42, 43, 44, 45], [1, 3, 5, 7, 9, 11]] + \
+             [L.from_mask(rand_combo()) for _ in range(5)]
+    res = L.eval_sets(binary, [[L.to_mask(c)] for c in combos])
+    key = lambda r: (r["any"], r["p4"], r["p5"], r["p51"], r["p6"], tuple(r["H"]))
+    ok("cinjenica 1: %d razlicitih kombinacija ima identicne brojeve" % len(combos),
+       all(key(r) == key(st) for r in res))
+
+    # neovisna provjera Vennovim prebrojavanjem (do 4 kombinacije, i s velikim preklapanjima)
+    amounts = {c: RNG.randrange(0, 5000) for c in L.CLASSES}
+    amounts["6"] = 10 ** 8
+    cases = []
+    for n in (1, 2, 3, 4):
+        for _ in range(3):
+            s = [rand_combo()]
+            while len(s) < n:
+                m = near(RNG.choice(s), RNG.choice([0, 1, 2, 3, 4, 5]))
+                if m not in s:
+                    s.append(m)
+            cases.append(s)
+    cases.append([L.to_mask([1, 2, 3, 4, 5, 6]), L.to_mask([1, 2, 3, 4, 5, 7]),
+                  L.to_mask([1, 2, 3, 4, 8, 9]), L.to_mask([1, 2, 10, 11, 12, 13])])
+    stake, prag = 300, 20000
+    cres = L.eval_sets(binary, cases, amounts, stake, prag)
+    keys = ("any", "p4", "p5", "p51", "p6", "ge_stake", "ge_prag", "sum")
+    bad = 0
+    for s, cr in zip(cases, cres):
+        vr = venn_eval(s, amounts, stake, prag)
+        if any(vr[k] != cr[k] for k in keys):
+            bad += 1
+            print("   razlika:", [L.fmt_combo(m) for m in s], {k: (vr[k], cr[k]) for k in keys if vr[k] != cr[k]})
+    ok("C evaluator = neovisno Vennovo prebrojavanje (%d skupova od 1-4 kombinacije, s iznosima)" % len(cases),
+       bad == 0)
+
+    # classify (C) = classify (Python, check.py)
+    tickets = [rand_combo() for _ in range(6)]
+    outs = []
+    for _ in range(3000):
+        nums = RNG.sample(range(1, NN + 1), KK + 1)
+        outs.append((L.to_mask(nums[:KK]), nums[KK]))
+    for t in tickets[:2]:
+        outs.append((t, RNG.choice([x for x in range(1, NN + 1) if not (t >> (x - 1)) & 1])))
+        n5 = near(t, 5)
+        missing = [x for x in L.from_mask(t) if not (n5 >> (x - 1)) & 1][0]
+        outs.append((n5, missing))
+    cc = L.classify_c(binary, tickets, outs)
+    py = [[L.classify(t, d, b) for t in tickets] for d, b in outs]
+    ok("razredi: C classify = Python classify (%d ishoda x %d kombinacija)" % (len(outs), len(tickets)), cc == py)
+    ok("razredi: 6 i 5+1 su zastupljeni u provjeri", any("6" in r for r in py) and any("5+1" in r for r in py))
+
+    # vrijeme punog prolaza
+    big = L.random_set(200, [])
+    t0 = time.time()
+    r200 = L.eval_sets(binary, [big], amounts, 10000, 1000000)[0]
+    dt = time.time() - t0
+    ok("puni tocan prolaz (200 kombinacija, s iznosima) traje < 3 min", dt < 180, "%.2f s" % dt)
+    SUMMARY.append("Puni tocan prolaz za 200 kombinacija s iznosima: %.2f s (C: %.2f s)" % (dt, r200["secs"]))
+
+
+def test_facts(binary):
+    print("\n== Cinjenice 2-4")
+    tab = L.pairs_table(binary)
+    f4 = {m: (pair_formula(m, 3), pair_formula(m, 4), pair_formula(m, 5)) for m in range(KK)}
+    ok("pairs (C) = kombinatorna formula za m = 0..5", tab == f4)
+    ok("cinjenica 4: obje 4+ samo ako dijele >= 2 broja", all(tab[m][1] == 0 for m in range(2)) and tab[2][1] > 0)
+    ok("cinjenica 4: obje 5+ samo ako dijele >= 4 broja", all(tab[m][2] == 0 for m in range(4)) and tab[4][2] > 0)
+    SUMMARY.append("Parovi s m zajednickih, izvlacenja s obje >=3/>=4/>=5: " +
+                   "; ".join("m=%d: %s/%s/%s" % (m, L.fmt_int(tab[m][0]), L.fmt_int(tab[m][1]), L.fmt_int(tab[m][2]))
+                             for m in range(KK)))
+    # 5+ i 5+1 ili bolje: dvije kombinacije istodobno samo ako dijele >= 4 => uz <= 3 zajednicka zbroj je tocan
+    sets = []
+    for n in (5, 30):
+        s = [rand_combo()]
+        while len(s) < n:
+            m = rand_combo()
+            if all(L.popcount(m & x) <= 3 for x in s):
+                s.append(m)
+        sets.append(s)
+    sets.append([L.to_mask([1, 2, 3, 4, 5, 6]), L.to_mask([1, 2, 3, 4, 7, 8])])     # dijele 4
+    sets.append([L.to_mask([1, 2, 3, 4, 5, 6]), L.to_mask([1, 2, 3, 4, 5, 7])])     # dijele 5
+    res = L.eval_sets(binary, sets)
+    ok("5+ = N*235 i 5+1 ili bolje = N*273 (na granici) kad nijedan par ne dijeli vise od 3 broja",
+       all(r["p5"] == r["n"] * 235 * 39 and r["p51"] == r["n"] * 273 for r in res[:2]))
+    ok("par koji dijeli 4: obje 5+ moguce (%d izvlacenja), 5+1 ili bolje i dalje 2*273" % tab[4][2],
+       res[2]["p5"] == (2 * 235 - tab[4][2]) * 39 and res[2]["p51"] == 2 * 273)
+    ok("par koji dijeli 5: 5+1 ili bolje ispod granice", res[3]["p51"] < 2 * 273,
+       "%d < %d" % (res[3]["p51"], 2 * 273))
+    # cinjenica 2 i 3 na slucajnim skupovima razlicitih velicina
+    amounts = {c: RNG.randrange(1, 10 ** 6) for c in L.CLASSES}
+    one = L.eval_sets(binary, [[rand_combo()]], amounts, 100, 10 ** 5)[0]
+    rs = [L.random_set(n, []) for n in (2, 7, 25, 60)]
+    rr = L.eval_sets(binary, rs, amounts, 100, 10 ** 5)
+    ok("cinjenica 2: P(6) = N/8.145.060 (N = 2, 7, 25, 60)", all(r["p6"] == 39 * r["n"] for r in rr))
+    ok("cinjenica 3: zbroj dobitaka = N x zbroj jedne (ocekivani povrat po euru ne ovisi o izboru)",
+       all(r["sum"] == r["n"] * one["sum"] for r in rr))
+    ok("cinjenica 3: raspodjela pogodaka = N x raspodjela jedne", all(r["H"] == [r["n"] * h for h in one["H"]]
+                                                                       for r in rr))
+
+
+def test_init_sa(binary):
+    print("\n== Pocetni skup, SA i pravila (Faza 2, 3)")
+    for n in (1, 4, 7, 13, 50, 200):
+        out = L.run_sa(binary, n, [], True, 3, [L.new_seed() for _ in range(2)], mode="init")
+        good = True
+        for info, s in out:
+            use = [sum((m >> v) & 1 for m in s) for v in range(NN)]
+            q = Fraction(KK * n, NN)
+            good &= info["fail"] == 0 and all(abs(u - q) <= 1 for u in use) and not L.rule_violations(s, [], True, 3)
+            good &= len(set(s)) == n
+        ok("pocetni skup N=%d: svaki broj N*6/45 puta (+-1), pravila zadovoljena" % n, good)
+    played = [L.to_mask([1, 9, 17, 25, 33, 41]), L.to_mask([2, 10, 18, 26, 34, 42]),
+              L.to_mask([3, 11, 19, 27, 35, 43])]
+    for nos, mc in ((True, 3), (False, 3), (True, 5), (True, 2)):
+        out = run_sa_small(binary, 9, played, nos, mc, [L.new_seed() for _ in range(4)], steps=300)
+        good = all(i["fail"] == 0 and i["check"] == 1 for i, _ in out)
+        good &= all(not L.rule_violations(s, played, nos, mc) for _, s in out)
+        ok("SA N=9 s 3 uplacene (BEZ_SUSJEDNIH=%s, MAX_ZAJEDNICKIH=%d): pravila i prema played.txt, "
+           "samoprovjera brojaca" % (nos, mc), good)
+    # rule_violations prepoznaje krsenja
+    a, b = L.to_mask([1, 3, 5, 7, 9, 11]), L.to_mask([1, 3, 5, 7, 20, 22])
+    ok("provjera pravila: susjedni, zajednicki, duplikat",
+       L.rule_violations([L.to_mask([1, 2, 5, 9, 14, 22])], [], True, 3) and
+       L.rule_violations([a, b], [], True, 3) and not L.rule_violations([a, b], [], True, 4) and
+       L.rule_violations([a], [a], True, 5))
+    # SA s vise koraka: rezultat >= prosjek slucajnih i na granici za 5+ (N=10)
+    out = run_sa_small(binary, 10, [], True, 3, [L.new_seed() for _ in range(4)], steps=500)
+    st = L.eval_sets(binary, [s for _, s in out])
+    rs = L.eval_sets(binary, [L.random_set(10, []) for _ in range(20)])
+    best5 = max(r["p5"] for r in st)
+    ok("SA N=10: P(5+) na granici 10 x 235 glavnih izvlacenja", best5 == 10 * 235 * 39, L.fmt_int(best5))
+    ok("SA N=10: P(4+) iznad prosjeka slucajnih", min(r["p4"] for r in st) * 20 > sum(r["p4"] for r in rs))
+    # ispravnost sa punim uzorkom iz l6.py (99,97 % izvlacenja): samoprovjera brojaca
+    out = L.run_sa(binary, 12, played[:1], True, 3, [L.new_seed() for _ in range(2)], steps=60)
+    ok("SA s uzorkom %s izvlacenja: samoprovjera brojaca i pravila" % L.fmt_int(L.SA_SAMPLE),
+       all(i["fail"] == 0 and i["check"] == 1 and not L.rule_violations(s, played[:1], True, 3) for i, s in out))
+
+
+def test_select():
+    print("\n== Leksikografski izbor")
+    tol_out = L.NOUT // 1_000_000        # 317 ishoda < 0,0001 pp
+    cands = [({"p5": 1000, "p4": 5000, "any": 1}, "a"), ({"p5": 1000 - tol_out, "p4": 5500, "any": 1}, "b"),
+             ({"p5": 1000 - tol_out - 1, "p4": 9999, "any": 999}, "c"), ({"p5": 1000, "p4": 5500, "any": 0}, "d")]
+    picked, ties = L.lexi_select(cands, chooser=lambda pool: sorted(p[1] for p in pool))
+    ok("izbor: 5+ s tolerancijom 0,0001 pp, zatim 4+, zatim bilo koji", picked == ["b", "d"] and ties == 2,
+       "%s, %d" % (picked, ties))
+
+
+def test_inputs():
+    print("\n== Ulazi")
+    vals = [("1234,56", "1234.56"), ("1.234,56", "1234.56"), ("1234.56", "1234.56"), ("10.000", "10000"),
+            ("12 500 EUR", "12500"), ("0.125", "0.125"), ("1,5", "1.5"), ("1.500.000", "1500000"), ("", None)]
+    ok("iznosi: decimalni zarez/tocka i tisuce", all((str(L.parse_amount(a)) if b else L.parse_amount(a)) == b
+                                                     for a, b in vals))
+    with tempfile.TemporaryDirectory() as td:
+        p = Path(td) / "prizes.csv"
+        p.write_text(L.PRIZES_TEMPLATE, encoding="utf-8")
+        a, msgs = L.load_prizes(p)
+        ok("prizes.csv predlozak (razredi 6, 5+1, 5, 4, 3): prazni iznosi => preskace se",
+           a is None and msgs and L.PRIZES_TEMPLATE == "razred,iznos_eur\n6,\n5+1,\n5,\n4,\n3,\n")
+        p.write_text("razred;iznos_eur\n6;1.000.000,00\n5+1;12.345,67\n5;1500\n4;40,5\n3;2\n", encoding="utf-8")
+        a, _ = L.load_prizes(p)
+        ok("prizes.csv s ';' i decimalnim zarezom", a and a["6"] == 100_000_000 and a["5+1"] == 1_234_567 and
+           a["4"] == 4050 and a["3"] == 200)
+        p.write_text("razred,iznos_eur\n6,\"1.000.000,00\"\n5+1,5,50\n5,1\n4,1\n3,1\n", encoding="utf-8")
+        a, _ = L.load_prizes(p)
+        ok("prizes.csv s ',' i nenavodnim decimalnim zarezom (5+1,5,50)", a and a["5+1"] == 550)
+        p.write_text("razred,iznos_eur\n7,1\n6,1\n5+1,1\n5,1\n4,1\n3,1\n", encoding="utf-8")
+        try:
+            L.load_prizes(p)
+            unknown = False
+        except L.InputError:
+            unknown = True
+        ok("prizes.csv: nepoznat razred (7) se odbija", unknown)
+        pl = Path(td) / "played.txt"
+        pl.write_text("# komentar\n1 5 9 14 22 30\n\n2,6,11,17,23,45\n", encoding="utf-8")
+        ok("played.txt: razmaci, zarezi, komentari", L.load_played(pl) == [L.to_mask([1, 5, 9, 14, 22, 30]),
+                                                                          L.to_mask([2, 6, 11, 17, 23, 45])])
+        bad_ok = True
+        for line in ("1 2 3 4 5", "1 2 3 4 5 46", "1 1 2 3 4 5", "a b c d e f", "1 2 3 4 5 6 7"):
+            pl.write_text(line + "\n", encoding="utf-8")
+            try:
+                L.load_played(pl)
+                bad_ok = False
+            except L.InputError:
+                pass
+        ok("played.txt: neispravni retci se odbijaju", bad_ok)
+        h = Path(td) / "history.csv"
+        h.write_text("datum,b1,b2,b3,b4,b5,b6,dopunski\n12.12.2026,3,8,15,21,27,44,11\n"
+                     "2026-12-09,1,2,10,17,23,45,5\nlos,1,2,3\n2026-12-06,1,2,3,4,5,6,6\n", encoding="utf-8")
+        draws, skipped = L.load_history(h)
+        ok("history.csv: datum se preskace, losi retci odbacuju", len(draws) == 2 and skipped == 2 and
+           draws[0] == (L.to_mask([3, 8, 15, 21, 27, 44]), 11))
+
+
+def test_xlsx():
+    print("\n== xlsx")
+    with tempfile.TemporaryDirectory() as td:
+        p = Path(td) / "k.xlsx"
+        combos = L.random_set(6, [])
+        rows = [[i + 1] + L.from_mask(m) + [3, "NE"] for i, m in enumerate(combos)]
+        L.write_xlsx(p, "kombinacije", L.XLSX_HEADERS, rows)
+        back = L.read_xlsx(p, "kombinacije")
+        ok("xlsx: stupci br | B1-B6 | max_zajednickih | susjedni",
+           L.XLSX_HEADERS == ["br", "B1", "B2", "B3", "B4", "B5", "B6", "max_zajednickih", "susjedni"])
+        ok("xlsx: zapis i citanje (vlastiti citac)", back[0] == L.XLSX_HEADERS and back[1:] == rows)
+        ok("xlsx: citanje kombinacija", L.read_combinations_xlsx(p) == combos)
+        try:
+            import openpyxl
+        except ImportError:
+            print("     (openpyxl nije instaliran: preskacem provjeru s openpyxl)")
+            return
+        wb = openpyxl.load_workbook(p)
+        ws = wb["kombinacije"]
+        vals = [list(r) for r in ws.iter_rows(values_only=True)]
+        no_formula = all(not (isinstance(c.value, str) and c.value.startswith("=")) for r in ws.iter_rows() for c in r)
+        ok("xlsx: openpyxl cita isti sadrzaj, jedan list 'kombinacije', bez formula",
+           wb.sheetnames == ["kombinacije"] and vals == [L.XLSX_HEADERS] + rows and no_formula)
+        p2 = Path(td) / "resaved.xlsx"
+        wb.save(p2)                                     # openpyxl sprema dijeljene tekstove
+        ok("xlsx: citanje nakon ponovnog spremanja (dijeljeni tekstovi)", L.read_combinations_xlsx(p2) == combos)
+
+
+def test_backtest_fn():
+    print("\n== Backtest (samo informativno)")
+    t = L.to_mask([1, 2, 3, 4, 5, 6])
+    draws = [(L.to_mask([1, 2, 3, 4, 5, 6]), 7),       # 6
+             (L.to_mask([1, 2, 3, 4, 5, 9]), 6),       # 5+1
+             (L.to_mask([1, 2, 3, 4, 5, 9]), 10),      # 5
+             (L.to_mask([1, 2, 3, 4, 10, 11]), 6),     # 4
+             (L.to_mask([1, 2, 3, 12, 13, 14]), 6),    # 3
+             (L.to_mask([1, 2, 20, 21, 22, 23]), 3)]   # nista
+    cl = [L.classify(t, d, b) for d, b in draws]
+    amounts = {"6": 100_000_000, "5+1": 1_000_000, "5": 100_000, "4": 1_500, "3": 200}
+    r = l6.backtest(draws, [t], amounts)
+    ok("backtest: razredi 6 / 5+1 / 5 / 4 / 3 / nista i zbroj dobitaka",
+       cl == ["6", "5+1", "5", "4", "3", None] and r == {"any": 5, "p4": 4, "p5": 3,
+                                                       "total": 100_000_000 + 1_000_000 + 100_000 + 1_500 + 200})
+
+
+def run_l6(d, timeout=1800):
+    p = subprocess.run([sys.executable, str(HERE / "l6.py"), "--dir", str(d)], capture_output=True, text=True,
+                       timeout=timeout)
+    return p.returncode, p.stdout + p.stderr
+
+
+def write_cfg(d, n, budget, price, extra=""):
+    text = (L.CONFIG_TEMPLATE.replace("N = None   ", "N = %s   " % n)
+            .replace("CIJENA = None   ", "CIJENA = %s   " % price)
+            .replace("BUDZET_EUR = None   ", "BUDZET_EUR = %s   " % budget))
+    (d / "config.py").write_text(text + extra, encoding="utf-8")
+
+
+def test_program():
+    print("\n== l6.py: config, budzet, predlosci, cijeli tok (privremeni direktorij)")
+    with tempfile.TemporaryDirectory() as td:
+        d = Path(td)
+        code, out = run_l6(d)
+        ok("bez config.py: predlosci config.py/prizes.csv/played.txt, ispis sto upisati, stop",
+           code == 2 and all((d / f).exists() for f in ("config.py", "prizes.csv", "played.txt")) and
+           "NIJE POKRENUTO" in out.splitlines()[0] and "N = " in out and "CIJENA" in out and "BUDZET_EUR" in out
+           and not (d / "kombinacije.xlsx").exists())
+        before = (d / "config.py").read_text(encoding="utf-8")
+        code, out = run_l6(d)
+        ok("config.py bez N, CIJENA i BUDZET_EUR: ne prepisuje se, stop", code == 2 and
+           (d / "config.py").read_text(encoding="utf-8") == before)
+        (d / "config.py").write_text(before.replace("N = None", "N = __"), encoding="utf-8")
+        code, out = run_l6(d)
+        ok("N = __ smatra se neupisanim", code == 2 and "nisu upisani N, CIJENA, BUDZET_EUR" in out)
+        write_cfg(d, 5, 4, 1.0)
+        code, out = run_l6(d)
+        ok("budzet: 5 x 1,00 > 4,00 => stop, nista nije generirano", code == 3 and "budzet premasen" in out and
+           not (d / "kombinacije.xlsx").exists() and not (d / "report.md").exists())
+        write_cfg(d, 201, 50, 0.25)
+        code, out = run_l6(d)
+        ok("budzet: 201 x 0,25 = 50,25 > 50,00 => stop (nikad vise od upisanog)", code == 3 and "50,25" in out)
+        write_cfg(d, 200, 50, 0.3)
+        code, out = run_l6(d)
+        ok("budzet: 200 x 0,30 = 60,00 > 50,00 => stop", code == 3 and "60,00" in out)
+        write_cfg(d, 5, 10, 1.0, "MAX_ZAJEDNICKIH = 6\n")
+        code, out = run_l6(d)
+        ok("neispravan MAX_ZAJEDNICKIH (6 > 5) => stop", code == 2 and "MAX_ZAJEDNICKIH" in out)
+        write_cfg(d, 3, 3, 1.0)
+        (d / "played.txt").write_text("1 2 3 4 5\n", encoding="utf-8")
+        code, out = run_l6(d)
+        ok("neispravan played.txt => stop", code == 2 and "played.txt" in out)
+
+    with tempfile.TemporaryDirectory() as td:
+        d = Path(td)
+        write_cfg(d, 3, 1, 0.25)
+        played = [L.to_mask([1, 9, 17, 25, 33, 41])]
+        (d / "played.txt").write_text("1 9 17 25 33 41\n", encoding="utf-8")
+        (d / "prizes.csv").write_text("razred,iznos_eur\n6,\"1.500.000,00\"\n5+1,\"30.000,00\"\n5,\"1.000,00\"\n"
+                                      "4,\"15,00\"\n3,\"2,00\"\n", encoding="utf-8")
+        (d / "history.csv").write_text("datum,b1,b2,b3,b4,b5,b6,dopunski\n2026-12-17,6,16,23,28,39,40,24\n"
+                                       "2026-12-13,5,21,29,31,39,45,37\n", encoding="utf-8")
+        t0 = time.time()
+        code, out = run_l6(d)
+        dt = time.time() - t0
+        good = ok("cijeli tok N=3 (s played, prizes, history): izlazni kod 0", code == 0, "%.0f s" % dt)
+        if not good:
+            print(out)
+            return
+        combos = L.read_combinations_xlsx(d / "kombinacije.xlsx")
+        rows = L.read_xlsx(d / "kombinacije.xlsx", "kombinacije")
+        ok("kombinacije.xlsx: 3 retka, B1-B6 uzlazno, pravila (i prema played.txt)",
+           len(combos) == 3 and all(r[1:7] == sorted(r[1:7]) for r in rows[1:]) and
+           not L.rule_violations(combos, played, True, 3))
+        mc = L.max_common(combos, played)
+        ok("kombinacije.xlsx: max_zajednickih i susjedni (DA/NE) tocni",
+           [r[7] for r in rows[1:]] == mc and all(r[8] == ("DA" if L.has_consecutive(m) else "NE")
+                                                 for r, m in zip(rows[1:], combos)))
+        rep = (d / "report.md").read_text(encoding="utf-8")
+        ok("report.md: najvise jedna stranica, code blok, tablica, ulog i ocekivani gubitak, napomena o procjeni",
+           len(rep.splitlines()) <= 60 and rep.count("```") == 2 and "| P(5+) |" in rep and
+           "očekivani gubitak" in rep and "procjene" in rep and "parimutuel" in rep and "Backtest" in rep and
+           "u nedjelju 20.12.2026" in rep and "0,25 EUR" in rep)
+        ok("report.md: P(6) kao 1 : X (N=3: 1 : 2.715.020)", "1 : 2.715.020" in rep)
+        cl = [ln for ln in out.splitlines() if "P(5+)" in ln and "skup" in ln]
+        ok("ispis: 5+ na gornjoj granici 3 x 235 x 39 = 27.495 ishoda", cl and "27.495" in cl[0])
+        # check.py nad istim direktorijem
+        first_nums = L.from_mask(combos[0])
+        outside = [x for x in range(1, NN + 1) if x not in first_nums and not any((t >> (x - 1)) & 1 for t in combos)]
+        draw_nums = first_nums[:5] + outside[:1]
+        bonus = first_nums[5]
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            res = check.report(d, L.to_mask(draw_nums), bonus)
+        rows_by = {(r[0], r[1]): r for r in res["rows"]}
+        first = rows_by[("kombinacije.xlsx", 1)]
+        exp_prize = {"6": 150_000_000, "5+1": 3_000_000, "5": 100_000, "4": 1500, "3": 200}
+        exp_total = sum(exp_prize[c] for c in (L.classify(t, L.to_mask(draw_nums), bonus) for t in played + combos)
+                        if c)
+        ok("check.py: pogoci, razred 5+1 i ukupni dobitak za played.txt i novi skup",
+           first[3] == 5 and first[5] == "5+1" and res["total"] == exp_total and
+           len(res["rows"]) == 4 and "played.txt (1)" in buf.getvalue(), "ukupno %s" % L.fmt_eur(
+               Decimal(exp_total) / 100))
+        p = subprocess.run([sys.executable, str(HERE / "check.py"), "1", "2", "3", "4", "5", "6", "6", "--dir",
+                            str(d)], capture_output=True, text=True)
+        ok("check.py: dopunski medu izvucenima se odbija", p.returncode == 2)
+        p = subprocess.run([sys.executable, str(HERE / "check.py"), "1", "2", "3", "4", "5", "6", "7", "8", "--dir",
+                            str(d)], capture_output=True, text=True)
+        ok("check.py: 8 brojeva (Loto 7) se odbija", p.returncode == 2)
+        SUMMARY.append("Cijeli tok l6.py s privremenom konfiguracijom (N=3, temp direktorij): %.0f s" % dt)
+        # bez prizes.csv: predlozak, nastavak, preskace iznose
+        (d / "prizes.csv").unlink()
+        (d / "history.csv").unlink()
+        code, out = run_l6(d)
+        rep = (d / "report.md").read_text(encoding="utf-8")
+        ok("bez prizes.csv: predlozak s praznim iznosima, nastavlja, preskace sve sto ovisi o iznosima",
+           code == 0 and (d / "prizes.csv").read_text(encoding="utf-8") == L.PRIZES_TEMPLATE and
+           "nije izračunato" in rep and "P(povrat >= ulog)" not in out and "Backtest" not in rep)
+
+
+def test_fetch_history():
+    """fetch_history.py: citanje stranica izvora (s danom u tjednu); svaki zapis se provjerava zasebno
+    (bez dopunskog, broj > 45, neispravan zapis, duplikat datuma); blok zapisa s brojem > 45 = druga igra
+    => stop bez history.csv (granica igre se ne pogada)."""
+    import fetch_history as FH
+
+    def li(nums, bon=None):
+        s = "".join("<li>%d" % x for x in nums)
+        return s + ('<li class="dbx"> <li>%d' % bon if bon is not None else "")
+
+    def row(day, wd, no, nums, bon=None, game="Loto 6"):
+        return ("<tr class='cy'><td class='cx'>%s  &nbsp; %s %s  (%d) &nbsp; <a class=\"dlx\" href='x'>Winners</a>"
+                "</tr><TR><TD class='c1'><ul class='displayball' style='justify-content:center'>%s</ul>"
+                "<p style='margin:9px'>Joker: 123456</p></tr>" % (game, day, wd, no, li(nums, bon)))
+    with tempfile.TemporaryDirectory() as td:
+        d = Path(td)
+        cache = d / "cache"
+        cache.mkdir()
+        (cache / "m_2001-03.html").write_text(
+            row("04.03.2001", "Sunday", 18, [2, 3, 18, 21, 32, 40]) +             # bez dopunskog (kao do 1995.)
+            row("11.03.2001", "Sunday", 19, [1, 15, 16, 19, 24, 44]), encoding="utf-8")
+        (cache / "m_2001-04.html").write_text(
+            row("01.04.2001", "Sunday", 21, [7, 13, 17, 22, 36, 45], 30) +
+            row("05.04.2001", "Thursday", 22, [7, 13, 17], 30) +                  # neispravan zapis
+            row("08.04.2001", "Sunday", 23, [3, 10, 12, 15, 21, 26], 26) +        # dopunski medu brojevima
+            row("12.04.2001", "Thursday", 24, [3, 10, 12, 15, 21, 26], 40) +
+            row("12.04.2001", "Thursday", 24, [3, 10, 12, 15, 21, 27], 40) +      # dva zapisa za isti datum
+            row("15.04.2001", "Sunday", 9, [1, 2, 3, 4, 5, 6, 7], 8, game="Loto 7") +   # druga igra
+            row("19.04.2001", "Thursday", 25, [4, 8, 17, 34, 35, 46], 44) +       # pojedinacni broj > 45
+            row("22.04.2001", "Sunday", 26, [2, 9, 19, 29, 39, 41]),              # bez dopunskog
+            encoding="utf-8")
+        (cache / "m_2001-05.html").write_text(row("03.05.2001", "Thursday", 27, [5, 11, 23, 30, 38, 44], 1),
+                                              encoding="utf-8")
+        out_csv = d / "h.csv"
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            code = FH.main(["--offline", "--cache", str(cache), "--out", str(out_csv), "--from", "2001-03"])
+        lines = out_csv.read_text(encoding="utf-8").splitlines()
+        ok("fetch_history: dan u tjednu u retku izvora, samo ispravni zapisi 6/45 + dopunski",
+           code == 0 and lines[0] == "datum,b1,b2,b3,b4,b5,b6,dopunski" and
+           lines[1:] == ["2001-04-01,7,13,17,22,36,45,30", "2001-05-03,5,11,23,30,38,44,1"],
+           " | ".join(lines[1:]))
+        txt = buf.getvalue()
+        ok("fetch_history: pojedinacni broj > 45 je greska izvora (izbacen, ne rez arhive); neispravni zapisi, "
+           "duplikat datuma i zapisi bez dopunskog izbaceni i ispisani, Loto 7 ignoriran",
+           "izbaceno 2001-04-05" in txt and "izbaceno 2001-04-08" in txt and "izbaceno 2001-04-12" in txt and
+           "izbaceno 2001-04-19" in txt and "izbaceno 3 izvlacenja bez dopunskog" in txt and
+           "Zapisa s brojem > 45: 1 (2001-04-19)" in txt and
+           "2001-04-15" not in out_csv.read_text(encoding="utf-8"), txt.strip().splitlines()[-1])
+        rows, skipped = L.load_history_rows(out_csv)
+        ok("fetch_history: history.csv se ucitava u l6 (oznaka = datum)", len(rows) == 2 and skipped == 0 and
+           rows[0] == ("2001-04-01", L.to_mask([7, 13, 17, 22, 36, 45]), 30))
+        # blok zapisa s brojem > 45 (druga igra): stop, history.csv se ne zapisuje
+        cache2 = d / "cache2"
+        cache2.mkdir()
+        old = [("07.01.2001", [2, 3, 18, 21, 32, 47]), ("11.01.2001", [1, 4, 16, 17, 28, 49]),
+               ("14.01.2001", [1, 4, 16, 17, 28, 30]), ("18.01.2001", [5, 9, 46, 47, 48, 49]),
+               ("21.01.2001", [3, 13, 23, 33, 43, 48]), ("25.01.2001", [6, 7, 8, 9, 10, 46]),
+               ("28.01.2001", [11, 22, 33, 44, 45, 49])]
+        (cache2 / "m_2001-01.html").write_text(
+            "".join(row(day, "Sunday", i + 1, nums, 12) for i, (day, nums) in enumerate(old)) +
+            row("31.01.2001", "Wednesday", 8, [7, 13, 17, 22, 36, 45], 30), encoding="utf-8")
+        out2 = d / "h2.csv"
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            code = FH.main(["--offline", "--cache", str(cache2), "--out", str(out2), "--from", "2001-01"])
+        ok("fetch_history: blok zapisa s brojem > 45 (druga igra) => stop, history.csv se ne zapisuje",
+           code == 2 and "STOP" in buf.getvalue() and not out2.exists())
+
+
+def main():
+    t0 = time.time()
+    binary = L.ensure_binary()
+    test_eval(binary)
+    test_facts(binary)
+    test_init_sa(binary)
+    test_select()
+    test_inputs()
+    test_xlsx()
+    test_backtest_fn()
+    test_fetch_history()
+    test_program()
+    n_ok = sum(1 for _, g in RESULTS if g)
+    print("\n" + "=" * 78)
+    print("SAZETAK TESTOVA: %d/%d proslo (%.0f s)" % (n_ok, len(RESULTS), time.time() - t0))
+    for s in SUMMARY:
+        print("  " + s)
+    for name, g in RESULTS:
+        if not g:
+            print("  PALO: " + name)
+    return 0 if n_ok == len(RESULTS) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
