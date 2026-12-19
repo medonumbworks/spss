@@ -6,7 +6,7 @@ Vennovim prebrojavanjem, vrijeme punog prolaza), cinjenice 1-4, Fazu 2 (pravila,
 played.txt), pocetni skup (pojas koristenja), SA (samoprovjera), leksikografski izbor,
 ulaze (config/budzet/predlosci/prizes/played/history), xlsx, check.py i cijeli tok l7.py
 s privremenom konfiguracijom u privremenom direktoriju, te backtest.py i fetch_history.py
-(sinteticka izvlacenja i stranice izvora).
+(sinteticka izvlacenja i stranice izvora) i history_tests.py.
 """
 import io
 import itertools
@@ -566,6 +566,42 @@ def test_backtest(binary):
            "bez podataka: 2 (2018-11-03, 2018-12-01)" in buf.getvalue(), buf.getvalue().splitlines()[-1])
 
 
+def test_history_tests():
+    """history_tests.py: tocne raspodjele, ponderirani model, Holm, test unaprijed i cijeli tok."""
+    import history_tests as HT
+    pmf = HT.hyper_pmf()
+    ok("history_tests: hipergeometrijska raspodjela (zbroj 1, ocekivanje 7/5, P(4+) = 122.795/6.724.520)",
+       sum(pmf) == 1 and sum(k * p for k, p in enumerate(pmf)) == Fraction(7, 5) and
+       sum(pmf[4:]) == Fraction(122_795, 6_724_520))
+    incl, six = HT.weighted_hits(1.0)
+    w = HT.solve_w(0.25, 0)
+    ok("history_tests: ponderirani model s w = 1 je posteno izvlacenje (20 %, P(6+) = 197/6.724.520), w raste",
+       abs(incl - 0.2) < 1e-12 and abs(six - 197 / 6_724_520) < 1e-15 and w > 1 and
+       abs(HT.weighted_hits(w)[0] - 0.25) < 1e-9 and HT.weighted_hits(2 * w)[1] > HT.weighted_hits(w)[1])
+    adj = HT.holm([0.01, 0.04, 0.03])
+    ok("history_tests: Holmova korekcija", all(abs(x - y) < 1e-12 for x, y in zip(adj, [0.03, 0.06, 0.06])))
+    a = list(range(7))
+    x1, x2, x3, ov, cnt, bc = HT.stats_of([(a, 7), (a, 8), (list(range(7, 14)), 0)])
+    ok("history_tests: statistike (frekvencije, dopunski, preklapanje uzastopnih)",
+       cnt[:14] == [2] * 7 + [1] * 7 and bc[7] == 1 and bc[8] == 1 and bc[0] == 1 and ov == 7 + 0)
+    wf = HT.walk_forward([(a, 7), (a, 8), (a, 9)], start=1, window=1)
+    ok("history_tests: test unaprijed koristi samo ranija izvlacenja",
+       wf["vruci (sva ranija)"] == [14, 2, 2] and wf["vruci (zadnjih 1)"] == [14, 2, 2])
+    with tempfile.TemporaryDirectory() as td:
+        d = Path(td)
+        lines = ["datum,b1,b2,b3,b4,b5,b6,b7,dopunski"]
+        for i in range(130):
+            s = RNG.sample(range(1, 36), 8)
+            lines.append("2020-%03d,%s" % (i, ",".join(str(x) for x in sorted(s[:7]) + [s[7]])))
+        (d / "history.csv").write_text("\n".join(lines) + "\n", encoding="utf-8")
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            code = HT.main(["--dir", str(d), "--sims", "30", "--n", "122"])
+        md = (d / "analiza.md").read_text(encoding="utf-8")
+        ok("history_tests.py: cijeli tok (130 slucajnih izvlacenja, 30 simulacija), napomena i granica P(6+)",
+           code == 0 and "Prošla izvlačenja ne predviđaju buduća" in md and "0,35741 %" in md)
+
+
 def main():
     t0 = time.time()
     binary = L.ensure_binary()
@@ -577,6 +613,7 @@ def main():
     test_xlsx()
     test_program()
     test_backtest(binary)
+    test_history_tests()
     n_ok = sum(1 for _, g in RESULTS if g)
     print("\n" + "=" * 78)
     print("SAZETAK TESTOVA: %d/%d proslo (%.0f s)" % (n_ok, len(RESULTS), time.time() - t0))

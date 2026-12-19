@@ -21,7 +21,7 @@ import l7lib as L
 TEST_COMBO = [1, 5, 9, 14, 22, 30, 35]
 FACT1_COMBOS = [[1, 2, 3, 4, 5, 6, 7], [29, 30, 31, 32, 33, 34, 35], [1, 3, 5, 7, 9, 11, 13],
                 [2, 8, 15, 19, 26, 31, 34], TEST_COMBO]
-CRIT = [("any", "P(bilo koji dobitak)"), ("p4", "P(4+)"), ("p5", "P(5+)"),
+CRIT = [("any", "P(bilo koji dobitak)"), ("p4", "P(4+)"), ("p5", "P(5+)"), ("p6", "P(6+)"),
         ("p61", "P(6+1 ili bolje)"), ("p7", "P(7)")]
 
 
@@ -216,8 +216,9 @@ def build_report(ctx):
                    "dobitak, ali rjeđe više velikih dobitaka u istom izvlačenju; očekivani povrat je isti.")
     out.append("- Sve kombinacije jednako su vjerojatne; P(7) = N/6.724.520 i očekivani povrat po euru ne ovise o "
                "metodi (provjereno točnim prebrojavanjem).")
-    out.append("- P(6+1 ili bolje) je na gornjoj granici jer nijedan par ne dijeli više od 4 broja (činjenica 4); "
-               "to nije rezultat optimizacije.")
+    if max(L.max_common(combos, ctx["played"]) + [0]) <= 4:
+        out.append("- P(6+) i P(6+1 ili bolje) su na gornjoj granici jer nijedan par ne dijeli više od 4 broja "
+                   "(činjenica 4); to nije rezultat optimizacije i ne može se povećati ni jednom metodom.")
     out.append("- Optimizirano leksikografski: P(5+), zatim P(4+), zatim P(bilo koji); %d pokretanja SA, među jednako "
                "dobrima (razlika < 0,0001 pp) bira secrets. Sve brojke su točne (svih %s ishoda)."
                % (ctx["runs"], L.fmt_int(L.NOUT)))
@@ -391,9 +392,9 @@ def run(d):
     say("Faza 4: 20 slucajnih skupova (N = %d, secrets), isti evaluator..." % n)
     rsets = [L.random_set(n, uniq_played) for _ in range(20)]
     rstats = L.eval_sets(binary, rsets, amounts, stake_c, prag_c)
-    rand_avg = {k: Fraction(sum(r[k] for r in rstats), 20) for k in ("any", "p4", "p5", "p61", "p7", "ge_stake", "ge_prag")}
-    single_cnt = {"any": single["any"], "p4": single["p4"], "p5": single["p5"], "p61": single["p61"],
-                  "p7": single["p7"]}
+    rand_avg = {k: Fraction(sum(r[k] for r in rstats), 20) for k in ("any", "p4", "p5", "p6", "p61", "p7", "ge_stake", "ge_prag")}
+    single_cnt = {"any": single["any"], "p4": single["p4"], "p5": single["p5"], "p6": single["p6"],
+                  "p61": single["p61"], "p7": single["p7"]}
     bounds = {k: min(L.NOUT, n * v) for k, v in single_cnt.items()}
     errors = []
     for k, name in CRIT:
@@ -423,6 +424,8 @@ def run(d):
     mc_list = L.max_common(chosen_set, uniq_played)
     if max(mc_list + [0]) <= 4 and chosen_st["p61"] != n * single["p61"]:
         errors.append("cinjenica 4: P(6+1 ili bolje) nije na gornjoj granici")
+    if max(mc_list + [0]) <= 4 and chosen_st["p6"] != n * single["p6"]:
+        errors.append("cinjenica 4: P(6+) nije na gornjoj granici")
     if errors:
         raise Stop(5, "GRESKA u provjerama: %s. Nista nije generirano." % "; ".join(dict.fromkeys(errors)))
     say("  sve vrijednosti <= gornje granice i >= prosjeka slucajnih; cinjenice 2-4 potvrdene.")

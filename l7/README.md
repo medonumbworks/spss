@@ -33,6 +33,10 @@ Homebrewa, npr. `CC=gcc-14 python3 l7.py`; na Windowsima WSL). C program se prev
    na tim izvlačenjima i zapiše `backtest.md`: stvarni rezultat, točno očekivanje za taj skup (C evaluator,
    uz z-vrijednost), prosjek 20 slučajnih skupova i, gdje izvor ima isplate po izvlačenju, novac.
    Prošla izvlačenja ne predviđaju buduća; backtest ne utječe na izbor kombinacija.
+7. `python3 history_tests.py` provjeri je li povijest u skladu s poštenim izvlačenjem (frekvencije brojeva,
+   dopunskog i parova, ovisnost uzastopnih izvlačenja – Monte Carlo p-vrijednosti; test unaprijed za
+   pravila „vrući / hladni / najdulje neizvučeni” – točna hipergeometrijska raspodjela; Holmova korekcija)
+   i izračuna najoptimističniji scenarij koji povijest dopušta. Izlaz `analiza.md`.
 
 Testovi: `python3 tests.py` (oko 1–2 minute). Izlazni kodovi `l7.py`: 0 gotovo, 2 treba upisati ili
 ispraviti ulaz, 3 budžet premašen, 4 C evaluator se ne može pokrenuti, 5 test ili provjera nije prošla.

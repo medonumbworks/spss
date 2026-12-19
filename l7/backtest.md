@@ -1,35 +1,35 @@
-# Backtest 75 kombinacija iz kombinacije.xlsx
+# Backtest 122 kombinacija iz kombinacije.xlsx
 
 > Prošla izvlačenja ne predviđaju buduća: u svakom izvlačenju svih 188.286.560 ishoda jednako je vjerojatno, bez obzira na to što je ranije izvučeno. Ovaj backtest samo opisuje prošlost, ne utječe na izbor kombinacija i kombinacije nisu mijenjane.
 
-Izvlačenja: **852** (2018-10-13 – 2026-12-16), preskočeno neispravnih redaka: 0, duplikata datuma: 0. Ulog po izvlačenju 75,00 EUR, ukupno 63.900,00 EUR.
+Izvlačenja: **852** (2018-10-13 – 2026-12-16), preskočeno neispravnih redaka: 0, duplikata datuma: 0. Ulog po izvlačenju 122,00 EUR, ukupno 103.944,00 EUR.
 
 | Izvlačenja u kojima je skup imao | Ovaj skup | Očekivano (točno) | Prosjek 20 slučajnih (min–max) |
 |---|---:|---:|---:|
-| bilo koji dobitak | 852 | 851,72 ± 0,53 (z = 0,53) | 849,6 (846–852) |
-| 4+ pogotka | 718 | 710,82 ± 10,85 (z = 0,66) | 636,8 (593–671) |
-| 5+ pogodaka | 72 | 76,99 ± 8,37 (z = -0,60) | 76,1 (67–92) |
-| 6+ pogodaka | 0 | 1,87 ± 1,37 (z = -1,37) | 2,0 (0–5) |
-| 6+1 ili 7 | 0 | 0,08 ± 0,28 (z = -0,28) | 0,2 (0–2) |
-| 7 pogodaka | 0 | 0,01 ± 0,10 (z = -0,10) | 0,1 (0–1) |
+| bilo koji dobitak | 852 | 852,00 ± 0,04 (z = 0,04) | 852,0 (852–852) |
+| 4+ pogotka | 810 | 806,58 ± 6,56 (z = 0,52) | 763,6 (739–785) |
+| 5+ pogodaka | 129 | 123,42 ± 10,27 (z = 0,54) | 116,5 (99–127) |
+| 6+ pogodaka | 2 | 3,05 ± 1,74 (z = -0,60) | 2,7 (0–6) |
+| 6+1 ili 7 | 0 | 0,12 ± 0,35 (z = -0,35) | 0,1 (0–1) |
+| 7 pogodaka | 0 | 0,02 ± 0,12 (z = -0,12) | 0,0 (0–0) |
 
 | Razred | Dobitnih kombinacija | Očekivano (točno) | Prosjek slučajnih |
 |---|---:|---:|---:|
-| 7 | 0 | 0,01 | 0,1 |
-| 6+1 | 0 | 0,07 | 0,1 |
-| 6 | 0 | 1,80 | 1,9 |
-| 5+1 | 5 | 5,39 | 5,1 |
-| 5 | 67 | 70,04 | 72,9 |
-| 4+1 | 137 | 116,74 | 120,1 |
-| 4 | 968 | 972,82 | 960,4 |
-| 3+1 | 979 | 972,82 | 971,8 |
-| 0+1 | 2.829 | 2.812,85 | 2.795,3 |
-| ukupno | 4.985 | 4.952,53 | 4.927,5 |
+| 7 | 0 | 0,02 | 0,0 |
+| 6+1 | 0 | 0,11 | 0,1 |
+| 6 | 2 | 2,92 | 2,6 |
+| 5+1 | 6 | 8,76 | 8,2 |
+| 5 | 126 | 113,94 | 114,2 |
+| 4+1 | 186 | 189,89 | 187,4 |
+| 4 | 1.608 | 1.582,46 | 1.581,3 |
+| 3+1 | 1.587 | 1.582,46 | 1.586,6 |
+| 0+1 | 4.568 | 4.575,56 | 4.581,5 |
+| ukupno | 8.083 | 8.056,12 | 8.061,7 |
 
-Najbolji rezultat: **5+1** – 5× (2020-07-29 kombinacija 26; 2020-10-28 kombinacija 30; 2022-09-24 kombinacija 70; 2025-04-09 kombinacija 6; 2026-02-18 kombinacija 34).
-Ostali rezultati 5 i bolji: 5 – 2018-11-10 (kombinacija 57); 5 – 2019-01-09 (kombinacija 64); 5 – 2019-03-13 (kombinacija 49); 5 – 2019-04-24 (kombinacija 19); 5 – 2019-05-18 (kombinacija 65); 5 – 2019-07-20 (kombinacija 66); 5 – 2019-08-10 (kombinacija 56); 5 – 2019-08-17 (kombinacija 50); 5 – 2019-08-21 (kombinacija 25); 5 – 2019-10-23 (kombinacija 10); 5 – 2019-12-14 (kombinacija 2); 5 – 2020-02-08 (kombinacija 28); ....
+Najbolji rezultat: **6** – 2× (2022-06-01 kombinacija 94; 2023-08-30 kombinacija 89).
+Ostali rezultati 5 i bolji: 5+1 – 2020-06-17 (kombinacija 67); 5+1 – 2022-11-26 (kombinacija 12); 5+1 – 2023-06-28 (kombinacija 29); 5+1 – 2023-11-25 (kombinacija 112); 5+1 – 2026-07-04 (kombinacija 119); 5+1 – 2026-11-25 (kombinacija 84); 5 – 2018-12-26 (kombinacija 17); 5 – 2019-01-02 (kombinacija 46); 5 – 2019-02-02 (kombinacija 113); 5 – 2019-04-13 (kombinacija 63); 5 – 2019-04-20 (kombinacija 24); 5 – 2019-05-01 (kombinacija 107); ....
 
-Novac – stvarne isplate po dobitniku (payouts.csv), samo izvlačenja za koja izvor ima isplate: **297** (2024-01-03 – 2026-12-16). Uloženo 22.275,00 EUR, dobiveno **4.952,33 EUR** (povrat 22,2 %); točno očekivanje za bilo koji skup od 75 kombinacija 7.251,10 EUR (bez razreda koje nitko nije osvojio, pa je to donja granica); prosjek 20 slučajnih skupova 6.944,74 EUR (4.526,81 EUR – 14.418,39 EUR).
+Novac – stvarne isplate po dobitniku (payouts.csv), samo izvlačenja za koja izvor ima isplate: **297** (2024-01-03 – 2026-12-16). Uloženo 36.234,00 EUR, dobiveno **8.731,47 EUR** (povrat 24,1 %); točno očekivanje za bilo koji skup od 122 kombinacija 11.795,12 EUR (bez razreda koje nitko nije osvojio, pa je to donja granica); prosjek 20 slučajnih skupova 11.487,59 EUR (6.849,73 EUR – 17.505,90 EUR).
 Iznos je gornja procjena: u razredima s dijeljenim fondom vaš bi dobitni listić smanjio isplatu po dobitniku.
 
 z = (stvarno − očekivano) / standardna devijacija; izvlačenja su neovisna, pa je broj izvlačenja s događajem binomni. |z| < 2 znači da je rezultat u granicama slučajnosti.
