@@ -1,0 +1,1 @@
+# vec uplacene kombinacije za isto izvlacenje, jedna po retku, npr.: 3 11 19 27 36 44

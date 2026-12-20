@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """check.py - provjera nakon izvlacenja Loto 6.
 
-Pokretanje:  python3 check.py B1 B2 B3 B4 B5 B6 DOPUNSKI   [--dir D]
+Pokretanje:  python3 check.py B1 B2 B3 B4 B5 B6 DOPUNSKI   [--dir D] [--joker JJJJJJ]
              python3 check.py                             (pita za brojeve)
 Za svaku kombinaciju iz played.txt i iz kombinacije.xlsx ispisuje pogotke, razred i dobitak
-prema prizes.csv, te ukupni dobitak.
+prema prizes.csv, te ukupni dobitak.  Uz --joker i list "joker" u kombinacije.xlsx za svaki Joker
+broj ispisuje koliko znamenki zaredom pogada zdesna i slijeva (pravila Jokera nisu provjerena).
 """
 import argparse
 import re
@@ -81,6 +82,33 @@ def report(d, draw, bonus, out=print):
     return {"winning": winning, "total": total if amounts else None, "rows": rows}
 
 
+def joker_report(d, joker, out=print):
+    kx = d / "kombinacije.xlsx"
+    rows = []
+    if kx.exists():
+        try:
+            rows = L.read_xlsx(kx, "joker")[1:]
+        except L.InputError:
+            rows = []
+    if not rows:
+        out("Joker: kombinacije.xlsx nema list 'joker'.")
+        return []
+    out("Joker izvucen: %s" % joker)
+    res = []
+    for r in rows:
+        v = r[1] if len(r) > 1 else None
+        x = "%06d" % int(v) if isinstance(v, (int, float)) else str(v or "").strip()
+        if not re.fullmatch(r"\d{6}", x):
+            out("  %s) neispravan Joker broj u tablici: %r" % (r[0], v))
+            continue
+        right = next((k for k in range(6) if x[5 - k] != joker[5 - k]), 6)
+        left = next((k for k in range(6) if x[k] != joker[k]), 6)
+        res.append((x, right, left))
+        out("  %3s) %s   zdesna %d   slijeva %d" % (r[0], x, right, left))
+    out("  (pogodene znamenke zaredom; smjer i dobitni razredi Jokera nisu provjereni, iznos nepoznat)")
+    return res
+
+
 def main(argv=None):
     try:
         sys.stdout.reconfigure(errors="replace")
@@ -89,7 +117,11 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description="Provjera kombinacija nakon izvlacenja Loto 6")
     ap.add_argument("brojevi", nargs="*", help="6 izvucenih brojeva i dopunski")
     ap.add_argument("--dir", default=str(L.PROJECT_DIR), help="direktorij s played.txt, kombinacije.xlsx, prizes.csv")
+    ap.add_argument("--joker", help="izvuceni Joker broj (6 znamenki)")
     args = ap.parse_args(argv)
+    if args.joker is not None and not re.fullmatch(r"\d{6}", args.joker):
+        print("GRESKA: Joker broj mora imati tocno 6 znamenki")
+        return 2
     try:
         raw = args.brojevi
         if not raw:
@@ -97,6 +129,8 @@ def main(argv=None):
         nums = [int(x) for x in raw if x]
         draw, bonus = parse_draw(nums)
         report(Path(args.dir), draw, bonus)
+        if args.joker is not None:
+            joker_report(Path(args.dir), args.joker)
     except ValueError:
         print("GRESKA: brojevi moraju biti cijeli brojevi")
         return 2

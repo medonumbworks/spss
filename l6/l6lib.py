@@ -322,10 +322,11 @@ def classify(ticket, draw, bonus):
 C_FLAGS = ["-O3", "-march=native", "-fopenmp"]
 
 
-def ensure_binary(quiet=False):
-    """Prevodi l6eval.c (gcc -O3 -march=native -fopenmp) ako binarna datoteka ne postoji ili je starija."""
-    src = PROJECT_DIR / "l6eval.c"
-    out = PROJECT_DIR / "build" / "l6eval"
+def ensure_binary(quiet=False, name="l6eval"):
+    """Prevodi name.c (zadano l6eval.c; gcc -O3 -march=native -fopenmp) ako binarna datoteka ne postoji ili je
+    starija od izvora."""
+    src = PROJECT_DIR / (name + ".c")
+    out = PROJECT_DIR / "build" / name
     if out.exists() and out.stat().st_mtime >= src.stat().st_mtime:
         return out
     cc = os.environ.get("CC") or shutil.which("gcc") or shutil.which("cc")
@@ -334,7 +335,7 @@ def ensure_binary(quiet=False):
     out.parent.mkdir(parents=True, exist_ok=True)
     cmd = [cc] + C_FLAGS + ["-o", str(out), str(src), "-lm"]
     if not quiet:
-        print("Prevodim C evaluator:", " ".join(cmd))
+        print("Prevodim %s:" % src.name, " ".join(cmd))
     p = subprocess.run(cmd, capture_output=True, text=True)
     if p.returncode != 0:
         raise EvalError("prevodenje nije uspjelo:\n" + p.stderr.strip())
@@ -570,20 +571,20 @@ def _col(i):
     return s
 
 
-_CT = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
-       '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
-       '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
-       '<Default Extension="xml" ContentType="application/xml"/>'
-       '<Override PartName="/xl/workbook.xml" '
-       'ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'
-       '<Override PartName="/xl/worksheets/sheet1.xml" '
-       'ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'
-       '<Override PartName="/xl/styles.xml" '
-       'ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'
-       '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>'
-       '<Override PartName="/docProps/app.xml" '
-       'ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/>'
-       '</Types>')
+_CT_HEAD = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
+            '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+            '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+            '<Default Extension="xml" ContentType="application/xml"/>'
+            '<Override PartName="/xl/workbook.xml" '
+            'ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>')
+_CT_SHEET = ('<Override PartName="/xl/worksheets/sheet%d.xml" '
+             'ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>')
+_CT_TAIL = ('<Override PartName="/xl/styles.xml" '
+            'ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'
+            '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>'
+            '<Override PartName="/docProps/app.xml" '
+            'ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/>'
+            '</Types>')
 _RELS = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
          '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
          '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" '
@@ -593,13 +594,13 @@ _RELS = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
          '<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties" '
          'Target="docProps/app.xml"/>'
          '</Relationships>')
-_WB_RELS = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
-            '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
-            '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" '
-            'Target="worksheets/sheet1.xml"/>'
-            '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" '
-            'Target="styles.xml"/>'
-            '</Relationships>')
+_WB_RELS_HEAD = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
+                 '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">')
+_WB_RELS_SHEET = ('<Relationship Id="rId%d" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" '
+                  'Target="worksheets/sheet%d.xml"/>')
+_WB_RELS_TAIL = ('<Relationship Id="rId%d" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" '
+                 'Target="styles.xml"/>'
+                 '</Relationships>')
 _STYLES = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
            '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
            '<fonts count="2"><font><sz val="11"/><name val="Calibri"/><family val="2"/></font>'
@@ -619,6 +620,10 @@ _APP = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
 
 def write_xlsx(path, sheet_name, headers, rows):
     """Jedan list, bez formula: brojevi kao brojevi, tekst kao inline tekst."""
+    write_xlsx_sheets(path, [(sheet_name, headers, rows)])
+
+
+def _sheet_xml(headers, rows):
     def cell(ref, v, style=0):
         st = ' s="%d"' % style if style else ""
         if isinstance(v, bool) or not isinstance(v, (int, float)):
@@ -638,10 +643,24 @@ def write_xlsx(path, sheet_name, headers, rows):
             xml.append(cell("%s%d" % (_col(ci), ri), v, 1 if ri == 1 else 0))
         xml.append("</row>")
     xml.append("</sheetData></worksheet>")
+    return "".join(xml)
+
+
+def write_xlsx_sheets(path, sheets):
+    """Vise listova [(ime, zaglavlje, retci), ...], bez formula: brojevi kao brojevi, tekst kao inline tekst."""
+    if not sheets:
+        raise ValueError("barem jedan list")
+    names = [str(n) for n, _, _ in sheets]
+    if len(set(names)) != len(names) or any(not n or len(n) > 31 or re.search(r"[\\/?*\[\]:]", n) for n in names):
+        raise ValueError("neispravna imena listova: %r" % (names,))
+    k = len(sheets)
+    ct = _CT_HEAD + "".join(_CT_SHEET % (i + 1) for i in range(k)) + _CT_TAIL
+    rels = _WB_RELS_HEAD + "".join(_WB_RELS_SHEET % (i + 1, i + 1) for i in range(k)) + _WB_RELS_TAIL % (k + 1)
     wb = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
           '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '
           'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
-          '<sheets><sheet name="%s" sheetId="1" r:id="rId1"/></sheets></workbook>' % escape(sheet_name))
+          '<sheets>%s</sheets></workbook>' % "".join('<sheet name="%s" sheetId="%d" r:id="rId%d"/>'
+                                                     % (escape(n), i + 1, i + 1) for i, n in enumerate(names)))
     core = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
             '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" '
             'xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" '
@@ -649,14 +668,15 @@ def write_xlsx(path, sheet_name, headers, rows):
             '<dc:title>kombinacije</dc:title><dc:creator>l6</dc:creator></cp:coreProperties>')
     tmp = Path(str(path) + ".tmp")
     with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as z:
-        z.writestr("[Content_Types].xml", _CT)
+        z.writestr("[Content_Types].xml", ct)
         z.writestr("_rels/.rels", _RELS)
         z.writestr("docProps/core.xml", core)
         z.writestr("docProps/app.xml", _APP)
         z.writestr("xl/workbook.xml", wb)
-        z.writestr("xl/_rels/workbook.xml.rels", _WB_RELS)
+        z.writestr("xl/_rels/workbook.xml.rels", rels)
         z.writestr("xl/styles.xml", _STYLES)
-        z.writestr("xl/worksheets/sheet1.xml", "".join(xml))
+        for i, (_, headers, rows) in enumerate(sheets):
+            z.writestr("xl/worksheets/sheet%d.xml" % (i + 1), _sheet_xml(headers, rows))
     os.replace(tmp, path)
 
 

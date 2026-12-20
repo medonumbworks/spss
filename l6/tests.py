@@ -9,6 +9,7 @@ l6.py s privremenom konfiguracijom u privremenom direktoriju, izbor.py (nabrajan
 prema potpunom pretrazivanju, cijeli tok) te fetch_history.py (sinteticke stranice izvora).
 """
 import io
+import re
 import secrets
 import subprocess
 import sys
@@ -577,6 +578,114 @@ def test_konacno(binary):
            code == 2 and "ne postoji" in txt and not (d / "out3").exists())
 
 
+def test_sustav(binary):
+    print("\n== sustav.py / sustav.c: puni sustavi i Joker")
+    import sustav as SU
+    try:
+        sbin = L.ensure_binary(name="sustav")
+    except L.EvalError as e:
+        ok("sustav.c se prevodi", False, str(e))
+        return
+    rng = secrets.SystemRandom()
+    for K in (7, 8):
+        good, lines, _ = SU.phase_sustav(binary, sbin, K, rng)
+        ok("K = %d: jedan sustav i parna preklapanja m = 0..%d: formula = sustav.c = l6eval" % (K, K), good,
+           " | ".join(lines))
+    # jaka preklapanja (bazen od 11 brojeva): brojaci = l6eval
+    pool = rng.sample(range(1, NN + 1), 11)
+    systems = list({L.to_mask(rng.sample(pool, 7)) for _ in range(5)})
+    ev = L.eval_sets(binary, [[t for s in systems for t in SU.expand(s)]], detail=False)[0]
+    ok("sustav.c count: %d sustava iz 11 brojeva (velika preklapanja) = l6eval (5+, 4+, bilo koji)" % len(systems),
+       SU.c_count(sbin, systems, 7) == {k: ev[k] for k in ("p5", "p4", "any")})
+    # pretraga: brojaci = l6eval i potpuna provjera lokalnog optimuma (svaki susjed prebrojen ispocetka)
+    for nosusj, maxc in ((False, 5), (True, 1)):
+        runs = SU.c_search(sbin, 3, 7, nosusj, maxc, [L.new_seed() for _ in range(2)], 1_000_000)
+        evr = L.eval_sets(binary, [[t for s in r["sys"] for t in SU.expand(s)] for r in runs], detail=False)
+        same = all((e["p5"], e["p4"], e["any"]) == tuple(L.NBON * r[k] for k in ("V5", "V4", "V3"))
+                   for e, r in zip(evr, runs))
+        legal = all(not (nosusj and L.has_consecutive(s)) for r in runs for s in r["sys"]) and \
+            all(max(SU.max_common_sys(r["sys"])) <= maxc for r in runs)
+        chk = [SU.run_c(sbin, "check", "3 7 %d %d %s\n" % (1 if nosusj else 0, maxc, " ".join(map(str, r["sys"]))))
+               .split() for r in runs]
+        local = all(int(c[5]) == 0 and int(c[4]) > 0 and [int(v) for v in c[1:4]] == [r["V5"], r["V4"], r["V3"]]
+                    for c, r in zip(chk, runs))
+        ok("pretraga (3 sustava, BEZ_SUSJEDNIH = %s, MAX_ZAJEDNICKIH = %d): vlastite provjere, brojaci = l6eval, "
+           "pravila postovana, lokalni optimum (%s susjeda prebrojeno ispocetka, nijedan bolji)"
+           % (nosusj, maxc, "/".join(c[4] for c in chk)), all(r["ok"] for r in runs) and same and legal and local)
+    # Joker
+    js = SU.joker_set(10, rng)
+    f, e = SU.joker_formula(js), SU.joker_enum(js)
+    ok("Joker: 10 brojeva, na svakom mjestu sve znamenke 0-9; P(>= k zdesna/slijeva) = 10 / 10^k (nabrajanje = formula)",
+       all(len({x[q] for x in js}) == 10 for q in range(6)) and f == e and
+       f["desno"] == f["lijevo"] == [min(10 ** 6, 10 * 10 ** (6 - k)) for k in range(1, 7)])
+    rnd = ["000001", "100001", "123456", "123450", "923456"]
+    ok("Joker: skup s ponovljenim zavrsecima/pocecima: nabrajanje svih 10^6 = formula", SU.joker_formula(rnd) ==
+       SU.joker_enum(rnd) == {"desno": [300000, 30000, 3000, 300, 30, 5], "lijevo": [300000, 40000, 4000, 400, 40, 5]})
+    # xlsx s vise listova
+    with tempfile.TemporaryDirectory() as td:
+        p = Path(td) / "v.xlsx"
+        a = [["br", "B1"], [[1, 5], [2, 7]]]
+        L.write_xlsx_sheets(p, [("sustavi", *a), ("kombinacije", L.XLSX_HEADERS, [[1, 1, 2, 3, 4, 5, 6, 5, "DA"]]),
+                                ("joker", ["br", "joker"], [[1, "012345"]])])
+        good = L.read_xlsx(p, "sustavi") == [a[0]] + a[1] and L.read_xlsx(p, "joker") == [["br", "joker"], [1, "012345"]] \
+            and L.read_combinations_xlsx(p) == [L.to_mask(range(1, 7))]
+        try:
+            import openpyxl
+            wb = openpyxl.load_workbook(p)
+            good &= wb.sheetnames == ["sustavi", "kombinacije", "joker"] and wb["joker"]["B2"].value == "012345"
+        except ImportError:
+            pass
+        ok("xlsx s tri lista (sustavi, kombinacije, joker): vlastiti citac i openpyxl, Joker kao tekst (vodeca nula)", good)
+
+    def run_su(d):
+        q = subprocess.run([sys.executable, str(HERE / "sustav.py"), "--dir", str(d)], capture_output=True, text=True,
+                           timeout=1800)
+        return q.returncode, q.stdout + q.stderr
+
+    with tempfile.TemporaryDirectory() as td:
+        d = Path(td)
+        code, out = run_su(d)
+        ok("sustav.py: bez config.py => predlozak i stop (2)", code == 2 and (d / "config.py").exists()
+           and "N = None" in (d / "config.py").read_text(encoding="utf-8"))
+        cfg = ("N = 2\nK = 7\nCIJENA = 0.25\nBUDZET_EUR = %s\nJOKER_N = 3\nCIJENA_JOKER = %s\n"
+               "BEZ_SUSJEDNIH = False\nMAX_ZAJEDNICKIH = 5\n")
+        (d / "config.py").write_text(cfg % (3.5, "0.5"), encoding="utf-8")
+        code, out = run_su(d)
+        ok("sustav.py: 2 x 7 x 0,25 + Joker 3 x 0,50 = 5,00 > 3,50 => stop (3), nista se ne zapisuje",
+           code == 3 and "budzet premasen" in out and not (d / "kombinacije.xlsx").exists())
+        (d / "config.py").write_text(cfg % (5, "None"), encoding="utf-8")
+        (d / "played.txt").write_text("1 2 3 4 5 6\n", encoding="utf-8")
+        code, out = run_su(d)
+        ok("sustav.py: played.txt nije prazan => stop (2)", code == 2 and "nista nije" in out)
+        (d / "played.txt").write_text(L.PLAYED_TEMPLATE, encoding="utf-8")
+        t0 = time.time()
+        code, out = run_su(d)
+        x = d / "kombinacije.xlsx"
+        sus = L.read_xlsx(x, "sustavi") if x.exists() else [[]]
+        kom = L.read_combinations_xlsx(x) if x.exists() else []
+        jok = L.read_xlsx(x, "joker") if x.exists() else [[]]
+        rep = (d / "report.md").read_text(encoding="utf-8") if (d / "report.md").exists() else ""
+        systems = [L.to_mask(r[1:8]) for r in sus[1:]] if len(sus) == 3 else []
+        exp = [t for s in systems for t in SU.expand(s)]
+        st = L.eval_sets(binary, [exp], detail=False)[0] if exp else {}
+        good = (code == 0 and sus[0] == ["br"] + ["B%d" % i for i in range(1, 8)] + ["max_zajednickih", "susjedni"]
+                and len(sus) == 3 and kom == exp and len(set(kom)) == 14 and len(jok) == 4
+                and all(re.fullmatch(r"\d{6}", str(r[1])) for r in jok[1:])
+                and all(len({str(r[1])[q] for r in jok[1:]}) == 3 for q in range(6))
+                and L.fmt_pct(Fraction(st.get("p4", 0), L.NOUT)) in rep and len(rep.splitlines()) <= 60
+                and "nisu provjerena" in rep)
+        ok("sustav.py: cijeli tok (2 sustava, 3 Jokera): izlaz 0; listovi sustavi/kombinacije/joker; izvjestaj = "
+           "C evaluator; najvise jedna stranica", good, "%.0f s" % (time.time() - t0) if code == 0 else out[-500:])
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            c2 = check.main([str(v) for v in L.from_mask(exp[0])] + [str(next(v for v in range(1, NN + 1)
+                                                                            if v not in L.from_mask(exp[0])))]
+                            + ["--dir", str(d), "--joker", str(jok[1][1]) if len(jok) > 1 else "000000"])
+        txt = buf.getvalue()
+        ok("check.py --joker na izlazu sustav.py: 14 kombinacija, prva ima 6 pogodaka, Joker 1 pogada 6 zdesna i slijeva",
+           c2 == 0 and "kombinacije.xlsx (14)" in txt and "pogodaka 6" in txt and "zdesna 6   slijeva 6" in txt)
+
+
 def run_l6(d, timeout=1800):
     p = subprocess.run([sys.executable, str(HERE / "l6.py"), "--dir", str(d)], capture_output=True, text=True,
                        timeout=timeout)
@@ -774,6 +883,7 @@ def main():
     test_report_layout()
     test_izbor(binary)
     test_konacno(binary)
+    test_sustav(binary)
     test_fetch_history()
     test_program()
     n_ok = sum(1 for _, g in RESULTS if g)

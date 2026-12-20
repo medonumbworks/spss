@@ -60,6 +60,19 @@ jedna tablica `konacno/kombinacije.xlsx` (list „kombinacije”, bez formula): 
 `konacno/report.md` daje točne vjerojatnosti svih 300 (C evaluator, iz zapisane datoteke). Nakon
 izvlačenja: `python3 check.py ... --dir konacno` provjeri svih 300.
 
+### Puni sustavi i Joker (`sustav.py`, `sustav.c`, `sustav50/`)
+
+`python3 sustav.py --dir sustav50` – N punih sustava od K brojeva (`config.py`: N = 50, K = 7, dakle 350
+kombinacija) i JOKER_N Joker brojeva, kad ništa nije uplaćeno. Za puni sustav S neka kombinacija ima ≥ k
+pogodaka točno kad je |izvlačenje ∩ S| ≥ k, pa `sustav.c` broji 5+, 4+ i 3+ točno po svih 8.145.060
+izvlačenja. Pretraga: 20 pokretanja (seedovi iz `secrets`), kaljenje na točnim parnim preklapanjima pa
+lokalna pretraga s točnim brojačima, leksikografski 5+ → 4+ → bilo koji; konačne brojke računa `l6eval`
+na razvijenim kombinacijama i moraju se slagati s brojačima. Usporedbe: slučajni sustavi, isti broj
+zasebnih slučajnih kombinacija, gornje granice. Joker: na svakom od 6 mjesta svaka znamenka najviše
+jednom (pravila Jokera nisu provjerena; `CIJENA_JOKER = None` = nepoznata cijena). Izlaz:
+`kombinacije.xlsx` s listovima „sustavi”, „kombinacije” (350, stupac `sustav`) i „joker”, te `report.md`.
+Nakon izvlačenja: `python3 check.py 6 16 23 28 39 40 24 --dir sustav50 --joker 252878`.
+
 Testovi: `python3 tests.py` (nekoliko minuta). Izlazni kodovi `l6.py`: 0 gotovo, 2 treba upisati ili
 ispraviti ulaz, 3 budžet premašen, 4 C evaluator se ne može pokrenuti, 5 test ili provjera nije prošla.
 
