@@ -1,0 +1,64 @@
+{
+ "izvor": "www.lotteryextreme.com (mjesecne stranice rezultata)",
+ "preuzeto": "2026-12-20",
+ "igre": {
+  "loto6": {
+   "stranica": "https://www.lotteryextreme.com/croatia/loto6od45-results",
+   "mjeseci": 408,
+   "mjeseci_bez_stranice": [],
+   "redova_drugog_mjeseca": 0,
+   "izvlacenja": 2226,
+   "prvo_izvlacenje": "1993-01-03",
+   "zadnje_izvlacenje": "2026-12-17",
+   "s_jokerom": 1091,
+   "prvi_joker": "2014-10-05",
+   "zadnji_joker": "2026-12-17",
+   "ostale_vrijednosti_polja_joker": {
+    "[6]": 1135
+   },
+   "bez_jokera_nakon_prvog_jokera": [],
+   "izvlacenja_kojih_nema_u_izvoru": [
+    "12. kolo 2018. (izmedju 2018-03-18 i 2018-03-25)",
+    "25. kolo 2019. (izmedju 2019-03-24 i 2019-03-31)"
+   ]
+  },
+  "loto7": {
+   "stranica": "https://www.lotteryextreme.com/croatia/loto7-results",
+   "mjeseci": 423,
+   "mjeseci_bez_stranice": [],
+   "redova_drugog_mjeseca": 0,
+   "izvlacenja": 2953,
+   "prvo_izvlacenje": "1991-10-15",
+   "zadnje_izvlacenje": "2026-12-19",
+   "s_jokerom": 588,
+   "prvi_joker": "2021-05-05",
+   "zadnji_joker": "2026-12-19",
+   "ostale_vrijednosti_polja_joker": {
+    "A": 524,
+    "B": 504
+   },
+   "zadnje_izvlacenje_7od39": "2018-10-10",
+   "bez_jokera_nakon_prvog_jokera": [],
+   "izvlacenja_kojih_nema_u_izvoru": []
+  }
+ },
+ "joker_brojeva_ukupno": 1679,
+ "isti_joker_vise_puta": {
+  "813996": [
+   "Loto 6/45 2019-11-10",
+   "Loto 7 2023-10-21"
+  ],
+  "658403": [
+   "Loto 6/45 2020-05-21",
+   "Loto 7 2021-06-26"
+  ]
+ },
+ "problemi": [
+  "loto6 2003-06-08 (23. kolo): dopunski broj u izvoru neispravan (38)",
+  "loto6 2011-08-28 (35. kolo): glavni brojevi u izvoru neispravni (4 8 17 34 35 46)",
+  "loto6 2023-07-06 (53. kolo): polje Joker u izvoru prazno ('[6]'), broj 457378 stoji na mjestu dopunskog broja - vjerojatno Joker, nepotvrdjeno",
+  "loto6 2024-11-17 (92. kolo): glavni brojevi u izvoru nedostaju",
+  "loto7 2022-08-17 (66. kolo): glavni brojevi u izvoru neispravni (1 2 4 9 1018 25)",
+  "loto7 2024-11-16 (92. kolo): glavni brojevi u izvoru nedostaju"
+ ]
+}

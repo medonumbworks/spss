@@ -139,14 +139,21 @@ def main(argv=None):
     else:
         L.append("preskoceno (--uzorak 0)")
 
-    L += ["", "## 3. Dani izvlacenja i razmaci", ""]
+    L += ["", "## 3. Dani izvlacenja i redni brojevi kola", "",
+          "Kolo (redni broj izvlacenja Lota u godini) mora rasti za 1; rupa znaci izvlacenje koje izvor nema.", ""]
     for g, days in DANI_IGRE.items():
-        ds = sorted(dt.date.fromisoformat(r["datum"]) for r in rows if r["igra"] == g)
-        odd = [d for d in ds if d.weekday() not in days]
-        gaps = [(x, y) for x, y in zip(ds, ds[1:]) if (y - x).days > 4]
-        L.append("* %s: %d izvlacenja, %s - %s; izvan uobicajenih dana: %s; razmaci > 4 dana: %s" % (
-            g, len(ds), ds[0], ds[-1], ", ".join(map(str, odd)) or "nema",
-            ", ".join("%s -> %s" % p for p in gaps) or "nema"))
+        rs = sorted(((dt.date.fromisoformat(r["datum"]), int(r["kolo_lota"])) for r in rows if r["igra"] == g))
+        odd = [d for d, _ in rs if d.weekday() not in days]
+        holes = []
+        for (d1, k1), (d2, k2) in zip(rs, rs[1:]):
+            if d1.year == d2.year and k2 != k1 + 1:
+                holes.append("%d. kolo %d. (izmedju %s i %s)" % (k1 + 1, d1.year, d1, d2) if k2 == k1 + 2 else
+                             "kola %d-%d %d. (izmedju %s i %s)" % (k1 + 1, k2 - 1, d1.year, d1, d2))
+            elif d1.year != d2.year and k2 != 1:
+                holes.append("kola 1-%d %d. (prije %s)" % (k2 - 1, d2.year, d2))
+        L.append("* %s: %d izvlacenja s Jokerom, %s - %s; izvan uobicajenih dana: %s; izvlacenja kojih nema "
+                 "u izvoru: %s" % (g, len(rs), rs[0][0], rs[-1][0], ", ".join(str(d) for d in odd) or "nema",
+                                   "; ".join(holes) or "nema"))
 
     L += ["", "## 4. Ponavljanja i znamenke", ""]
     rep = {k: v for k, v in allj.items() if len(v) > 1}

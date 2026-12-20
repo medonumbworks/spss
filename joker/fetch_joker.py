@@ -11,11 +11,18 @@ samo cache.
 
 Pokretanje:  python3 -I fetch_joker.py [--cache DIR] [--outdir DIR] [--offline] [--delay S]
 
+Zapisuje u --outdir: joker_povijest.csv i .xlsx (svi Joker brojevi), sva_loto_izvlacenja.csv (sva Loto
+izvlacenja iz arhive, s Jokerom gdje ga izvor ima) i sazetak.json (pokrivenost, rupe, problemi).
+
 Pravila (nista se ne pogada ni ne popravlja):
 * Joker se prihvaca samo ako je tocno 6 znamenki (vodece nule ostaju, npr. 069328);
   sve drugo sto izvor ima u polju Joker (prazno, "A", "B", "[6]" ...) znaci "nema podatka";
-* izvlacenje se prihvaca samo s ispravnim glavnim brojevima (6 razlicitih 1-45 za Loto 6/45,
-  7 razlicitih 1-39 / 1-35 za Loto 7); neispravna izvlacenja se ispisuju i izostavljaju;
+* glavni brojevi su ispravni samo kao 6 razlicitih 1-45 (Loto 6/45) odnosno 7 razlicitih 1-39 / 1-35
+  (Loto 7), dopunski samo kao jedan broj u istom rasponu koji nije medu glavnima; neispravan zapis
+  glavnih brojeva ili dopunskog se ne popravlja nego ostaje prazan, uz napomenu, a Joker tog
+  izvlacenja vrijedi ako je sam ispravan;
+* jedina iznimka: kad je polje Joker prazno, a na mjestu dopunskog broja stoji sesteroznamenkasti
+  broj (pomaknut zapis u izvoru), taj se broj uzima kao Joker s napomenom "nepotvrdjeno";
 * dva razlicita zapisa za isti datum iste igre: izvlacenje se izostavlja i ispisuje.
 Samo standardna biblioteka (+ openpyxl ako postoji, za .xlsx).
 """
@@ -86,12 +93,13 @@ def parse_month(text):
         if not h:
             continue
         ul = UL_RE.search(chunk)
-        main, bon = [], []
+        main, bon_raw = [], []
         if ul:
             parts = re.split(r'(?i)<li class="dbx">', ul.group("ul"))
             main = [int(x) for x in re.findall(r"(?i)<li>\s*(\d+)", parts[0])]
             if len(parts) > 1:
-                bon = [int(x) for x in re.findall(r"(?i)<li>\s*(\d+)", parts[1])]
+                bon_raw = re.findall(r"(?i)<li>\s*(\d+)", parts[1])
+        bon = [int(x) for x in bon_raw]
         j = JOKER_RE.search(chunk)
         out.append({
             "datum": dt.date(int(h.group("y")), int(h.group("m")), int(h.group("d"))),
@@ -99,6 +107,7 @@ def parse_month(text):
             "igra_izvor": h.group("game").strip(),
             "glavni": main,
             "dopunski": bon,
+            "dopunski_sirovo": bon_raw,
             "joker_sirovo": j.group("j").strip() if j else None,
         })
     return out
@@ -115,6 +124,11 @@ def valid_main(key, main):
     n = GAMES[key][3]
     top = 45 if key == "loto6" else 39
     return len(main) == n and len(set(main)) == n and all(1 <= x <= top for x in main)
+
+
+def valid_bonus(key, main, bon):
+    top = 45 if key == "loto6" else 39
+    return len(bon) == 1 and 1 <= bon[0] <= top and bon[0] not in main
 
 
 def main(argv=None):
@@ -172,21 +186,37 @@ def main(argv=None):
             if d in dup:
                 problems.append("%s %s: dva razlicita zapisa za isti datum - izostavljeno" % (key, d))
                 continue
-            if not r["igra_izvor"].lower().startswith(src_name) or not valid_main(key, r["glavni"]):
-                problems.append("%s %s (%d. kolo): neispravan zapis izvlacenja (%s %s) - izostavljeno" % (
-                    key, d, r["kolo"], r["glavni"] or "-", r["dopunski"] or "-"))
+            if not r["igra_izvor"].lower().startswith(src_name):
+                problems.append("%s %s (%d. kolo): nepoznata igra u izvoru (%s) - izostavljeno" % (
+                    key, d, r["kolo"], r["igra_izvor"]))
                 continue
             n_draws += 1
+            notes = []
+            main_ok = valid_main(key, r["glavni"])
+            bon_ok = main_ok and valid_bonus(key, r["glavni"], r["dopunski"])
             jr = r["joker_sirovo"] or ""
-            ok = re.fullmatch(r"\d{6}", jr) is not None
-            if ok:
+            joker = jr if re.fullmatch(r"\d{6}", jr) else None
+            braw = r["dopunski_sirovo"]
+            if not joker and len(braw) == 1 and re.fullmatch(r"\d{6}", braw[0]) and main_ok:
+                joker = braw[0]
+                notes.append("polje Joker u izvoru prazno ('%s'), broj %s stoji na mjestu dopunskog broja - "
+                             "vjerojatno Joker, nepotvrdjeno" % (jr, joker))
+            if not main_ok:
+                notes.append("glavni brojevi u izvoru %s" % (
+                    "nedostaju" if not r["glavni"] else "neispravni (%s)" % " ".join(map(str, r["glavni"]))))
+            elif not bon_ok and not notes and r["dopunski"]:
+                notes.append("dopunski broj u izvoru neispravan (%s)" % " ".join(braw))
+            if notes:
+                problems.append("%s %s (%d. kolo): %s" % (key, d, r["kolo"], "; ".join(notes)))
+            if joker:
                 n_joker += 1
             elif jr:
                 raw_other[jr] += 1
             records.append({
                 "igra": game_label(key, d, end_739), "kljuc": key, "datum": d, "kolo": r["kolo"],
-                "glavni": sorted(r["glavni"]), "dopunski": r["dopunski"][0] if len(r["dopunski"]) == 1 else None,
-                "joker": jr if ok else None, "joker_sirovo": jr,
+                "glavni": sorted(r["glavni"]) if main_ok else None,
+                "dopunski": r["dopunski"][0] if bon_ok else None,
+                "joker": joker, "joker_sirovo": jr, "napomena": "; ".join(notes),
             })
         jdays = [x["datum"] for x in records if x["kljuc"] == key and x["joker"]]
         coverage[key] = {
@@ -217,6 +247,16 @@ def main(argv=None):
                 gaps.append(x)
     for key in GAMES:
         coverage[key]["bez_jokera_nakon_prvog_jokera"] = [str(x["datum"]) for x in gaps if x["kljuc"] == key]
+        # izvlacenja kojih u izvoru uopce nema: rupa u rednom broju kola (kolo raste za 1, svake godine od 1)
+        fj = coverage[key]["prvi_joker"]
+        seq = [(x["datum"], x["kolo"]) for x in records if x["kljuc"] == key and fj and str(x["datum"]) >= fj]
+        holes = []
+        for (d1, k1), (d2, k2) in zip(seq, seq[1:]):
+            if d1.year == d2.year and k2 > k1 + 1:
+                holes += ["%d. kolo %d. (izmedju %s i %s)" % (k, d1.year, d1, d2) for k in range(k1 + 1, k2)]
+            elif d1.year != d2.year and k2 > 1:
+                holes += ["%d. kolo %d. (prije %s)" % (k, d2.year, d2) for k in range(1, k2)]
+        coverage[key]["izvlacenja_kojih_nema_u_izvoru"] = holes
 
     # isti Joker u dva izvlacenja (moguca greska prepisivanja u izvoru)
     seen = collections.defaultdict(list)
@@ -226,17 +266,19 @@ def main(argv=None):
 
     with open(outdir / "joker_povijest.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
-        w.writerow(["igra", "datum", "dan", "kolo", "joker", "z1", "z2", "z3", "z4", "z5", "z6"])
+        w.writerow(["igra", "datum", "dan", "kolo_lota", "joker", "z1", "z2", "z3", "z4", "z5", "z6", "napomena"])
         for x in jok:
             w.writerow([x["igra"], x["datum"].isoformat(), DANI[x["datum"].weekday()], x["kolo"], x["joker"]]
-                       + list(x["joker"]))
-    with open(outdir / "izvlacenja_s_jokerom.csv", "w", newline="", encoding="utf-8") as fh:
+                       + list(x["joker"]) + [x["napomena"]])
+    with open(outdir / "sva_loto_izvlacenja.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
-        w.writerow(["igra", "datum", "dan", "kolo", "glavni_brojevi", "dopunski", "joker", "joker_u_izvoru"])
+        w.writerow(["igra", "datum", "dan", "kolo_lota", "glavni_brojevi", "dopunski", "joker", "joker_u_izvoru",
+                    "napomena"])
         for x in records:
             w.writerow([x["igra"], x["datum"].isoformat(), DANI[x["datum"].weekday()], x["kolo"],
-                        " ".join(map(str, x["glavni"])), "" if x["dopunski"] is None else x["dopunski"],
-                        x["joker"] or "", x["joker_sirovo"] if not x["joker"] else ""])
+                        " ".join(map(str, x["glavni"])) if x["glavni"] else "",
+                        "" if x["dopunski"] is None else x["dopunski"],
+                        x["joker"] or "", x["joker_sirovo"] if not x["joker"] else "", x["napomena"]])
 
     summary = {
         "izvor": "www.lotteryextreme.com (mjesecne stranice rezultata)",
@@ -256,12 +298,13 @@ def main(argv=None):
         ws.title = "Svi Joker brojevi"
         sheets = [(ws, None), (wb.create_sheet("Loto 6-45"), "loto6"), (wb.create_sheet("Loto 7"), "loto7")]
         for s, key in sheets:
-            s.append(["Igra", "Datum", "Dan", "Kolo", "Joker"])
+            s.append(["Igra", "Datum", "Dan", "Kolo Lota", "Joker", "Napomena"])
             for c in s[1]:
                 c.font = Font(bold=True)
             for x in jok:
                 if key is None or x["kljuc"] == key:
-                    s.append([x["igra"], x["datum"], DANI[x["datum"].weekday()], x["kolo"], x["joker"]])
+                    s.append([x["igra"], x["datum"], DANI[x["datum"].weekday()], x["kolo"], x["joker"],
+                              x["napomena"]])
             for row in s.iter_rows(min_row=2, min_col=2, max_col=2):
                 row[0].number_format = "DD.MM.YYYY"
             for row in s.iter_rows(min_row=2, min_col=5, max_col=5):
@@ -272,25 +315,36 @@ def main(argv=None):
             s.freeze_panes = "A2"
         st = wb.create_sheet("Pokrivenost")
         st.append(["Igra", "Izvlacenja u arhivi", "Prvo izvlacenje", "Zadnje izvlacenje", "S Joker brojem",
-                   "Prvi Joker u izvoru", "Zadnji Joker", "Bez Jokera nakon prvog"])
+                   "Prvi Joker u izvoru", "Zadnji Joker", "Bez Jokera nakon prvog",
+                   "Izvlacenja kojih nema u izvoru (nakon prvog Jokera)"])
         for c in st[1]:
             c.font = Font(bold=True)
         for key, c in coverage.items():
             st.append([{"loto6": "Loto 6/45", "loto7": "Loto 7 (7/39 i 7/35)"}[key], c["izvlacenja"],
                        c["prvo_izvlacenje"], c["zadnje_izvlacenje"], c["s_jokerom"], c["prvi_joker"],
-                       c["zadnji_joker"], len(c["bez_jokera_nakon_prvog_jokera"])])
+                       c["zadnji_joker"], len(c["bez_jokera_nakon_prvog_jokera"]),
+                       "; ".join(c["izvlacenja_kojih_nema_u_izvoru"]) or "nema"])
         st.append([])
-        st.append(["Izvor: www.lotteryextreme.com; sluzbena www.lutrija.hr odbija automatski pristup."])
-        st.append(["Za izvlacenja prije prvog Jokera izvor nema Joker broj (polje prazno ili 'A', 'B', '[6]')."])
+        for line in [
+            "Izvor: www.lotteryextreme.com (mjesecne stranice rezultata); sluzbena www.lutrija.hr odbija "
+            "automatski pristup (HTTP 403).",
+            "Joker se izvlaci svaki dan osim ponedjeljka: uz Loto 7 (srijeda, subota), Loto 6/45 (cetvrtak, "
+            "nedjelja) i Eurojackpot (utorak, petak).",
+            "Joker brojevi izvuceni uz Eurojackpot NISU u ovoj tablici: nijedan dostupan izvor ih nema.",
+            "Za Loto izvlacenja prije prvog Jokera izvor nema Joker broj (polje prazno ili 'A', 'B', '[6]').",
+            "Kolo Lota = redni broj izvlacenja Lota u godini (nije redni broj kola igre Joker).",
+        ]:
+            st.append([line])
         wb.save(outdir / "joker_povijest.xlsx")
     except ImportError:
         print("openpyxl nije instaliran - .xlsx nije zapisan")
 
     for key, c in coverage.items():
         print("%s: %d izvlacenja (%s - %s), s Jokerom %d (%s - %s), bez Jokera nakon prvog: %d, "
-              "mjeseci bez stranice: %d, ostalo u polju Joker: %s" % (
+              "izvlacenja kojih nema u izvoru: %s, mjeseci bez stranice: %d, ostalo u polju Joker: %s" % (
                   key, c["izvlacenja"], c["prvo_izvlacenje"], c["zadnje_izvlacenje"], c["s_jokerom"],
                   c["prvi_joker"], c["zadnji_joker"], len(c["bez_jokera_nakon_prvog_jokera"]),
+                  "; ".join(c["izvlacenja_kojih_nema_u_izvoru"]) or "nema",
                   len(c["mjeseci_bez_stranice"]), c["ostale_vrijednosti_polja_joker"]))
     print("Joker brojeva ukupno: %d; isti Joker vise puta: %d; problema: %d" % (
         len(jok), len(repeats), len(problems)))
