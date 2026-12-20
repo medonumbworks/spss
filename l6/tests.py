@@ -534,6 +534,49 @@ def test_izbor(binary):
            "%.0f s" % (time.time() - t0) if code == 0 else out[-400:])
 
 
+def test_konacno(binary):
+    print("\n== konacno.py: uplacene + izabrane u jednoj tablici")
+    import konacno
+    with tempfile.TemporaryDirectory() as td:
+        d = Path(td)
+        played = L.random_set(3, [])
+        new = L.random_set(2, played)
+        src = d / "nove.xlsx"
+        L.write_xlsx(src, "kombinacije", L.XLSX_HEADERS,
+                     [[i + 1] + L.from_mask(m) + [0, "NE"] for i, m in enumerate(new)])
+        (d / "played.txt").write_text("".join(L.fmt_combo(p) + "\n" for p in played), encoding="utf-8")
+        (d / "dup.txt").write_text(L.fmt_combo(new[0]) + "\n", encoding="utf-8")
+        write_cfg(d, 2, 0.5, 0.25)
+
+        def run(played_file, out, *extra):
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                code = konacno.main(["--played", str(d / played_file), "--nove", str(src), "--dir", str(out)]
+                                    + list(extra))
+            return code, buf.getvalue()
+
+        out = d / "out"
+        code, txt = run("played.txt", out)
+        rows = L.read_xlsx(out / "kombinacije.xlsx", "kombinacije") if (out / "kombinacije.xlsx").exists() else [[]]
+        rep = (out / "report.md").read_text(encoding="utf-8") if (out / "report.md").exists() else ""
+        allc = played + new
+        mc = [max(L.popcount(a & b) for j, b in enumerate(allc) if j != i) for i, a in enumerate(allc)]
+        exp = [[i + 1] + L.from_mask(m) + [mc[i], "DA" if L.has_consecutive(m) else "NE",
+                                           "odigrana" if i < 3 else "za uplatu"] for i, m in enumerate(allc)]
+        ok("konacno.py: izlaz 0; br 1-3 uplacene, 4-5 izabrane, istim redom; max_zajednickih, susjedni, status",
+           code == 0 and rows[0] == L.XLSX_HEADERS + ["status"] and rows[1:] == exp, "" if code == 0 else txt[-300:])
+        st = L.eval_sets(binary, [allc], detail=False)[0]
+        ok("konacno.py: izvjestaj = C evaluator za svih 5 (bilo koji, 4+, 5+, 5+1, P(6)) i ulog 2 x 0,25",
+           all(L.fmt_pct(Fraction(st[k], L.NOUT)) in rep for k in ("any", "p4", "p5", "p51"))
+           and L.fmt_odds(st["p6"]) in rep and "2 × 0,25 EUR = 0,50 EUR" in rep and len(rep.splitlines()) <= 60)
+        code, txt = run("dup.txt", d / "out2")
+        ok("konacno.py: ista kombinacija u played.txt i u izabranima => stop (2), nista se ne zapisuje",
+           code == 2 and "NIJE NAPRAVLJENO" in txt and not (d / "out2").exists())
+        code, txt = run("played.txt", d / "out3", "--config", str(d / "nema.py"))
+        ok("konacno.py: bez config.py (CIJENA) => stop (2), nista se ne zapisuje",
+           code == 2 and "ne postoji" in txt and not (d / "out3").exists())
+
+
 def run_l6(d, timeout=1800):
     p = subprocess.run([sys.executable, str(HERE / "l6.py"), "--dir", str(d)], capture_output=True, text=True,
                        timeout=timeout)
@@ -730,6 +773,7 @@ def main():
     test_backtest_fn()
     test_report_layout()
     test_izbor(binary)
+    test_konacno(binary)
     test_fetch_history()
     test_program()
     n_ok = sum(1 for _, g in RESULTS if g)

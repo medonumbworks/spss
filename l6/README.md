@@ -51,6 +51,15 @@ od kandidata, uplaćene + N novih slučajnih, samo uplaćene, uplaćene + svi ka
 `BEZ_SUSJEDNIH` i `MAX_ZAJEDNICKIH` vrijede kao ograničenja izbora. Nakon izvlačenja:
 `python3 check.py ... --dir izbor100` (played.txt + izabranih 100).
 
+### Konačni popis: uplaćenih 200 + izabranih 100 (`konacno.py`, `konacno/`)
+
+`python3 konacno.py --played izbor100/played.txt --nove izbor100/kombinacije.xlsx --dir konacno` –
+jedna tablica `konacno/kombinacije.xlsx` (list „kombinacije”, bez formula): br 1–200 su uplaćene
+(status „odigrana”, istim redom kao u `kombinacije.xlsx`), br 201–300 izabrane (status „za uplatu”);
+`max_zajednickih` se računa unutar svih 300. Cijena se čita iz `config.py` uz `--nove` (ili `--config`).
+`konacno/report.md` daje točne vjerojatnosti svih 300 (C evaluator, iz zapisane datoteke). Nakon
+izvlačenja: `python3 check.py ... --dir konacno` provjeri svih 300.
+
 Testovi: `python3 tests.py` (nekoliko minuta). Izlazni kodovi `l6.py`: 0 gotovo, 2 treba upisati ili
 ispraviti ulaz, 3 budžet premašen, 4 C evaluator se ne može pokrenuti, 5 test ili provjera nije prošla.
 
