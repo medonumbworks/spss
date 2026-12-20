@@ -345,7 +345,7 @@ def ensure_binary(quiet=False, name="l6eval"):
 def run_c(binary, mode, text):
     p = subprocess.run([str(binary), mode], input=text, capture_output=True, text=True)
     if p.returncode != 0:
-        raise EvalError("l6eval %s nije uspio (kod %d): %s" % (mode, p.returncode, p.stderr.strip()))
+        raise EvalError("%s %s nije uspio (kod %d): %s" % (Path(binary).name, mode, p.returncode, p.stderr.strip()))
     return p.stdout
 
 
@@ -474,6 +474,106 @@ def max_common(combos, played):
             best = max(best, popcount(m & p))
         res.append(best)
     return res
+
+
+# dorada (sustav.c, nacin refine): kaljenje s tocnim brojacima preko svih 8.145.060 glavnih izvlacenja na
+# razini "bilo koji dobitak" (3+), uz P(5+) i P(4+) koji se ne smiju smanjiti, pa leksikografsko poliranje
+REFINE_MAX_N = 50             # dorada samo do ovog N (svaki korak je oko milijun pristupa brojacima)
+REFINE_STEPS_PER_COMBO = int(os.environ.get("L6_REFINE_STEPS", "250"))  # koraka kaljenja po kombinaciji
+                              # (L6_REFINE_STEPS samo za brze testove; zadano 250)
+REFINE_T0 = 500.0             # temperature u glavnim izvlacenjima: novi par kombinacija sa zajednickim brojem
+REFINE_T1 = 5.0               # kosta oko 3.300 izvlacenja s 3+, jedan "pravi trokut" donosi 64
+
+
+def run_refine(sbin, starts, played, nosusj, maxc, seeds, steps=None, t0=REFINE_T0, t1=REFINE_T1):
+    """Dorada skupova starts (svaki lista od N maski) u sustav.c (nacin refine), paralelno. Uplacene (played)
+    su fiksne: ulaze u brojace i u pravila, ali se ne mijenjaju. Vraca listu rjecnika: V = (V5, V4, V3)
+    portfelja u glavnim izvlacenjima, V3_0 (prije dorade), moves, polish, secs, ok, set."""
+    n = len(starts[0])
+    steps = REFINE_STEPS_PER_COMBO * n if steps is None else steps
+    head = "%d %d %d %d %d %d %d %r %r" % (n, KK, len(played), len(starts), steps, 1 if nosusj else 0, maxc,
+                                         float(t0), float(t1))
+    parts = [head, " ".join(str(m) for m in played)]
+    parts += [" ".join(str(x) for x in list(seed) + list(st)) for seed, st in zip(seeds, starts)]
+    out = run_c(sbin, "refine", "\n".join(parts) + "\n").splitlines()
+    res = []
+    for a, b in zip(out[0::2], out[1::2]):
+        f, g = a.split(), b.split()
+        if f[0] != "RUN" or g[0] != "SYS" or int(f[1]) != len(res) or len(g) != n + 1:
+            raise EvalError("sustav refine: neocekivan izlaz")
+        res.append({"V": (int(f[2]), int(f[3]), int(f[4])), "V3_0": int(f[5]), "moves": int(f[6]),
+                    "polish": int(f[7]), "secs": float(f[8]), "ok": f[9] == "1", "set": [int(x) for x in g[1:]]})
+    if len(res) != len(starts):
+        raise EvalError("sustav refine: %d od %d pokretanja" % (len(res), len(starts)))
+    return res
+
+
+def relabel_no_consecutive(combos, rng=None, tries=20, budget=200_000):
+    """Preimenovanje brojeva (permutacija 1..45) nakon kojeg nijedna kombinacija nema dva uzastopna broja.
+    Trazi se poredak v1..v45 svih brojeva u kojem v_k i v_k+1 nikad nisu u istoj kombinaciji (Hamiltonov put
+    u komplementu grafa "u istoj kombinaciji"); broj v_k postaje k. Izvlacenje je simetricno na svaku
+    permutaciju brojeva, pa su sve vjerojatnosti nakon preimenovanja iste (zajednicki brojevi parova ostaju).
+    Slucajni izbori iz secrets. Vraca (nove maske, rjecnik staro -> novo) ili None."""
+    rng = rng or secrets.SystemRandom()
+    full = (1 << NN) - 1
+    co = [0] * (NN + 1)                       # co[x]: brojevi iz istih kombinacija kao x (ukljucujuci x)
+    for m in combos:
+        for x in from_mask(m):
+            co[x] |= m
+    for x in range(1, NN + 1):
+        co[x] |= 1 << (x - 1)
+    for _ in range(tries):
+        left = [budget]
+
+        def ext(path, used):
+            if len(path) == NN:
+                return path
+            free = full & ~(used | co[path[-1]])
+            cand = [y for y in range(1, NN + 1) if (free >> (y - 1)) & 1]
+            rng.shuffle(cand)
+            cand.sort(key=lambda y: popcount(full & ~(used | co[y])))   # Warnsdorff: najmanje nastavaka prvo
+            for y in cand:
+                left[0] -= 1
+                if left[0] < 0:
+                    return None
+                r = ext(path + [y], used | (1 << (y - 1)))
+                if r:
+                    return r
+            return None
+
+        s0 = rng.randrange(1, NN + 1)
+        path = ext([s0], 1 << (s0 - 1))
+        if path:
+            new = {v: k + 1 for k, v in enumerate(path)}
+            masks = [to_mask(new[x] for x in from_mask(m)) for m in combos]
+            if any(has_consecutive(m) for m in masks):
+                raise AssertionError("preimenovanje: ostali su susjedni brojevi")
+            return masks, new
+    return None
+
+
+CANDIDATES_FILE = "kandidati.txt"
+
+
+def load_candidates(path, n):
+    """Dodatni pocetni skupovi (npr. iz konstrukcije, vidi konstrukcija.py): po n redaka (kombinacija) u skupu,
+    skupovi odvojeni praznim retkom; redak koji pocinje s # je komentar. Vraca listu skupova (liste maski)."""
+    sets, cur = [], []
+    for i, line in enumerate(Path(path).read_text(encoding="utf-8-sig").splitlines(), 1):
+        if line.lstrip().startswith("#"):
+            continue
+        if not line.strip():
+            if cur:
+                sets.append(cur)
+                cur = []
+            continue
+        cur.append(parse_combo_line(line, "%s, redak %d" % (Path(path).name, i)))
+    if cur:
+        sets.append(cur)
+    for k, st in enumerate(sets, 1):
+        if len(st) != n:
+            raise InputError("%s: skup %d ima %d kombinacija, a N = %d" % (Path(path).name, k, len(st), n))
+    return sets
 
 
 def random_set(n, exclude, rng=None):

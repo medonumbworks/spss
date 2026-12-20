@@ -3,7 +3,8 @@
 
 Pokretanje:  python3 l6.py            (ulazi i izlazi u direktoriju ovog programa)
              python3 l6.py --dir D    (ulazi i izlazi u direktoriju D)
-Ulaz: config.py, played.txt, prizes.csv, history.csv (neobavezno).
+Ulaz: config.py, played.txt, prizes.csv, history.csv (neobavezno), kandidati.txt (neobavezno: dodatni
+      pocetni skupovi, npr. iz konstrukcija.py; natjecu se ravnopravno s pokretanjima SA).
 Izlaz: kombinacije.xlsx, report.md.
 Izlazni kodovi: 0 gotovo; 2 treba upisati/ispraviti ulaz; 3 budzet premasen;
                 4 C evaluator se ne moze pokrenuti; 5 test ili provjera nije prosla.
@@ -81,8 +82,10 @@ def phase1(binary):
 
 
 # ----------------------------------------------------------------------------- Faza 3
-def optimize(binary, n, played, nosusj, maxc, label):
-    """>= 20 pokretanja SA sa seedovima iz secrets; tocna evaluacija; leksikografski izbor."""
+def optimize(binary, sbin, n, played, nosusj, maxc, label, candidates=()):
+    """>= 20 pokretanja SA (l6eval) sa seedovima iz secrets, uz to skupovi iz kandidati.txt koji zadovoljavaju
+    pravila, pa dorada svih (sustav.c refine: kaljenje s tocnim brojacima, do L.REFINE_MAX_N). Tocna
+    evaluacija i leksikografski izbor su u evaluate_and_select."""
     t0 = time.time()
     valid, attempts, failed = [], 0, 0
     batches = [min(4, L.SA_RUNS), L.SA_RUNS - min(4, L.SA_RUNS)]
@@ -118,11 +121,31 @@ def optimize(binary, n, played, nosusj, maxc, label):
     bad = [i for i, (info, _) in enumerate(valid) if info["check"] != 1]
     if bad:
         raise Stop(5, "%s: samoprovjera inkrementalnih brojaca nije prosla u pokretanjima %s" % (label, bad))
+    for i, (info, _) in enumerate(valid):
+        info["src"] = "pokretanje SA %d" % (i + 1)
+    n_sa, skipped = len(valid), []
+    for k, s in enumerate(candidates, 1):
+        v = L.rule_violations(s, played, nosusj, maxc)
+        if v:
+            skipped.append((k, v[0]))
+        else:
+            valid.append(({"check": 1, "src": "skup %d iz %s" % (k, L.CANDIDATES_FILE)}, list(s)))
+    refine_secs = None
+    if n <= L.REFINE_MAX_N:
+        t1 = time.time()
+        res = L.run_refine(sbin, [s for _, s in valid], played, nosusj, maxc, [L.new_seed() for _ in valid])
+        for (info, _), r in zip(valid, res):
+            if not r["ok"]:
+                raise Stop(5, "%s: dorada (sustav.c refine) nije prosla samoprovjeru (%s)" % (label, info["src"]))
+            info["refine"] = {k: r[k] for k in ("V", "V3_0", "moves", "polish", "secs")}
+        valid = [(info, r["set"]) for (info, _), r in zip(valid, res)]
+        refine_secs = time.time() - t1
     for info, s in valid:
         v = L.rule_violations(s, played, nosusj, maxc)
         if v:
             raise Stop(5, "%s: C pretraga vratila skup koji krsi pravila: %s" % (label, v[:3]))
-    return {"ok": True, "valid": valid, "attempts": attempts, "failed": failed, "secs": time.time() - t0}
+    return {"ok": True, "valid": valid, "attempts": attempts, "failed": failed, "secs": time.time() - t0,
+            "n_sa": n_sa, "n_cand": len(valid) - n_sa, "skipped": skipped, "refine_secs": refine_secs}
 
 
 def evaluate_and_select(binary, opt, played, amounts, stake_c, prag_c, full=True):
@@ -154,12 +177,28 @@ def backtest(draws, combos, amounts):
 
 
 # ----------------------------------------------------------------------------- izvjestaj
+def plural(n, one, few, many):
+    if n % 10 == 1 and n % 100 != 11:
+        return one
+    if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14):
+        return few
+    return many
+
+
 def plural_komb(n):
     if n % 10 == 1 and n % 100 != 11:
         return "kombinacija"
     if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14):
         return "kombinacije"
     return "kombinacija"
+
+
+def _best_sa_note(ctx):
+    """Kad su u izboru i kandidati: najbolje pokretanje SA nakon dorade, za usporedbu (glavna izvlacenja)."""
+    b = ctx.get("best_V")
+    if not b or "kand" not in b or ctx.get("played"):
+        return ""
+    return " (najbolje pokretanje SA nakon dorade: P(bilo koji) %s)" % L.fmt_pct(Fraction(b["sa"][2], L.NDRAWS))
 
 
 def build_report(ctx):
@@ -246,9 +285,24 @@ def build_report(ctx):
                else "bez pravila MAX_ZAJEDNICKIH to je postigla optimizacija (prvi kriterij)")
         out.append("- P(5+) i P(5+1 ili bolje) su na gornjoj granici jer nijedan par%s ne dijeli više od 3 broja "
                    "(činjenica 4); %s, a više ne može ni jedna metoda." % (" (ni u portfelju)" if pf else "", why))
-    out.append("- Optimizirano leksikografski: P(5+), zatim P(4+), zatim P(bilo koji); %d pokretanja SA, među jednako "
-               "dobrima (razlika < 0,0001 pp) bira secrets. Sve brojke su točne (svih %s ishoda)."
-               % (ctx["runs"], L.fmt_int(L.NOUT)))
+    if max(L.max_common(combos, ctx["played"]) + [0]) <= 1 and (not pf or pf["played_maxc"] <= 1):
+        out.append("- P(4+) je na gornjoj granici jer nijedan par%s ne dijeli više od 1 broja (dvije kombinacije "
+                   "mogu obje imati 4+ samo uz 2 zajednička broja); ostaje P(bilo koji)." % (" (ni u portfelju)"
+                                                                                       if pf else ""))
+    n_cand = ctx.get("n_cand", 0)
+    out.append("- Optimizirano leksikografski: P(5+), zatim P(4+), zatim P(bilo koji); %d pokretanja SA%s%s; među "
+               "jednako dobrima (razlika < 0,0001 pp) bira secrets%s. Sve brojke su točne (svih %s ishoda)."
+               % (ctx["runs"], " i %d %s iz %s" % (n_cand, plural(n_cand, "skup", "skupa", "skupova"),
+                                                   L.CANDIDATES_FILE) if n_cand else "",
+                  ", svaki dorađen kaljenjem s točnim brojačima svih 8.145.060 izvlačenja (P(5+) i P(4+) se pri "
+                  "tome ne smiju smanjiti)" if ctx.get("refined") else "",
+                  "; izabran je %s%s" % (ctx["source"], _best_sa_note(ctx)) if ctx.get("source") else "",
+                  L.fmt_int(L.NOUT)))
+    if ctx.get("relabeled"):
+        out.append("- BEZ_SUSJEDNIH bez troška: najbolji skup traži se bez tog pravila, a zatim se brojevi preimenuju "
+                   "(permutacija 1–45, secrets) tako da nijedna kombinacija nema dva uzastopna broja. Izvlačenje je "
+                   "simetrično na preimenovanje brojeva, pa su sve vjerojatnosti iste (provjereno točnim "
+                   "prebrojavanjem).")
     if any(isinstance(c, dict) for c in cost.values()):
         out.append("- Trošak pravila = P(isti postupak bez pravila) − P(s pravilom)%s; vrijednosti oko 0 su unutar "
                    "šuma pretrage." % (", na portfelju (nove + uplaćene)" if ctx["union"] else ""))
@@ -355,6 +409,16 @@ def run(d):
                 say("Upozorenje: uplacene %s i %s dijele %d brojeva (vec su uplacene)."
                     % (L.fmt_combo(p), L.fmt_combo(q), L.popcount(p & q)))
     say("Uplacene kombinacije (played.txt): %d." % len(uniq_played))
+    cands = []
+    cp = d / L.CANDIDATES_FILE
+    if cp.exists():
+        try:
+            cands = L.load_candidates(cp, n)
+        except L.InputError as e:
+            raise Stop(2, "NIJE POKRENUTO: %s. Nista nije generirano." % e)
+        say("%s: %d %s (natjecu se ravnopravno s pokretanjima SA)." % (
+            L.CANDIDATES_FILE, len(cands), plural(len(cands), "dodatni pocetni skup", "dodatna pocetna skupa",
+                                                  "dodatnih pocetnih skupova")))
     history = None
     hp = d / "history.csv"
     if hp.exists():
@@ -369,6 +433,13 @@ def run(d):
     except L.EvalError as e:
         raise Stop(4, "NIJE POKRENUTO: C evaluator se ne moze prevesti ili pokrenuti (%s). "
                       "Nijedan skup nije prikazan kao optimiziran." % e)
+    sbin = None
+    if n <= L.REFINE_MAX_N:
+        try:
+            sbin = L.ensure_binary(name="sustav")
+        except L.EvalError as e:
+            raise Stop(4, "NIJE POKRENUTO: sustav.c (dorada s tocnim brojacima) se ne moze prevesti (%s). "
+                          "Nijedan skup nije prikazan kao optimiziran." % e)
     say("Faza 1: testovi jedne kombinacije %s:" % " ".join(map(str, TEST_COMBO)))
     ok, lines, single, single_cls = phase1(binary)
     for ln in lines:
@@ -386,16 +457,67 @@ def run(d):
         raise Stop(5, "GRESKA: cinjenica 4 nije potvrdena.")
 
     # ---------------- Faza 3: optimizacija (glavna pravila)
-    say("Faza 3: %d pokretanja SA (N = %d, BEZ_SUSJEDNIH = %s, MAX_ZAJEDNICKIH = %d, uzorak %s izvlacenja, "
-        "%d koraka)..." % (L.SA_RUNS, n, nosusj, maxc, L.fmt_int(L.SA_SAMPLE), L.sa_steps(n)))
-    main = optimize(binary, n, uniq_played, nosusj, maxc, "glavna pravila")
-    if not main["ok"]:
-        raise Stop(5, "NIJE POKRENUTO DO KRAJA: %s (N = %d, BEZ_SUSJEDNIH = %s, MAX_ZAJEDNICKIH = %d). "
-                      "Nista nije generirano ni prikazano kao optimizirano." % (main["why"], n, nosusj, maxc))
-    chosen_u, chosen_st, chosen_set, chosen_info = evaluate_and_select(binary, main, uniq_played, amounts, stake_c,
-                                                                       prag_c)
-    say("  %d valjanih pokretanja (%d pokusaja), %.1f s; izabrano medu %d jednako dobrih (secrets)."
-        % (len(main["valid"]), main["attempts"], main["secs"], main["ties"]))
+    # BEZ_SUSJEDNIH bez uplacenih: trazi se bez pravila, pa se brojevi preimenuju (vjerojatnosti su iste)
+    relabel_try = nosusj and not uniq_played
+    s_nosusj = False if relabel_try else nosusj
+    say("Faza 3: %d pokretanja SA (N = %d, BEZ_SUSJEDNIH = %s%s, MAX_ZAJEDNICKIH = %d, uzorak %s izvlacenja, "
+        "%d koraka)%s; %s..." % (
+            L.SA_RUNS, n, nosusj, " - u pretrazi iskljuceno, postize se preimenovanjem brojeva" if relabel_try else "",
+            maxc, L.fmt_int(L.SA_SAMPLE), L.sa_steps(n),
+            " + %d %s iz %s" % (len(cands), plural(len(cands), "skup", "skupa", "skupova"), L.CANDIDATES_FILE)
+            if cands else "",
+            "dorada svakog: %d koraka kaljenja s tocnim brojacima + poliranje" % (L.REFINE_STEPS_PER_COMBO * n)
+            if sbin else "bez dorade (N > %d)" % L.REFINE_MAX_N))
+
+    def search(ns, label):
+        res = optimize(binary, sbin, n, uniq_played, ns, maxc, label, cands)
+        if not res["ok"]:
+            raise Stop(5, "NIJE POKRENUTO DO KRAJA: %s (N = %d, BEZ_SUSJEDNIH = %s, MAX_ZAJEDNICKIH = %d). "
+                          "Nista nije generirano ni prikazano kao optimizirano." % (res["why"], n, ns, maxc))
+        for k, why in res["skipped"]:
+            say("  %s: skup %d preskocen (%s)" % (L.CANDIDATES_FILE, k, why))
+        sel = evaluate_and_select(binary, res, uniq_played, amounts, stake_c, prag_c)
+        say("  %d pokretanja SA (%d pokusaja)%s, %.1f s; izabrano medu %d jednako dobrih (secrets): %s."
+            % (res["n_sa"], res["attempts"], " + %d iz %s" % (res["n_cand"], L.CANDIDATES_FILE) if res["n_cand"]
+               else "", res["secs"], res["ties"], sel[3]["src"]))
+        if res["refine_secs"] is not None:
+            gains = [info["refine"]["V"][2] - info["refine"]["V3_0"] for info, _ in res["valid"]]
+            best = {}
+            for i, (info, _) in enumerate(res["valid"]):
+                grp = "sa" if i < res["n_sa"] else "kand"
+                best[grp] = max(best.get(grp, info["refine"]["V"]), info["refine"]["V"])
+            res["best_V"] = best
+            say("  dorada (%.1f s): bilo koji dobitak +%s glavnih izvlacenja u prosjeku (najvise +%s); najbolje "
+                "(5+, 4+, bilo koji; glavna izvlacenja): pokretanja SA %s%s"
+                % (res["refine_secs"], L._fmt_dec(Fraction(sum(gains), len(gains)), 1), L.fmt_int(max(gains)),
+                   "/".join(L.fmt_int(v) for v in best["sa"]),
+                   ", %s %s" % (L.CANDIDATES_FILE, "/".join(L.fmt_int(v) for v in best["kand"])) if "kand" in best
+                   else ""))
+        return res, sel
+
+    main, (chosen_u, chosen_st, chosen_set, chosen_info) = search(s_nosusj, "glavna pravila")
+    costs, relabeled = {}, False
+    if relabel_try:
+        r = L.relabel_no_consecutive(chosen_set)
+        if r is not None:
+            new_set = r[0]
+            new_st = L.eval_sets(binary, [new_set], amounts, stake_c, prag_c)[0]
+            same = all(new_st[k] == chosen_st[k] for k in KEYS + ("ge_stake", "ge_prag", "sum")) \
+                and new_st["H"] == chosen_st["H"] \
+                and sorted(L.max_common(new_set, [])) == sorted(L.max_common(chosen_set, []))
+            if not same:
+                raise Stop(5, "GRESKA: preimenovanje brojeva promijenilo je vjerojatnosti. Nista nije generirano.")
+            chosen_set, chosen_st = new_set, new_st
+            chosen_u = L.eval_sets(binary, [new_set], detail=False)[0]
+            costs["BEZ_SUSJEDNIH"] = "0 (preimenovanje)"
+            relabeled = True
+            say("  BEZ_SUSJEDNIH: brojevi izabranog skupa preimenovani (permutacija 1-45, secrets): nijedna kombinacija "
+                "nema susjedne brojeve, sve vjerojatnosti iste (provjereno) => trosak 0.")
+        else:
+            say("  BEZ_SUSJEDNIH: preimenovanje bez susjednih brojeva nije pronadeno; pretraga s pravilom...")
+            free_u, s_nosusj = chosen_u, True
+            main, (chosen_u, chosen_st, chosen_set, chosen_info) = search(True, "glavna pravila")
+            costs["BEZ_SUSJEDNIH"] = {k: Fraction(free_u[k] - chosen_u[k], L.NOUT) for k in ("any", "p4", "p5")}
 
     # ---------------- Faza 2: zastite i trosak pravila
     viol = L.rule_violations(chosen_set, uniq_played, nosusj, maxc)
@@ -404,14 +526,18 @@ def run(d):
     say("Faza 2: izabrani skup: 6 razlicitih brojeva 1-45 u svakoj kombinaciji, bez duplikata (i s played.txt)%s%s."
         % (", bez susjednih brojeva" if nosusj else "",
            ", MAX_ZAJEDNICKIH = %d i prema played.txt" % maxc if maxc < MAXC_FREE else ""))
-    costs = {}
-    variants = [("BEZ_SUSJEDNIH", nosusj, (False, maxc)), ("MAX_ZAJEDNICKIH", maxc < MAXC_FREE, (nosusj, MAXC_FREE))]
+    variants = [("BEZ_SUSJEDNIH", nosusj, (False, maxc)), ("MAX_ZAJEDNICKIH", maxc < MAXC_FREE, (s_nosusj, MAXC_FREE))]
     for rule, active, (ns, mc) in variants:
+        if rule in costs:
+            if isinstance(costs[rule], dict):
+                say("  trosak %s: bilo koji %s, 4+ %s, 5+ %s" % (rule, L.fmt_pp(costs[rule]["any"]),
+                                                               L.fmt_pp(costs[rule]["p4"]), L.fmt_pp(costs[rule]["p5"])))
+            continue
         if not active:
             costs[rule] = "isključeno" if rule == "BEZ_SUSJEDNIH" else "ne ograničava (%d)" % MAXC_FREE
             continue
         say("  trosak %s: %d pokretanja bez tog pravila..." % (rule, L.SA_RUNS))
-        alt = optimize(binary, n, uniq_played, ns, mc, "bez " + rule)
+        alt = optimize(binary, sbin, n, uniq_played, ns, mc, "bez " + rule, cands)
         if not alt["ok"]:
             costs[rule] = "nije izračunato"
             say("  bez %s: %s" % (rule, alt["why"]))
@@ -498,7 +624,9 @@ def run(d):
     ctx = {"cfg": cfg, "N": n, "combos": combos, "stake": stake, "played": uniq_played,
            "when": datetime.now().strftime("%d.%m.%Y. %H:%M"), "chosen_stats": chosen_st, "rand_avg": rand_avg,
            "bounds": bounds, "costs": costs, "amounts": amounts, "exp_return": exp_return, "union": union,
-           "backtest": bt, "runs": len(main["valid"]), "portfolio": portfolio}
+           "backtest": bt, "runs": main["n_sa"], "portfolio": portfolio, "n_cand": main["n_cand"],
+           "refined": main["refine_secs"] is not None, "relabeled": relabeled, "source": chosen_info["src"],
+           "best_V": main.get("best_V")}
     (d / "report.md").write_text(build_report(ctx), encoding="utf-8")
 
     # ---------------- sazetak

@@ -24,6 +24,9 @@ Potrebno: Python 3.8+ (samo standardna biblioteka) i gcc s OpenMP-om. C program 
    - `history.csv`: prošla izvlačenja (`datum,b1,...,b6,dopunski`), samo za informativni backtest.
      `python3 -I fetch_history.py` ga preuzme s www.lotteryextreme.com (mjesec po mjesec od 1991.);
      neispravni zapisi izvora se izbacuju i ispisuju, ništa se ne popravlja.
+   - `kandidati.txt`: dodatni početni skupovi (po N redaka, skupovi odvojeni praznim retkom, `#` je
+     komentar), npr. iz `konstrukcija.py`. Svaki koji zadovoljava pravila dorađuje se kao i pokretanja
+     SA i natječe se s njima ravnopravno; bira se samo po točnim vjerojatnostima.
 4. `python3 l6.py` – najprije provjera budžeta (N × CIJENA > BUDZET_EUR ⇒ stop, ništa se ne
    generira), zatim testovi evaluatora, optimizacija i usporedbe; izlaz `kombinacije.xlsx` i `report.md`.
 5. Nakon izvlačenja: `python3 check.py 6 16 23 28 39 40 24` (6 brojeva i dopunski; bez argumenata
@@ -73,6 +76,17 @@ jednom (pravila Jokera nisu provjerena; `CIJENA_JOKER = None` = nepoznata cijena
 `kombinacije.xlsx` s listovima „sustavi”, „kombinacije” (350, stupac `sustav`) i „joker”, te `report.md`.
 Nakon izvlačenja: `python3 check.py 6 16 23 28 39 40 24 --dir sustav50 --joker 252878`.
 
+### 16 jednostavnih kombinacija, ništa uplaćeno (`jednostavnih16/`, `konstrukcija.py`)
+
+`python3 konstrukcija.py --dir jednostavnih16 && python3 l6.py --dir jednostavnih16` – N = 16, CIJENA =
+0,25 (nije provjerena), `BUDZET_EUR = 4` (nije zadan: 16 × 0,25), `BEZ_SUSJEDNIH = True` (bez troška,
+preimenovanjem), `MAX_ZAJEDNICKIH = 5`. Kod 16 kombinacija P(5+) i P(4+) dosežu granicu čim svaki par
+dijeli najviše 1 broj, pa se sve odlučuje na P(bilo koji). `konstrukcija.py` iz uključivanja-isključivanja
+slaže strukturu K7 + K9 (7 kombinacija od kojih svaki par dijeli svoj broj + 9 kombinacija s 6 brojeva
+po 3 puta; svih 45 brojeva, 57 parova sa zajedničkim brojem, 113 „pravih trokuta”) u dvije varijante i
+zapisuje ih u `kandidati.txt`; u pokusima ni 30.000 koraka točnog kaljenja iz rezultata SA nije došlo do
+nje. Nakon izvlačenja: `python3 check.py 6 16 23 28 39 40 24 --dir jednostavnih16`.
+
 Testovi: `python3 tests.py` (nekoliko minuta). Izlazni kodovi `l6.py`: 0 gotovo, 2 treba upisati ili
 ispraviti ulaz, 3 budžet premašen, 4 C evaluator se ne može pokrenuti, 5 test ili provjera nije prošla.
 
@@ -95,6 +109,18 @@ ispraviti ulaz, 3 budžet premašen, 4 C evaluator se ne može pokrenuti, 5 test
   pokrivenosti po izvlačenju). Preklapanje za 5+ računa se točno, za 4+ i „bilo koji” na uzorku od
   8.142.848 izvlačenja (99,97 % svih); konačne brojke su uvijek točne. 20 pokretanja sa seedovima iz
   `secrets`; među jednako dobrima (razlika < 0,0001 pp) bira `secrets`.
+- **Dorada** (do N = 50; `sustav.c`, način `refine`, K = 6): svako pokretanje i svaki skup iz
+  `kandidati.txt` dorađuje se kaljenjem s točnim brojačima svih 8.145.060 izvlačenja. Potez koji
+  popravlja 5+ ili 4+ uzima se odmah; među zamjenama koje ih ne mijenjaju bira se toplinskom kupelji po
+  promjeni broja izvlačenja s 3+ (250 koraka po kombinaciji, T od 500 do 5). Pamti se najbolje stanje,
+  zatim slijedi leksikografsko poliranje dok ima poboljšanja. Predviđena promjena svakog poteza mora
+  biti jednaka stvarnoj, a brojači se na kraju prebroje ispočetka; uplaćene kombinacije su fiksne.
+- **BEZ_SUSJEDNIH preimenovanjem** (kad `played.txt` nema kombinacija): izvlačenje je simetrično na
+  svaku permutaciju brojeva 1–45, pa vjerojatnosti ovise samo o tome kako se kombinacije preklapaju.
+  Najbolji skup traži se bez pravila, a zatim se brojevi preimenuju (Hamiltonov put u komplementu grafa
+  „u istoj kombinaciji”, slučajnost iz `secrets`) tako da nijedna kombinacija nema dva uzastopna broja.
+  Iste vjerojatnosti provjeravaju se točnim prebrojavanjem; trošak pravila je tada točno 0. Ako takvo
+  preimenovanje ne postoji (gusti skupovi), pretraga se ponavlja s pravilom, a trošak je razlika.
 - **Usporedbe**: prosjek 20 slučajnih skupova od N kombinacija istim evaluatorom; gornja granica
   min(1, N × P po kombinaciji); svaki rezultat mora biti ≤ granice i ≥ prosjeka slučajnih, inače greška.
   Trošak svakog pravila: isti postupak bez tog pravila, razlika u postotnim bodovima.

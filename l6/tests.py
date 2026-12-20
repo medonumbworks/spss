@@ -6,8 +6,11 @@ Vennovim prebrojavanjem, vrijeme punog prolaza), cinjenice 1-4, Fazu 2 (pravila,
 played.txt), pocetni skup (pojas koristenja), SA (samoprovjera), leksikografski izbor,
 ulaze (config/budzet/predlosci/prizes/played/history), xlsx, check.py, backtest i cijeli tok
 l6.py s privremenom konfiguracijom u privremenom direktoriju, izbor.py (nabrajanje izvlacenja, pretraga
-prema potpunom pretrazivanju, cijeli tok) te fetch_history.py (sinteticke stranice izvora).
+prema potpunom pretrazivanju, cijeli tok), doradu (sustav.c refine, K = 6), preimenovanje brojeva za
+BEZ_SUSJEDNIH, konstrukcija.py i kandidati.txt te fetch_history.py (sinteticke stranice izvora).
+Cijeli tok l6.py u testovima koristi L6_REFINE_STEPS = 20 (krace kaljenje u doradi); l6.py zadano 250.
 """
+import os
 import io
 import re
 import secrets
@@ -687,8 +690,9 @@ def test_sustav(binary):
 
 
 def run_l6(d, timeout=1800):
+    env = dict(os.environ, L6_REFINE_STEPS="20")
     p = subprocess.run([sys.executable, str(HERE / "l6.py"), "--dir", str(d)], capture_output=True, text=True,
-                       timeout=timeout)
+                       timeout=timeout, env=env)
     return p.returncode, p.stdout + p.stderr
 
 
@@ -870,6 +874,140 @@ def test_fetch_history():
            code == 2 and "STOP" in buf.getvalue() and not out2.exists())
 
 
+def true_triangles(masks):
+    """Trojke kombinacija koje se u parovima sijeku u tri razlicita broja (svaki par dijeli najvise 1 broj)."""
+    t = 0
+    for a, b, c in __import__("itertools").combinations(masks, 3):
+        ab, ac, bc = a & b, a & c, b & c
+        if ab and ac and bc and L.popcount(ab | ac | bc) == 3:
+            t += 1
+    return t
+
+
+def test_dorada(binary):
+    print("\n== dorada (sustav.c refine, K = 6), preimenovanje brojeva, konstrukcija.py, kandidati.txt")
+    import konstrukcija as KO
+    import sustav as SU
+    sbin = L.ensure_binary(name="sustav")
+    # parna preklapanja K = 6 = formula iz testova = l6eval
+    pt = L.pairs_table(binary)
+    cp = SU.c_pairs(sbin, 6)
+    ok("sustav.c pairs 6: o5/o4/o3 za m = 0..6 = formula = l6eval (o3: m=0 400, m=1 3.700)",
+       all(cp[m] == (pair_formula(m, 5), pair_formula(m, 4), pair_formula(m, 3)) for m in range(7)) and
+       all((pt[m][1], pt[m][2]) == (cp[m][1], cp[m][0]) for m in range(6)) and cp[0][2] == 400 and cp[1][2] == 3700)
+    # brojaci K = 6 = l6eval, i uz velika preklapanja (bazen od 10 brojeva)
+    pool = RNG.sample(range(1, NN + 1), 10)
+    heavy = list({L.to_mask(RNG.sample(pool, 6)) for _ in range(12)}) + [rand_combo() for _ in range(6)]
+    heavy = list(dict.fromkeys(heavy))
+    ev = L.eval_sets(binary, [heavy], detail=False)[0]
+    ok("sustav.c count K = 6: %d kombinacija (12 iz 10 brojeva) = l6eval (5+, 4+, bilo koji)" % len(heavy),
+       SU.c_count(sbin, heavy, 6) == {k: ev[k] for k in ("p5", "p4", "any")})
+    # konstante ukljucivanja-iskljucivanja na koje se oslanja konstrukcija.py
+    A1 = 194_130
+
+    def v3(sets):
+        return SU.c_count(sbin, [L.to_mask(c) for c in sets], 6)["any"] // L.NBON
+    consts = [v3([[1, 2, 3, 4, 5, 6], [1, 7, 8, 9, 10, 11], [1, 12, 13, 14, 15, 16]]) - (3 * A1 - 3 * 3700),
+              v3([[1, 2, 3, 4, 5, 6], [1, 7, 8, 9, 10, 11], [2, 7, 12, 13, 14, 15]]) - (3 * A1 - 3 * 3700),
+              v3([[1, 2, 3, 4, 5, 6], [1, 7, 8, 9, 10, 11], [7, 12, 13, 14, 15, 16]]) - (3 * A1 - 2 * 3700 - 400),
+              v3([[1, 2, 3, 7, 8, 9], [1, 4, 5, 10, 11, 12], [2, 4, 6, 13, 14, 15], [3, 5, 6, 16, 17, 18]])
+              - (4 * A1 - 6 * 3700 + 4 * 64)]
+    ok("ukljucivanje-iskljucivanje: trojka kroz isti broj 0, pravi trokut +64, put 0, cetvorka sa 6 razlicitih "
+       "presjeka -1", consts == [0, 64, 0, -1], str(consts))
+    # dorada s uplacenima (fiksnima) i pravilima: samoprovjera, pravila i prema uplacenima, brojaci = l6eval, ne gore
+    played = [L.to_mask([1, 9, 17, 25, 33, 41]), L.to_mask([2, 10, 18, 26, 34, 42])]
+    starts = []
+    while len(starts) < 3:
+        st = L.random_set(6, played)
+        if not L.rule_violations(st, played, True, 2):
+            starts.append(st)
+    res = L.run_refine(sbin, starts, played, True, 2, [L.new_seed() for _ in starts], steps=150)
+    evs = L.eval_sets(binary, [played + r["set"] for r in res] + [played + st for st in starts], detail=False)
+    same = all((e["p5"], e["p4"], e["any"]) == tuple(L.NBON * v for v in r["V"]) for e, r in zip(evs, res))
+    notworse = all((e["p5"], e["p4"], e["any"]) >= (e0["p5"], e0["p4"], e0["any"]) for e, e0 in zip(evs, evs[3:]))
+    ok("dorada N = 6 uz 2 uplacene (BEZ_SUSJEDNIH, MAX_ZAJEDNICKIH = 2): samoprovjera, pravila i prema uplacenima, "
+       "brojaci portfelja = l6eval, leksikografski ne gore od pocetka",
+       all(r["ok"] for r in res) and same and notworse and
+       all(not L.rule_violations(r["set"], played, True, 2) for r in res), "V3 %s -> %s" % (
+           [r["V3_0"] for r in res], [r["V"][2] for r in res]))
+    # dorada bez uplacenih + potpuna provjera lokalnog optimuma (svaki susjed prebrojen ispocetka)
+    st5 = L.random_set(5, [])
+    r5 = L.run_refine(sbin, [st5], [], False, 5, [L.new_seed()], steps=200)[0]
+    c = SU.run_c(sbin, "check", "5 6 0 5 %s\n" % " ".join(map(str, r5["set"]))).split()
+    ok("dorada N = 5: lokalni optimum (%s susjeda prebrojeno ispocetka, nijedan bolji), brojaci isti" % c[4],
+       r5["ok"] and int(c[5]) == 0 and [int(v) for v in c[1:4]] == list(r5["V"]))
+    # preimenovanje brojeva: iste vjerojatnosti, bez susjednih brojeva, isti presjeci
+    st = L.random_set(16, [])
+    rl = L.relabel_no_consecutive(st)
+    if rl is None:
+        ok("preimenovanje 16 slucajnih kombinacija", False, "nije pronadeno")
+    else:
+        e1, e2 = L.eval_sets(binary, [st, rl[0]])
+        ok("preimenovanje 16 slucajnih kombinacija: nijedna nema susjedne brojeve, permutacija 1-45, isti presjeci "
+           "parova, sve vjerojatnosti i raspodjela pogodaka iste (l6eval)",
+           not any(L.has_consecutive(m) for m in rl[0]) and sorted(rl[1].values()) == list(range(1, NN + 1)) and
+           all(e1[k] == e2[k] for k in ("any", "p4", "p5", "p51", "p6")) and e1["H"] == e2["H"] and
+           [L.popcount(a & b) for a, b in __import__("itertools").combinations(st, 2)] ==
+           [L.popcount(a & b) for a, b in __import__("itertools").combinations(rl[0], 2)])
+    star = [L.to_mask([1] + list(range(2 + 5 * k, 7 + 5 * k))) for k in range(8)] + [L.to_mask([1, 42, 43, 44, 45, 2])]
+    ok("preimenovanje nemoguce (broj 1 u kombinaciji sa svih 44 ostala) => None",
+       L.relabel_no_consecutive(star, tries=2) is None)
+    # konstrukcija.py: obje varijante
+    good, det = True, []
+    for name, edges in KO.VARIJANTE:
+        sets = KO.k7_k9(edges)
+        m = [L.to_mask(x) for x in sets]
+        use = sorted(__import__("collections").Counter(
+            __import__("collections").Counter(x for c in sets for x in c).values()).items())
+        inter = sorted(__import__("collections").Counter(
+            L.popcount(a & b) for a, b in __import__("itertools").combinations(m, 2)).items())
+        e = L.eval_sets(binary, [m], detail=False)[0]
+        tri = true_triangles(m)
+        good &= use == [(2, 39), (3, 6)] and inter == [(0, 63), (1, 57)] and tri == 113 and \
+            SU.c_count(sbin, m, 6) == {"p5": 3760 * 39, "p4": 181_600 * 39, "any": 2_877_087 * 39} and \
+            (e["p5"], e["p4"], e["any"]) == (3760 * 39, 181_600 * 39, 2_877_087 * 39)
+        det.append("%s: %d trokuta" % (name, tri))
+    ok("konstrukcija.py K7 + K9 (K3,3 i prizma): 39 brojeva po 2 i 6 po 3 puta, parovi 63 x 0 / 57 x 1, 113 pravih "
+       "trokuta, 3+ u 2.877.087 glavnih izvlacenja (sustav.c = l6eval), 4+ i 5+ na granici", good, "; ".join(det))
+    with tempfile.TemporaryDirectory() as td:
+        d = Path(td)
+        write_cfg(d, 16, 4, 0.25)
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            code = KO.main(["--dir", str(d)])
+        cs = L.load_candidates(d / L.CANDIDATES_FILE, 16) if code == 0 else []
+        write_cfg(d, 15, 4, 0.25)
+        with redirect_stdout(io.StringIO()):
+            code2 = KO.main(["--dir", str(d)])
+        bad = False
+        try:
+            L.load_candidates(d / L.CANDIDATES_FILE, 15)
+        except L.InputError:
+            bad = True
+        ok("konstrukcija.py: N = 16 => kandidati.txt s 2 skupa po 16; N = 15 => stop (2); kandidati.txt s krivim "
+           "brojem kombinacija => greska", code == 0 and len(cs) == 2 and code2 == 2 and bad)
+    # cijeli tok l6.py bez uplacenih: BEZ_SUSJEDNIH preimenovanjem, kandidat iz kandidati.txt
+    with tempfile.TemporaryDirectory() as td:
+        d = Path(td)
+        write_cfg(d, 4, 1, 0.25, "BEZ_SUSJEDNIH = True\nMAX_ZAJEDNICKIH = 5\n")
+        (d / L.CANDIDATES_FILE).write_text("# test\n1 2 3 4 5 6\n7 8 9 10 11 12\n13 14 15 16 17 18\n"
+                                           "19 20 21 22 23 24\n", encoding="utf-8")
+        t0 = time.time()
+        code, out = run_l6(d)
+        dt = time.time() - t0
+        rep = (d / "report.md").read_text(encoding="utf-8") if code == 0 else ""
+        combos = L.read_combinations_xlsx(d / "kombinacije.xlsx") if code == 0 else []
+        e = L.eval_sets(binary, [combos], detail=False)[0] if combos else {}
+        ok("cijeli tok N = 4 bez uplacenih: BEZ_SUSJEDNIH preimenovanjem (trosak 0), 1 skup iz kandidati.txt, "
+           "dorada; nijedna kombinacija nema susjedne brojeve; 3+ na najboljem (4 bez zajednickih brojeva)",
+           code == 0 and "BEZ_SUSJEDNIH bez troška" in rep and "0 (preimenovanje)" in rep and
+           "1 skup iz kandidati.txt" in rep and "dorađen kaljenjem" in rep and
+           not any(L.has_consecutive(m) for m in combos) and e.get("any") == (4 * A1 - 6 * 400) * L.NBON,
+           "%.0f s" % dt)
+        if code != 0:
+            print(out)
+
+
 def main():
     t0 = time.time()
     binary = L.ensure_binary()
@@ -884,6 +1022,7 @@ def main():
     test_izbor(binary)
     test_konacno(binary)
     test_sustav(binary)
+    test_dorada(binary)
     test_fetch_history()
     test_program()
     n_ok = sum(1 for _, g in RESULTS if g)

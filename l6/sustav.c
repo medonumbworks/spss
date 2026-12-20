@@ -1,4 +1,5 @@
-/* sustav.c - Loto 6 (6 od 45): pretraga N punih sustava od K brojeva (K = 7 .. 12).
+/* sustav.c - Loto 6 (6 od 45): pretraga N punih sustava od K brojeva (K = 6 .. 12; K = 6 je jednostavna
+ * kombinacija).
  *
  * Puni sustav S od K brojeva sadrzi svih C(K,6) kombinacija od 6 brojeva iz S.  Za glavno izvlacenje D
  * neka kombinacija iz S ima >= k pogodaka (k <= 6) tocno kada je |D n S| >= k.  Zato se V5, V4, V3 =
@@ -14,6 +15,9 @@
  *          -> za svaki pokusaj "RUN r V5 V4 V3 E1 PREMJESTAJA PRIHVACENO SEK OK" i "SYS maske..."
  *   check  "N K NOSUSJ MAXC" i N maski             -> "CHECK V5 V4 V3 susjeda bolji": svaki dopusten susjed
  *          (jedan broj jednog sustava zamijenjen) prebrojen ispocetka, broj leksikografski boljih
+ *   refine "N K M R KORACI NOSUSJ MAXC T0 T1", M fiksnih maski (npr. uplacene kombinacije), zatim R redaka
+ *          s po 4 sjemena i N maski pocetnog skupa
+ *          -> za svaki "RUN r V5 V4 V3 V3POC PREMJESTAJA POLIRANJA SEK OK" i "SYS maske..." (samo N novih)
  *
  * Pretraga (sa): (1) kaljenje na tocnim parnim preklapanjima: E = sum po parovima sustava
  * W5*o5(m) + o4(m), gdje je m broj zajednickih brojeva para (parni presjeci pokrivenosti, bez
@@ -22,6 +26,12 @@
  * leksikografski najbolja zamjena dok poboljsanja ima; (3) brojaci se prebroje ispocetka i moraju
  * se slagati.  Pravila: NOSUSJ = nijedan sustav nema dva uzastopna broja; MAXC = najvise zajednickih
  * brojeva dvaju sustava (uvijek najvise 5: dva sustava ne smiju dijeliti kombinaciju).
+ *
+ * Dorada (refine), za skup koji je vec dobar na razinama 5 i 4: kaljenje s tocnim brojacima preko svih
+ * izvlacenja.  U svakom koraku slucajan (sustav i, izbaceni broj x); potez koji popravlja V5 ili V4 uzima
+ * se odmah (leksikografski najbolji); inace se medu zamjenama koje ne mijenjaju V5 ni V4 bira toplinskom
+ * kupelji P(y) ~ exp(d3(y) / T), ukljucujuci ostanak.  Pamti se leksikografski najbolje stanje; na kraju
+ * se ono vraca i polira kao gore.  Fiksni sustavi ulaze u brojace i u pravila, ali se ne mijenjaju.
  */
 #include <math.h>
 #include <stdint.h>
@@ -37,10 +47,10 @@
 #define KK 6
 #define NDRAWS 8145060
 #define FULL ((1ULL << NN) - 1)
-#define KMIN 7
+#define KMIN 6
 #define KMAX 12
 #define NMAX 250
-#define OBUF 73815 /* C(38,4): najvise podskupova brojeva izvan sustava (K = 7, razina 3) */
+#define OBUF 82251 /* C(39,4): najvise podskupova brojeva izvan sustava (K = 6, razina 3) */
 #define ABUF 924   /* C(12,6): najvise podskupova brojeva sustava */
 
 static uint64_t BIN[64][13];
@@ -258,7 +268,8 @@ static int64_t apply_level(Cnt *C, int l, uint64_t Cm, uint64_t xb, uint64_t yb,
 
 /* ----------------------------------------------------------------------------- pravila */
 typedef struct {
-    int n, K, nosusj, maxc; /* maxc vec ogranicen na najvise 5 */
+    int n, K, nosusj, maxc; /* n sustava koji se mijenjaju; maxc vec ogranicen na najvise 5 */
+    int M;                  /* fiksni sustavi S[n .. n+M-1]: u brojacima i pravilima, ne mijenjaju se */
 } Rules;
 
 static inline int has_consec(uint64_t m) { return (m & (m >> 1)) != 0; }
@@ -267,7 +278,7 @@ static inline int has_consec(uint64_t m) { return (m & (m >> 1)) != 0; }
 static uint64_t feasible_y(const uint64_t *S, const Rules *R, int i, uint64_t Cm) {
     uint64_t F = FULL & ~S[i];
     if (R->nosusj) F &= ~((Cm << 1) | (Cm >> 1));
-    for (int j = 0; j < R->n && F; j++) {
+    for (int j = 0; j < R->n + R->M && F; j++) {
         if (j == i) continue;
         int m = __builtin_popcountll(Cm & S[j]);
         if (m > R->maxc) return 0;
@@ -281,6 +292,8 @@ static int rules_ok(const uint64_t *S, const Rules *R) {
         if (__builtin_popcountll(S[i]) != R->K || (S[i] & ~FULL)) return 0;
         if (R->nosusj && has_consec(S[i])) return 0;
         for (int j = 0; j < i; j++)
+            if (__builtin_popcountll(S[i] & S[j]) > R->maxc) return 0;
+        for (int j = R->n; j < R->n + R->M; j++)
             if (__builtin_popcountll(S[i] & S[j]) > R->maxc) return 0;
     }
     return 1;
@@ -502,6 +515,7 @@ static int mode_check(void) {
     if (scanf("%d %d %d %d", &R.n, &R.K, &R.nosusj, &R.maxc) != 4 || R.n < 1 || R.n > NMAX || R.K < KMIN ||
         R.K > KMAX)
         return 2;
+    R.M = 0;
     if (R.maxc > KK - 1) R.maxc = KK - 1;
     uint64_t S[NMAX], T[NMAX];
     if (!read_masks(R.n, R.K, S) || !rules_ok(S, &R)) return 2;
@@ -553,6 +567,7 @@ static int mode_sa(void) {
         R.n < 1 || R.n > NMAX || R.K < KMIN || R.K > KMAX || runs < 1 || runs > 1000 || A.steps < 0 || A.t0 <= 0 ||
         A.t1 <= 0)
         return 2;
+    R.M = 0;
     if (R.maxc > KK - 1) R.maxc = KK - 1;
     for (int m = 0; m <= R.K; m++)
         A.w[m] = (int64_t)llround(w5 * (double)ov_formula(R.K, m, 5)) + ov_formula(R.K, m, 4);
@@ -608,16 +623,177 @@ static int mode_sa(void) {
     return fail ? 4 : 0;
 }
 
+/* dorada: kaljenje na razini 3 s tocnim brojacima (opis na pocetku datoteke); S ima n + M maski.
+ * Vraca broj primijenjenih zamjena ili -1 ako se predvidena i stvarna promjena ne slazu. */
+static long anneal3(Rng *rng, const Rules *R, uint64_t *S, Cnt *C, Buf *bf, long steps, double t0, double t1) {
+    int n = R->n;
+    uint64_t best[NMAX];
+    int64_t bestV[3] = {C->V[0], C->V[1], C->V[2]};
+    memcpy(best, S, sizeof(uint64_t) * n);
+    long moves = 0;
+    double T = t0, f = steps > 1 ? pow(t1 / t0, 1.0 / (double)(steps - 1)) : 1.0;
+    for (long s = 0; s < steps; s++, T *= f) {
+        int i = (int)rng_below(rng, (uint64_t)n);
+        uint64_t xb = pick_bit(rng, S[i]), Cm = S[i] & ~xb, Om = FULL & ~S[i];
+        uint64_t F = feasible_y(S, R, i, Cm);
+        if (!F) continue;
+        int64_t d5[NN], d4[NN], d3[NN];
+        eval_level(C->c[0], 5, Cm, xb, Om, d5, bf);
+        eval_level(C->c[1], 4, Cm, xb, Om, d4, bf);
+        int64_t b5 = INT64_MIN, b4 = INT64_MIN;
+        for (int y = 0; y < NN; y++) {
+            if (!((F >> y) & 1)) continue;
+            if (d5[y] > b5 || (d5[y] == b5 && d4[y] > b4)) {
+                b5 = d5[y];
+                b4 = d4[y];
+            }
+        }
+        uint64_t yb;
+        int need3 = 0;
+        if (b5 > 0 || (b5 == 0 && b4 > 0)) {
+            uint64_t cand = 0;
+            for (int y = 0; y < NN; y++)
+                if (((F >> y) & 1) && d5[y] == b5 && d4[y] == b4) cand |= 1ULL << y;
+            yb = pick_bit(rng, cand);
+        } else {
+            uint64_t Y0 = 0;
+            for (int y = 0; y < NN; y++)
+                if (((F >> y) & 1) && d5[y] == 0 && d4[y] == 0) Y0 |= 1ULL << y;
+            if (!Y0) continue;
+            eval_level(C->c[2], 3, Cm, xb, Om, d3, bf);
+            double mx = 0, w[NN], wsum;
+            for (uint64_t q = Y0; q; q &= q - 1) {
+                int y = __builtin_ctzll(q);
+                if ((double)d3[y] > mx) mx = (double)d3[y];
+            }
+            double wstay = exp(-mx / T);
+            wsum = wstay;
+            for (uint64_t q = Y0; q; q &= q - 1) {
+                int y = __builtin_ctzll(q);
+                w[y] = exp(((double)d3[y] - mx) / T);
+                wsum += w[y];
+            }
+            double u = rng_unif(rng) * wsum, acc = wstay;
+            if (u < acc) continue; /* ostanak */
+            yb = 0;
+            uint64_t last = 0;
+            for (uint64_t q = Y0; q; q &= q - 1) {
+                int y = __builtin_ctzll(q);
+                last = 1ULL << y;
+                acc += w[y];
+                if (u < acc) {
+                    yb = last;
+                    break;
+                }
+            }
+            if (!yb) yb = last;
+            need3 = 1;
+        }
+        int y = __builtin_ctzll(yb);
+        int64_t pred[3] = {d5[y], d4[y], need3 ? d3[y] : 0}, got[3];
+        for (int l = 0; l < 3; l++) got[l] = apply_level(C, l, Cm, xb, yb, Om, bf);
+        S[i] = Cm | yb;
+        if (got[0] != pred[0] || got[1] != pred[1] || (need3 && got[2] != pred[2])) return -1;
+        moves++;
+        if (lex_better(C->V, bestV)) {
+            memcpy(bestV, C->V, sizeof bestV);
+            memcpy(best, S, sizeof(uint64_t) * n);
+        }
+    }
+    if (lex_better(bestV, C->V)) {
+        memcpy(S, best, sizeof(uint64_t) * n);
+        count_all(C, S, n + R->M, bf);
+    }
+    return moves;
+}
+
+typedef struct {
+    uint64_t S[NMAX];
+    uint64_t seed[4];
+    int64_t V[3], V0[3];
+    long moves, pmoves;
+    double secs;
+    int ok;
+} RefOut;
+
+static int mode_refine(void) {
+    Rules R;
+    int runs;
+    long steps;
+    double t0, t1;
+    if (scanf("%d %d %d %d %ld %d %d %lf %lf", &R.n, &R.K, &R.M, &runs, &steps, &R.nosusj, &R.maxc, &t0, &t1) != 9 ||
+        R.n < 1 || R.M < 0 || R.n + R.M > NMAX || R.K < KMIN || R.K > KMAX || runs < 1 || runs > 1000 || steps < 0 ||
+        !(t0 > 0) || !(t1 > 0))
+        return 2;
+    if (R.maxc > KK - 1) R.maxc = KK - 1;
+    const int nt = R.n + R.M;
+    uint64_t fixed[NMAX];
+    if (!read_masks(R.M, R.K, fixed)) return 2;
+    RefOut *out = calloc(runs, sizeof(RefOut));
+    if (!out) return 3;
+    for (int r = 0; r < runs; r++) {
+        for (int q = 0; q < 4; q++) {
+            unsigned long long v;
+            if (scanf("%llu", &v) != 1) return 2;
+            out[r].seed[q] = v;
+        }
+        if (!read_masks(R.n, R.K, out[r].S)) return 2;
+        memcpy(out[r].S + R.n, fixed, sizeof(uint64_t) * (size_t)R.M);
+        if (!rules_ok(out[r].S, &R)) return 2;
+    }
+    int fail = 0;
+#pragma omp parallel for schedule(dynamic, 1)
+    for (int r = 0; r < runs; r++) {
+        double ts = now_sec();
+        RefOut *o = &out[r];
+        Rng rng;
+        memcpy(rng.s, o->seed, sizeof rng.s);
+        if (!(rng.s[0] | rng.s[1] | rng.s[2] | rng.s[3])) rng.s[0] = 1;
+        Cnt C, C2;
+        Buf bf;
+        if (!cnt_alloc(&C) || !cnt_alloc(&C2) || !buf_alloc(&bf)) {
+            o->ok = 0;
+#pragma omp atomic write
+            fail = 1;
+            continue;
+        }
+        count_all(&C, o->S, nt, &bf);
+        memcpy(o->V0, C.V, sizeof o->V0);
+        o->moves = anneal3(&rng, &R, o->S, &C, &bf, steps, t0, t1);
+        o->pmoves = o->moves >= 0 ? polish(&rng, &R, o->S, &C, &bf) : -1;
+        count_all(&C2, o->S, nt, &bf);
+        o->ok = o->moves >= 0 && o->pmoves >= 0 && rules_ok(o->S, &R) && !lex_better(o->V0, C2.V);
+        for (int l = 0; l < 3; l++) {
+            o->V[l] = C2.V[l];
+            if (C.V[l] != C2.V[l]) o->ok = 0;
+        }
+        o->secs = now_sec() - ts;
+        cnt_free(&C);
+        cnt_free(&C2);
+        buf_free(&bf);
+    }
+    for (int r = 0; r < runs; r++) {
+        RefOut *o = &out[r];
+        printf("RUN %d %lld %lld %lld %lld %ld %ld %.2f %d\nSYS", r, (long long)o->V[0], (long long)o->V[1],
+               (long long)o->V[2], (long long)o->V0[2], o->moves, o->pmoves, o->secs, o->ok);
+        for (int i = 0; i < R.n; i++) printf(" %llu", (unsigned long long)o->S[i]);
+        printf("\n");
+    }
+    free(out);
+    return fail ? 4 : 0;
+}
+
 int main(int argc, char **argv) {
     init_binom();
     if (argc < 2) {
-        fprintf(stderr, "upotreba: sustav count|pairs|sa|check < ulaz\n");
+        fprintf(stderr, "upotreba: sustav count|pairs|sa|check|refine < ulaz\n");
         return 2;
     }
     if (!strcmp(argv[1], "count")) return mode_count();
     if (!strcmp(argv[1], "pairs")) return mode_pairs();
     if (!strcmp(argv[1], "sa")) return mode_sa();
     if (!strcmp(argv[1], "check")) return mode_check();
+    if (!strcmp(argv[1], "refine")) return mode_refine();
     fprintf(stderr, "nepoznat nacin: %s\n", argv[1]);
     return 2;
 }
