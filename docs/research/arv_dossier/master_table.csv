@@ -1,0 +1,52 @@
+name,category,mechanism,arv_psi_grade,general_cognition_grade,typical_study_dose,risks,legal_status_HR_EU,key_sources
+Rigorous blinded protocol (mapping after judging; hash-locked; preregistered),methodology,Removes leakage and analytic flexibility,n/a (methodology A),n/a,n/a,None,n/a,Wiseman Watt Kornbrot 2019 PeerJ; Marks & Kammann 1978 Nature 274:680
+Blind rank-based or embedding (CLIP) judging,methodology,Reduces judge bias and variance,C,n/a,n/a,None,n/a,Katz et al. 2021 JSPR 85(2):65-90; Kruth 2021 JSE 35(1):13-25
+Ganzfeld / noise reduction,state,Reduced external sensory input; relaxation,C/B (contested),B,20-30 min red light + white noise,Very low,Legal,Storm et al. 2010 Psych Bull 136:471; Tressoldi & Storm 2024 F1000Res; Milton & Wiseman 1999 Psych Bull 125:387
+Hypnosis,state,Suggestion; absorption,C,B,Induction sessions,Low,Legal,Stanford & Stein 1994 J Parapsychol 58:235
+Concentrative meditation,state,Attention training,C,B,Daily practice; 10-min pre-session in plan,Very low,Legal,Roney-Dougal & Solfvin 2011 JSE 25(1):29
+Loving-kindness / positive affect,state,Affect regulation,C,B,Short sessions,Very low,Legal,Mossbridge et al. 2024 JAEX 4(1):88-121; Escola-Gascon et al. 2023 Brain Behav 13(6)
+Slow breathing ~6/min (resonance),breathing,Baroreflex resonance; raises HRV; alpha up,D,A/B,10-20 min,Very low,Legal,Zaccaro et al. 2018 Front Hum Neurosci 12:353; Lehrer et al. 2020 Appl Psychophysiol Biofeedback 45:109
+Cyclic hyperventilation + breath hold (Wim Hof),breathing,Alkalosis; adrenaline surge; cerebral vasoconstriction,D,B (physiology),3-4 rounds in study training,Fainting; drowning if in water; epilepsy/cardiac/pregnancy contraindications,Legal,Kox et al. 2014 PNAS
+Binaural beats / Hemi-Sync,technology,Claimed brainwave entrainment (doubtful),D,C,5-30 min before task,Very low (epilepsy caution),Legal,Garcia-Argibay et al. 2019 Psychol Res 83:357; Ingendoh et al. 2023 PLoS ONE
+HRV biofeedback,technology,Vagal training,D,B,Weekly sessions,Very low,Legal,Lehrer et al. 2020
+EEG neurofeedback,technology,Operant EEG training,D,C,20-40 sessions,Low,Legal,Mixed literature (not re-verified)
+tDCS / tACS,technology,Weak transcranial current,D,C/F (single-session),1-2 mA 20 min in studies,Skin burns; headache; DIY risk,Legal device; medical use regulated,Horvath et al. 2015 Brain Stim 8:535
+Sleep sufficiency (7-9 h),lifestyle,Prevents attention lapses,D,A,7-9 h,None,n/a,Lim & Dinges 2010 Psych Bull 136:375
+Local sidereal time 13.5 h,timing,Unknown (claimed),F/C (failed own replication),n/a,n/a,None,n/a,Spottiswoode 1997 JSE 11(2)
+Low geomagnetic activity (Kp),timing,Unknown (claimed),C/D,n/a,n/a,None,n/a,Roney-Dougal Ryan Luke 2014 J Parapsychol 78:235
+Caffeine,supplement,Adenosine antagonist,D,A,75-200 mg single dose,Anxiety; insomnia; tachycardia,Legal food; EFSA <=200 mg single <=400 mg/day,EFSA 2015 EFSA J 13:4102
+Caffeine + L-theanine,supplement,Adenosine antagonism + glutamate analogue,D,B,40-150 mg caffeine + 97-250 mg theanine,Low,Legal supplement,Camfield et al. 2014 Nutr Rev 72:507
+Creatine monohydrate,supplement,Brain energy buffer,D,B,3-5 g/day,GI upset; kidney disease caution,Legal,Xu et al. 2024 Front Nutr
+Bacopa monnieri,supplement,Bacosides; cholinergic/antioxidant,D,B,300 mg/day x 8-12 wk,GI upset; fatigue,Legal supplement,Kongkeaw et al. 2014; Pase et al. 2012
+Ginkgo biloba,supplement,Flavonoids/terpenoids,D,F (healthy adults),120-240 mg/day,Bleeding with anticoagulants,Legal,Laws et al. 2012 Hum Psychopharmacol 27:527
+Rhodiola rosea,supplement,Adaptogen (HPA),D,C,200-600 mg/day,Insomnia,Legal traditional herbal,Ishaque et al. 2012 BMC CAM 12:70
+Ashwagandha,supplement,Withanolides,D,C,250-600 mg/day,Liver injury reports; thyroid; pregnancy,Banned DK 2023; NL advises against; EU Art.8 status unverified; HR on sale,DTU 2020 risk assessment; RIVM
+L-tyrosine,supplement,Catecholamine precursor,D,B (under stress),100-300 mg/kg single dose,MAOI interaction,Legal,Jongkees et al. 2015 J Psychiatr Res 70:50
+Magnesium L-threonate,supplement,NMDA modulation,D,C,1.5-2 g/day,Diarrhoea; kidney disease,Legal,Liu et al. 2016; Nutrients 2022
+Glycine,supplement,Inhibitory NT; thermoregulation,D,C (sleep),3 g at bedtime,Benign,Legal,Yamadera et al. 2007 Sleep Biol Rhythms 5:126
+Melatonin,supplement,MT1/MT2 agonist,D,B (sleep onset),0.5-5 mg,Drowsiness; anticoagulant interaction,EU supplements typically <=1 mg (varies); Rx 2 mg Circadin; HR max unverified,Ferracioli-Oda et al. 2013 PLoS ONE 8:e63773
+GABA (oral),supplement,Questionable BBB penetration,D,C/D,100-800 mg,Benign,Legal,Boonstra et al. 2015 Front Psychol
+Lion's mane,supplement,NGF claims,D,C,1-3 g/day,Allergy,Legal food; extracts may need novel food,Docherty et al. 2023 Nutrients
+Galantamine,Rx drug / dream aid,Acetylcholinesterase inhibitor,D,B (lucid dreaming),4-8 mg once after ~4.5 h sleep,Nausea; bradycardia; beta-blocker/anticholinergic interactions,Rx medicine EU/HR; not on HR drug list,LaBerge LaMarca Baird 2018 PLoS ONE 13:e0201246
+Huperzine A,supplement,AChE inhibitor,D,C,50-200 ug,Cholinergic effects,EU novel food status unverified,Alzheimer trial literature (not re-verified)
+Calea zacatechichi,herb,Unknown,D,C/D,Tea/extract in study,Nausea; unknown toxicity,Not on HR drug list; EU status unverified,Mayagoitia et al. 1986 J Ethnopharmacol 18:229
+Omega-3,supplement,Membrane/anti-inflammatory,D,C,1-2 g/day,Bleeding at high dose,Legal,Not re-verified this session
+Nicotine,drug (legal),nAChR agonist,D,B,Patch/gum in studies,Dependence; cardiovascular,Legal for adults,Heishman et al. 2010 Psychopharmacology 210:453
+Modafinil,Rx drug,DAT inhibition; orexin,D,B (small g~0.10),100-200 mg in studies,Insomnia; rare SJS; contraceptive interaction,Rx only EU/HR; not on HR drug list,Battleday & Brem 2015 Eur Neuropsychopharmacol 25:1865
+Methylphenidate / amphetamine,controlled drug,Dopamine/NE reuptake/release,D,B (small),Not given (controlled),Cardiovascular; dependence,Controlled (HR list); Rx,Roberts et al. 2020 meta-analysis
+Piracetam / noopept,racetam,Unclear,D,C/D,n/a,Unclear,HR status unverified; piracetam Rx in many EU states,Unverified
+CBD,cannabinoid,5-HT1A and others,D,C,Clinical 300-600 mg; supplements 5-50 mg,Liver enzymes; CYP interactions,HR: excluded from controlled cannabinoids; EU novel food (EFSA 2022 safety not established),EFSA 2022
+Cannabis / THC,controlled drug,CB1 agonist,D (cannabis Ganzfeld studies unverified),F (acute memory impairment),Not given (controlled),Memory impairment; anxiety; psychosis risk; dependence,Controlled HR (possession misdemeanour); medical since 2015,EUDA country profile
+Kava,herb,Kavalactones (GABA-A),D,B/C (anxiety),60-250 mg kavalactones,Hepatotoxicity; alcohol/benzodiazepine interaction,Not on HR drug list; EU status unverified,Not re-verified this session
+Kratom,controlled plant,Mu-opioid partial agonist,D,F,Not given (controlled),Dependence; withdrawal; liver; deaths in combination,Controlled HR (NN 19/2023),Croatian Popis droga
+Salvia divinorum,controlled plant,Kappa-opioid agonist,D,F,Not given (controlled),Dissociation; injury,Controlled HR (since 2008),Croatian Popis droga
+Datura,toxic plant,Anticholinergic,none,F,Not given,Delirium; hyperthermia; death,Not on HR list; poisonous,General toxicology
+Psilocybin,controlled psychedelic,5-HT2A agonist,C/D,C (microdosing placebo-explained),Not given (controlled),Psychosis in predisposed; lithium seizures; risky behaviour,Controlled HR/EU,Luke 2012 IJTS 31:97; van Asperen de Boer 1966; Szigeti 2021 eLife
+LSD (incl. microdosing),controlled psychedelic,5-HT2A agonist,D,F/C,Study used 10 ug x14 (Murphy 2023),Anxiety; psychosis; lithium seizures,Controlled HR/EU,Murphy et al. 2023 Biol Psychiatry 94:511; Szigeti 2021 eLife
+DMT / ayahuasca,controlled psychedelic,5-HT2A + MAOI (harmala),C/D,D,Not given (controlled),Serotonin syndrome with SSRIs; hypertension; psychosis,Controlled HR (generic tryptamines),Luke ayahuasca quasi-experiment
+Mescaline,controlled psychedelic,5-HT2A agonist,D (San Pedro p=.032 subresult),D,Not given (controlled),As psilocybin,Controlled HR,Luke 2017 abstract
+Ibogaine,controlled,Multiple,D,F,Not given (controlled),QT prolongation; cardiac death,Controlled HR,Cardiac case literature
+Ketamine,controlled,NMDA antagonist,D,F (acute),Not given (controlled),Dissociation; ulcerative cystitis; dependence,Controlled HR,Not re-verified this session
+Nitrous oxide,regulated gas,NMDA antagonist; B12 inactivation,D,F,Not given,Myeloneuropathy (B12); hypoxia; frostbite,HR: use outside intended purpose banned 1 Jun-30 Sep 2026 (NN 49/2026); sales law 2024 unverified,Ministry of Health orders NN 69/2019 84/2025 49/2026
+Benzodiazepines / zolpidem,controlled Rx,GABA-A PAM,D,F (cognition),Not given (controlled),Sedation; dependence; withdrawal seizures,Controlled HR (Rx),Croatian Popis droga
+Phenibut,controlled,GABA-B agonist,D,F,Not given (controlled),Dependence; severe withdrawal,Controlled HR,Croatian Popis droga

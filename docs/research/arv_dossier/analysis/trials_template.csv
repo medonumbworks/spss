@@ -1,0 +1,2 @@
+trial_id,protocol,viewer_id,judge_method,n_candidates,event,tasked_utc,session_locked_utc,judged_utc,resolved_utc,feedback_label,judge_top_label,rank_of_feedback_target,scores_json,predicted_outcome,actual_outcome,pass,hit,confidence,cond_meditation,cond_breathing,cond_caffeine,block_id,sleep_hours,hrv_rmssd_ms,kp_index
+T0001,rng_precog,V1,human_blind,4,future crypto-random draw,2027-01-04T07:00:00+00:00,2027-01-04T07:25:00+00:00,2027-01-04T07:40:00+00:00,2027-01-04T07:41:00+00:00,C,C,1,"{""A"":0.24,""B"":0.22,""C"":0.29,""D"":0.25}",,C,0,1,55,1,0,1,1,7.5,48,2
