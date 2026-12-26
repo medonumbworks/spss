@@ -1,0 +1,4 @@
+draws 300 | what one MORE winner of a six would have received (net EUR, actual pools and winners); draws ordered by the held-out crowd prediction
+  main model : all 2225 | 30 least popular 3010 +- 384, 60 least 3010 +- 253, middle 60 2060 +- 157, 60 most 1590 +- 147
+  30% random : all 2225 | 30 least popular 2981 +- 374, 60 least 2898 +- 244, middle 60 2047 +- 158, 60 most 1600 +- 147
+  actual payout per winner (gross), draws with winners: 60 least popular 4090, 60 most popular 2365

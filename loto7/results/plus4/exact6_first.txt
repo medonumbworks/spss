@@ -1,0 +1,48 @@
+  max4      14 15 20 21 22 27 28   net if tier 3 hits  3924.0 EUR   gross  4589.0   expected other winners 1.22   P(only winner) 0.330
+  max4      14 15 16 18 21 22 23   net if tier 3 hits  3900.6 EUR   gross  4560.9   expected other winners 1.25   P(only winner) 0.327
+  max4      14 15 16 22 28 29 30   net if tier 3 hits  3761.6 EUR   gross  4391.2   expected other winners 1.35   P(only winner) 0.298
+  max4       1  2 14 15 16 20 21   net if tier 3 hits  3739.3 EUR   gross  4364.0   expected other winners 1.36   P(only winner) 0.294
+  max3      10 14 15 16 21 22 23   net if tier 3 hits  3594.3 EUR   gross  4188.2   expected other winners 1.50   P(only winner) 0.269
+  max3      15 20 21 22 28 29 35   net if tier 3 hits  3588.3 EUR   gross  4180.9   expected other winners 1.50   P(only winner) 0.268
+  max3      14 15 16 27 28 29 34   net if tier 3 hits  3501.6 EUR   gross  4075.2   expected other winners 1.56   P(only winner) 0.251
+  max3       1  2  3 28 33 34 35   net if tier 3 hits  3378.2 EUR   gross  3925.6   expected other winners 1.68   P(only winner) 0.230
+  max2       1 18 20 25 29 31 33   net if tier 3 hits  2380.0 EUR   gross  2724.8   expected other winners 2.95   P(only winner) 0.092
+  max2       3 14 16 19 20 27 29   net if tier 3 hits  2368.9 EUR   gross  2711.8   expected other winners 2.99   P(only winner) 0.091
+  max2       1  4 12 14 21 29 32   net if tier 3 hits  2284.9 EUR   gross  2611.1   expected other winners 3.10   P(only winner) 0.081
+  max2       6  7 15 24 27 28 35   net if tier 3 hits  2236.8 EUR   gross  2554.2   expected other winners 3.22   P(only winner) 0.077
+  random     3  5  7 16 20 26 35   net if tier 3 hits  1630.5 EUR   gross  1838.0   expected other winners 4.73   P(only winner) 0.028
+  random     2  5 19 25 26 33 34   net if tier 3 hits  2041.2 EUR   gross  2322.4   expected other winners 3.65   P(only winner) 0.059
+  random     6 15 18 24 25 27 34   net if tier 3 hits  2168.7 EUR   gross  2472.7   expected other winners 3.31   P(only winner) 0.069
+  random     2  7 14 17 21 26 27   net if tier 3 hits  1769.8 EUR   gross  2002.9   expected other winners 4.42   P(only winner) 0.040
+  random    10 11 13 17 18 21 31   net if tier 3 hits  1918.5 EUR   gross  2177.7   expected other winners 3.97   P(only winner) 0.050
+  random     6  8 17 22 24 25 34   net if tier 3 hits  2100.4 EUR   gross  2391.8   expected other winners 3.47   P(only winner) 0.063
+  random     6 16 18 27 30 31 34   net if tier 3 hits  2246.3 EUR   gross  2565.3   expected other winners 3.19   P(only winner) 0.077
+  random     1 17 19 20 25 28 35   net if tier 3 hits  2399.9 EUR   gross  2749.1   expected other winners 2.95   P(only winner) 0.095
+  random     6 13 14 15 19 27 28   net if tier 3 hits  2821.2 EUR   gross  3253.6   expected other winners 2.31   P(only winner) 0.146
+  random     2  3 15 17 20 32 35   net if tier 3 hits  2182.0 EUR   gross  2489.1   expected other winners 3.33   P(only winner) 0.072
+  random     5  7 18 22 31 32 34   net if tier 3 hits  1952.0 EUR   gross  2216.6   expected other winners 3.84   P(only winner) 0.051
+  random     5  6  9 12 13 27 29   net if tier 3 hits  1966.7 EUR   gross  2234.8   expected other winners 3.86   P(only winner) 0.054
+  random     2  4 13 21 27 28 34   net if tier 3 hits  2520.4 EUR   gross  2892.7   expected other winners 2.73   P(only winner) 0.108
+  random     6  8 11 15 16 18 30   net if tier 3 hits  2183.1 EUR   gross  2490.3   expected other winners 3.32   P(only winner) 0.071
+  random     2  3 12 19 23 30 32   net if tier 3 hits  1871.5 EUR   gross  2121.5   expected other winners 4.03   P(only winner) 0.045
+  random     2  5 10 11 19 21 34   net if tier 3 hits  1684.7 EUR   gross  1901.5   expected other winners 4.55   P(only winner) 0.032
+  random     5 10 13 15 19 27 29   net if tier 3 hits  1455.3 EUR   gross  1634.3   expected other winners 5.48   P(only winner) 0.020
+  random     1  9 11 17 19 25 32   net if tier 3 hits  1358.4 EUR   gross  1521.8   expected other winners 5.93   P(only winner) 0.016
+  random     3 11 12 24 26 30 33   net if tier 3 hits  1680.7 EUR   gross  1896.7   expected other winners 4.56   P(only winner) 0.031
+  random     7 14 19 24 29 31 33   net if tier 3 hits  1705.9 EUR   gross  1927.2   expected other winners 4.57   P(only winner) 0.035
+  random     4  6  8 20 24 33 34   net if tier 3 hits  1908.6 EUR   gross  2165.3   expected other winners 3.94   P(only winner) 0.048
+  random     2  3  4 10 11 16 32   net if tier 3 hits  2207.7 EUR   gross  2519.2   expected other winners 3.25   P(only winner) 0.073
+  random     7  8 13 16 19 27 34   net if tier 3 hits  1755.5 EUR   gross  1985.1   expected other winners 4.37   P(only winner) 0.037
+  random     3  8 14 15 27 29 32   net if tier 3 hits  2344.9 EUR   gross  2683.2   expected other winners 3.03   P(only winner) 0.088
+  mean of max4      (4 tickets): net 3831.4  gross 4476.3  other winners 1.30  P(only winner) 0.312
+  mean of max3      (4 tickets): net 3515.6  gross 4092.5  other winners 1.56  P(only winner) 0.254
+  mean of max2      (4 tickets): net 2317.6  gross 2650.5  other winners 3.07  P(only winner) 0.085
+  mean of random    (24 tickets): net 1994.7  gross 2268.9  other winners 3.87  P(only winner) 0.059
+  over the 24 refits: max4      net 3833 +- 49
+  over the 24 refits: max3      net 3517 +- 39    max4 minus max3: +316 +- 24  (larger in 24 of 24)
+  over the 24 refits: max2      net 2320 +- 26    max4 minus max2: +1513 +- 60  (larger in 24 of 24)
+  over the 24 refits: random    net 1997 +- 9    max4 minus random: +1836 +- 51  (larger in 24 of 24)
+
+real	1m26.353s
+user	2m35.761s
+sys	0m15.805s

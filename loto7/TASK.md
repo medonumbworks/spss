@@ -61,3 +61,7 @@ Ispravak, zelim ipak ukupno 25 kombinacija. Jos nista nije odigrano.
 
 # Treći zahtjev korisnika (14:19 UTC)
 Ovih 25 je odigrano. Daj mi jos 3 s ciljem max dobitka.
+
+# Četvrti zahtjev korisnika (15:58 UTC, 16:58 po lokalnom vremenu)
+To je odigrano. Imas sat vremena da mi istrazis za dati s obzirom na odigrano jos 4 dodatne jednostavne kombinacije, a koje bi mogle upasti u vrstu dobitka 3, dobitak 6.
+(Odigrano je dakle 28 kombinacija iz final/plan_28.txt. Tražene su 4 nove pojedinačne kombinacije; cilj: vrsta 3 = šestica bez dopunskog broja. Rok: 16:58 UTC, uplata do 17:30 UTC.)

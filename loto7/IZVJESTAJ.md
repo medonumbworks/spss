@@ -160,3 +160,46 @@ exit code: 0
 - Cilj je najveći dobitak. Od 98.333 dopuštene kombinacije koje s odigranih 25 dijele najviše 2 broja ova je trojka točan optimum [D, uz model popularnosti]: i po šansi da 6+1 isplati barem 50.000 EUR i po očekivanoj vrijednosti sedmice i 6+1. Potvrđeno drugom metodom (`results/plus3/verify.txt`).
 - Svih 28 zajedno: barem 50.000 EUR 0,01061 % (1 : 9.420) umjesto 0,00949 % (1 : 10.540) [P]; sedmica 1 : 240.161 [I]; bilo koji dobitak 92,306 % [I]; očekivani neto povrat 20,60 EUR na 28 EUR [P].
 - C i Python daju iste brojeve za svih 28 (`final/check_28.txt`, izlazni kod 0). Za ovaj dodatak nije rađena nova recenzija.
+
+## Dodatak 2 (26. 12., 17:25): još 4 kombinacije za vrstu dobitka 3 (šestica)
+
+```
+ 1  2  3 29 30 32 33
+ 6 14 15 27 28 34 35
+14 15 18 21 22 23 34
+20 21 22 28 29 31 35
+```
+
+Svaka ide na zaseban listić: 1 EUR, 103. kolo, 26. 12. 2026.
+
+**Šansa.** Vrsta 3 znači točno 6 pogodaka bez dopunskog broja. Svaka moguća kombinacija ima istu šansu, 1 : 35.579 [D]. Izbor brojeva je ne može povećati; može je povećati samo više kombinacija koje se ne preklapaju.
+
+| Barem jedna šestica (vrsta 3) | Šansa [I] |
+|---|---|
+| Jedna kombinacija | 0,00281 % (1 : 35.579) |
+| Ove 4 | 0,01124 % (1 : 8.895) |
+| Svih 32 odigrane zajedno | 0,08994 % (1 : 1.112) |
+
+To je najviše moguće za 4 odnosno 32 kombinacije [D]: dvije kombinacije mogu imati šesticu u istom izvlačenju samo ako dijele barem 5 brojeva, a ovdje dijele najviše 3.
+
+**Iznos.** Izbor brojeva mijenja s koliko se drugih dijeli fond vrste 3 (večeras oko 7.730 EUR [P]).
+
+| Kad padne šestica | Ove 4 | Slučajna kombinacija |
+|---|---|---|
+| Očekivani neto iznos [P] | **oko 2.880 EUR** (2.700 do 3.320, ovisno o modelu) | oko 2.020 EUR (1.950 do 2.100) |
+| Očekivani broj drugih dobitnika [P] | oko 2,1 | oko 3,6 |
+
+Potvrda na stvarnim kolima, bez modela iznosa: u 60 kola s najmanje popularnim brojevima dodatni bi dobitnik šestice dobio prosječno 3.010 ± 253 EUR neto, u srednjih 60 kola 2.060 ± 157, a u 60 s najpopularnijim brojevima 1.590 ± 147 [I].
+
+**Kako su izabrane**
+- Brzo su ocijenjene sve 5.403.252 dopuštene kombinacije koje s odigranih 28 dijele najviše 4 broja, a 6.933 najbolje izračunate su točno.
+- Pravilo „najviše 2 zajednička broja“ iz prijašnjih planova ovdje bi iznos spustilo na oko 2.250 EUR, pa je zamijenjeno s „najviše 3“. Cijena: šansa svih 32 za 5 ili bolje je 3,857 % umjesto najviše mogućih 3,871 % [I].
+- Model popularnosti na samom rubu precjenjuje nepopularnost: u 20 kola s najmanje popularnim brojevima predvidio je 43 dobitnika šestice, a bilo ih je 60. Zato je iznos prosjek četiriju modela s opreznom donjom granicom, a ne najbolji slučaj jednog modela.
+- Iznos je 3,9 % ispod najvećega nađenog (2.999 EUR), što je manje od razlika među modelima. Unutar toga izabran je skup s najmanje preklapanja, zatim s najvećom šansom za bilo koji dobitak. Nije dokazano optimalan.
+- Svaka kombinacija ima 1 ili 2 broja iz 102. kola (besplatno dodatno pravilo).
+
+**Što nije pomoglo:** 16 metoda predviđanja (vrući, hladni, zakašnjeli brojevi, Markov, strojno učenje) ispitano je na 556 kola baš za šesticu. Nijedna ne diže šansu izvan slučajnosti. Najbolja je izbjegavanje brojeva iz prošlog kola (z = +2,48; uz 16 pokušaja vjerojatnost takvog slučajnog rezultata je oko 0,2).
+
+**Svih 32 zajedno večeras:** barem 50.000 EUR 0,01213 % (1 : 8.240) [P]; bilo koji dobitak 93,892 % [I]; očekivani neto povrat 23,70 EUR na 32 EUR [P].
+
+**Provjera:** `final/check_32.txt`, izlazni kod 0; C i Python daju iste cijele brojeve za svih 9 vrsta. Iznos za šesticu izračunat je odvojeno u C-u i Pythonu (razlika manja od 0,001 EUR).

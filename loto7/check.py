@@ -6,13 +6,13 @@
 Izlazni kod 0 samo ako je sve jednako."""
 import sys, os, json, subprocess, itertools, tempfile
 from math import comb
-H=os.path.dirname(os.path.abspath(__file__)); fn=sys.argv[1] if len(sys.argv)>1 else f"{H}/final/plan.txt"; bad=[]; NT=int(os.environ.get('BROJ','25'))
+H=os.path.dirname(os.path.abspath(__file__)); fn=sys.argv[1] if len(sys.argv)>1 else f"{H}/final/plan.txt"; bad=[]; NT=int(os.environ.get('BROJ','25')); MP=int(os.environ.get('PRESJEK','2'))   # PRESJEK: najveći dopušteni broj zajedničkih brojeva (2 za plan od 25 i 28; 3 za svih 32)
 def check(ok,msg):
     print(("PROLAZI  " if ok else "NE PROLAZI  ")+msg,flush=True)
     if not ok: bad.append(msg)
 rows=[list(map(int,l.split())) for l in open(fn) if l.strip()]; slips=[r[0] for r in rows]; T=[tuple(r[1:]) for r in rows]
 check(len(T)==NT,f"broj kombinacija: {len(T)}"); check(all(len(t)==7 and len(set(t))==7 and min(t)>=1 and max(t)<=35 for t in T),"svaka ima 7 različitih brojeva od 1 do 35"); check(len({frozenset(t) for t in T})==NT,f"različitih kombinacija: {len({frozenset(t) for t in T})}")
-check(len(set(slips))==NT,f"listića: {len(set(slips))} (po jedna kombinacija na svakom)"); mo=max(len(set(a)&set(b)) for a,b in itertools.combinations(T,2)); check(mo<=2,f"najviše zajedničkih brojeva u paru kombinacija: {mo}")
+check(len(set(slips))==NT,f"listića: {len(set(slips))} (po jedna kombinacija na svakom)"); mo=max(len(set(a)&set(b)) for a,b in itertools.combinations(T,2)); check(mo<=MP,f"najviše zajedničkih brojeva u paru kombinacija: {mo}")
 import re; R=f"{H}/IZVJESTAJ.md"
 if len(sys.argv)<2 and os.path.exists(R):
     q=[tuple(map(int,m.group(1).split())) for m in re.finditer(r"^ *\d+\.((?: +\d+){7})$",open(R).read(),re.M)]; check(q==T,f"kombinacije u izvještaju iste su kao u final/plan.txt ({len(q)})")
@@ -27,7 +27,17 @@ for t,h in hand.items():
     if not ok: bad.append("vrsta "+t)
 print()
 for k,n in (("ev_7","sedmica"),("ev_6p1","6+1"),("ev_ge6","šestica ili bolje"),("ev_ge5","petica ili bolje"),("ev_any","bilo koji dobitak")): check(c[k]==p[k],f"{n}: C {f(c[k])} = Python {f(p[k])} ishoda, {100*c[k]/N:.6f} %")
-check(c["ev_ge6"]==NT*197*28 and c["ev_ge5"]==NT*8135*28,f"6 ili bolje i 5 ili bolje jednaki su dokazanoj gornjoj granici ({NT} x 197 i {NT} x 8.135 izvlačenja)")
+if MP<=2: check(c["ev_ge6"]==NT*197*28 and c["ev_ge5"]==NT*8135*28,f"6 ili bolje i 5 ili bolje jednaki su dokazanoj gornjoj granici ({NT} x 197 i {NT} x 8.135 izvlačenja)")
+else:      # presjek 3: 6 ili bolje i dalje mora biti na granici; 5 ili bolje mora biti jednako trećem, izravnom prebrojavanju (popis svih izvlačenja s barem 5 pogodaka za svaku kombinaciju)
+    check(c["ev_ge6"]==NT*197*28,f"6 ili bolje jednako je dokazanoj gornjoj granici ({NT} x 197 izvlačenja)"); check(c["tier_any"]["6"]==NT*189*28,f"vrsta 3 (točno 6): nijedna se dva dobitka ne preklapaju, {NT} x 5.292 = {f(NT*189*28)} ishoda, 1 : {N/(NT*189*28):.1f}")
+    U=set()
+    for t in T:
+        o=[x for x in range(1,36) if x not in t]
+        for k in (5,6,7):
+            for a in itertools.combinations(t,k):
+                m=sum(1<<x for x in a); U.update(m|sum(1<<x for x in b) for b in itertools.combinations(o,7-k))
+    n3=sum(len(set(a)&set(b))==3 for a,b in itertools.combinations(T,2)); check(c["ev_ge5"]==len(U)*28,f"5 ili bolje: izravni popis daje {f(len(U))} izvlačenja (granica {f(NT*8135)}, parova s 3 zajednička broja: {n3}, gubitak {f(NT*8135-len(U))})")
+    nb=[tuple(map(int,m.group(1).split())) for m in re.finditer(r"^ *((?:\d+ +){6}\d+) *$",open(R).read(),re.M)]; check(set(T[25:])<=set(nb),f"dodatne kombinacije {[' '.join(map(str,t)) for t in T[25:]]} navedene su u izvještaju")
 lc,lp=c["losing_slips_hist"],p["losing_slips_hist"]; check(same(lc,lp),"raspodjela broja nedobitnih listića jednaka"); L=sum(i*v for i,v in enumerate(lc))/N; wc,wp=c["winning_tickets_hist"],p["winning_tickets_hist"]; check(same(wc,wp),"raspodjela broja dobitnih kombinacija jednaka")
 s1=sum(hand.values()); check(sum(i*v for i,v in enumerate(lc))==NT*(comb(35,7)-s1)*28,f"očekivani broj nedobitnih listića: {L:.6f} (= {NT} x (1 - {f(s1)}/6.724.520))")
 print("\n"+("SVE PROLAZI: C i Python daju iste cijele brojeve za svih 9 vrsta." if not bad else f"POGREŠKE: {len(bad)}: {bad}")); sys.exit(1 if bad else 0)
