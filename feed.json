@@ -1,0 +1,1601 @@
+{
+ "schema": "cryptopulse.sentiment-feed/v1",
+ "generatedAt": "2026-12-26T16:27:07Z",
+ "windowHours": 24,
+ "models": [
+  "vader",
+  "finbert",
+  "cryptobert"
+ ],
+ "sources": [
+  {
+   "name": "telegram_public",
+   "status": "ok",
+   "items": 1198,
+   "detail": "157/186 channels (29 no_preview)"
+  },
+  {
+   "name": "telegram_account",
+   "status": "disabled",
+   "items": 0,
+   "detail": "no TELEGRAM_API_ID, TELEGRAM_API_HASH, TELEGRAM_SESSION secrets"
+  },
+  {
+   "name": "rss",
+   "status": "ok",
+   "items": 35,
+   "detail": "5/6 feeds (1 rate_limited)"
+  },
+  {
+   "name": "reddit",
+   "status": "unauthorized",
+   "items": 0,
+   "detail": "0/4 subreddits (4 HTTP 403)"
+  }
+ ],
+ "market": {
+  "mentions": 706,
+  "composite": -0.0277,
+  "bullish": 0.4882,
+  "bearish": 0.3487,
+  "neutral": 0.1631
+ },
+ "assets": [
+  {
+   "symbol": "BTC",
+   "mentions": 215,
+   "mentionsPrev": 151,
+   "baseline7d": null,
+   "spike": null,
+   "composite": -0.2822,
+   "scores": {
+    "vader": -0.3331,
+    "finbert": -0.4055,
+    "cryptobert": -0.1797
+   },
+   "bullish": 0.2073,
+   "bearish": 0.6286,
+   "neutral": 0.164,
+   "bySource": {
+    "telegram_public": {
+     "mentions": 206,
+     "composite": -0.2864
+    },
+    "rss": {
+     "mentions": 9,
+     "composite": 0.0703
+    }
+   },
+   "samples": [
+    {
+     "text": "🔴 #BTC Liquidated Long: $117K at $48777.20",
+     "score": -0.7936,
+     "source": "telegram_public",
+     "community": "BinanceLiquidations",
+     "url": "https://t.me/BinanceLiquidations/432780",
+     "ts": "2026-12-26T09:57:28Z"
+    },
+    {
+     "text": "🟢 #BTC Liquidated Short: $225K at $49476.16",
+     "score": -0.5949,
+     "source": "telegram_public",
+     "community": "BinanceLiquidations",
+     "url": "https://t.me/BinanceLiquidations/432798",
+     "ts": "2026-12-26T13:55:11Z"
+    },
+    {
+     "text": "🔴 #BTC Liquidated Long: $126K at $48924.20",
+     "score": -0.7953,
+     "source": "telegram_public",
+     "community": "BinanceLiquidations",
+     "url": "https://t.me/BinanceLiquidations/432774",
+     "ts": "2026-12-26T09:49:15Z"
+    },
+    {
+     "text": "🔴 #BTC Liquidated Long: $180K at $48816.33",
+     "score": -0.7258,
+     "source": "telegram_public",
+     "community": "BinanceLiquidations",
+     "url": "https://t.me/BinanceLiquidations/432777",
+     "ts": "2026-12-26T09:49:38Z"
+    },
+    {
+     "text": "🔴 #BTC Liquidated Long: $145K at $48799.30",
+     "score": -0.713,
+     "source": "telegram_public",
+     "community": "BinanceLiquidations",
+     "url": "https://t.me/BinanceLiquidations/432779",
+     "ts": "2026-12-26T09:49:45Z"
+    }
+   ]
+  },
+  {
+   "symbol": "SOL",
+   "mentions": 127,
+   "mentionsPrev": 28,
+   "baseline7d": null,
+   "spike": null,
+   "composite": 0.1479,
+   "scores": {
+    "vader": -0.0214,
+    "finbert": 0.0196,
+    "cryptobert": 0.332
+   },
+   "bullish": 0.7282,
+   "bearish": 0.1224,
+   "neutral": 0.1495,
+   "bySource": {
+    "telegram_public": {
+     "mentions": 127,
+     "composite": 0.1479
+    }
+   },
+   "samples": [
+    {
+     "text": "🔍 链上侦探 | Kyle Samani再次向FalconX存入180,509枚SOL，约1086万美元 BlockBeats 消息，12 月 27 日，据 Onchain Lens 监测，Forward Industries 董事长 Kyle Samani 再次向 FalconX 存入 180,509 枚 SOL（价值 1086 万美元），资金来自两个钱包。 过去两天，他已累计向 FalconX 存入 451,060 枚 SOL（价值 2741 万美元）。本月其 SOL 累计卖出量已达 191 万枚，价值约 1.1886 亿美元。 原文链接 htt…",
+     "score": 0.269,
+     "source": "telegram_public",
+     "community": "theblockbeats",
+     "url": "https://t.me/theblockbeats/213389",
+     "ts": "2026-12-26T16:02:03Z"
+    },
+    {
+     "text": "🔴 #SOL Liquidated Long: $150K at $59.88",
+     "score": -0.3755,
+     "source": "telegram_public",
+     "community": "BinanceLiquidations",
+     "url": "https://t.me/BinanceLiquidations/432746",
+     "ts": "2026-12-26T03:56:36Z"
+    },
+    {
+     "text": "KYLE SAMANI SELLS $118.86M IN SOL THIS MONTH Kyle Samani, Chairman of Forward Industries, just deposited another 180,509 $SOL ($10.86M) into FalconX from two wallets. Over the past 2 days, he has deposited 451,060 SOL ($27.41M) into FalconX. This brings his total SOL sales to 1.…",
+     "score": 0.2209,
+     "source": "telegram_public",
+     "community": "OnchainLens",
+     "url": "https://t.me/OnchainLens/8662",
+     "ts": "2026-12-26T15:59:11Z"
+    },
+    {
+     "text": "💵 💵 💵 💵 💵 💵 250,000,000 USDC minted $250.2M 🏦 USDC Treasury ⛓ Solana USDC Market Cap · $69.5B 🟢 24h +$292M (+0.42%) 🟢 7d +$197.6M (+0.29%) 🟢 30d +$115.2M (+0.17%) 2.6% of 24h volume 47 seconds ago · View Transaction @WhaleBotAlerts",
+     "score": 0.4872,
+     "source": "telegram_public",
+     "community": "whalebotalerts",
+     "url": "https://t.me/whalebotalerts/571548",
+     "ts": "2026-12-26T02:37:51Z"
+    },
+    {
+     "text": "📊 Piyasa Genel Bakış: BTC : $49221 ETH : $1572.74 BNB : $465.65 SOL : $59.95 📈 Piyasa Değeri: Toplam : 1.79T DeFi : 79.54B 24s Hacim : 48.44B ⚡ Piyasa Duyarlılığı: FGI : Aşırı Korku (15) Açık Pozisyonlar : 35.51B 24s Likidasyon : $177.6M @atamertuysaler",
+     "score": 0.2761,
+     "source": "telegram_public",
+     "community": "Atamertuysaler",
+     "url": "https://t.me/Atamertuysaler/10401",
+     "ts": "2026-12-26T13:01:05Z"
+    }
+   ]
+  },
+  {
+   "symbol": "ETH",
+   "mentions": 81,
+   "mentionsPrev": 77,
+   "baseline7d": null,
+   "spike": null,
+   "composite": -0.1844,
+   "scores": {
+    "vader": -0.3188,
+    "finbert": -0.3515,
+    "cryptobert": -0.0019
+   },
+   "bullish": 0.254,
+   "bearish": 0.6096,
+   "neutral": 0.1364,
+   "bySource": {
+    "telegram_public": {
+     "mentions": 80,
+     "composite": -0.1831
+    },
+    "rss": {
+     "mentions": 1,
+     "composite": -0.8599
+    }
+   },
+   "samples": [
+    {
+     "text": "🔴 #ETH Liquidated Long: $135K at $1571.45",
+     "score": -0.6354,
+     "source": "telegram_public",
+     "community": "BinanceLiquidations",
+     "url": "https://t.me/BinanceLiquidations/432792",
+     "ts": "2026-12-26T11:27:59Z"
+    },
+    {
+     "text": "🟢 #ETH Liquidated Short: $304K at $1580.02",
+     "score": -0.5458,
+     "source": "telegram_public",
+     "community": "BinanceLiquidations",
+     "url": "https://t.me/BinanceLiquidations/432795",
+     "ts": "2026-12-26T13:10:21Z"
+    },
+    {
+     "text": "🔴 #ETH Liquidated Long: $209K at $1564.47",
+     "score": -0.6432,
+     "source": "telegram_public",
+     "community": "BinanceLiquidations",
+     "url": "https://t.me/BinanceLiquidations/432772",
+     "ts": "2026-12-26T09:40:56Z"
+    },
+    {
+     "text": "🟢 #ETH Liquidated Short: $50.6K at $1577.93",
+     "score": -0.3937,
+     "source": "telegram_public",
+     "community": "BinanceLiquidations",
+     "url": "https://t.me/BinanceLiquidations/432791",
+     "ts": "2026-12-26T11:11:25Z"
+    },
+    {
+     "text": "🔴 #ETH Liquidated Long: $93.3K at $1555.27",
+     "score": -0.4078,
+     "source": "telegram_public",
+     "community": "BinanceLiquidations",
+     "url": "https://t.me/BinanceLiquidations/432783",
+     "ts": "2026-12-26T10:06:39Z"
+    }
+   ]
+  },
+  {
+   "symbol": "USDT",
+   "mentions": 36,
+   "mentionsPrev": 40,
+   "baseline7d": null,
+   "spike": null,
+   "composite": 0.2455,
+   "scores": {
+    "vader": 0.4352,
+    "finbert": 0.0823,
+    "cryptobert": 0.2098
+   },
+   "bullish": 0.7264,
+   "bearish": 0.182,
+   "neutral": 0.0915,
+   "bySource": {
+    "telegram_public": {
+     "mentions": 36,
+     "composite": 0.2455
+    }
+   },
+   "samples": [
+    {
+     "text": "✨ THE GOLDEN HOUR BEGINS ✨ KuFam, Kuku's magic hourglass just woke up! ⏳ The golden hour before 2027 has started, and new friends are invited to the party. 🦊 Sign up, make your first Futures trade with 200+ USDT in total volume, and win 100 USDT ! 👉 Join New Year with Kuku 👉…",
+     "score": 0.5599,
+     "source": "telegram_public",
+     "community": "Kucoin_News",
+     "url": "https://t.me/Kucoin_News/37732",
+     "ts": "2026-12-26T15:05:09Z"
+    },
+    {
+     "text": "💎 MEXC VVIP | December Highlights What a way to wrap up the year! 🎉 ✨ What's New • Alpha Trader joins MEXC VVIP • Exclusive Gold Theme for Elite & Alpha Trader members on App 7.0 📊 December in Numbers • 2,020+ new Elite members • 1,085,862 USDT in Mystery Box & task rewards •…",
+     "score": 0.6111,
+     "source": "telegram_public",
+     "community": "MEXCofficialNews",
+     "url": "https://t.me/MEXCofficialNews/39095",
+     "ts": "2026-12-26T08:05:41Z"
+    },
+    {
+     "text": "🧭 Opportunity Compass Special Season Weekly Quiz #1 is live! Watch Special Season Episodes 1 & 2, test what you’ve learned and get a chance to win. ✅ Score 4 or higher to enter the lucky draw. 🎁 30 lucky winners will share 150 USDT. 📅 Dec 26 - Jan 1 👉 Watch Episodes: [Sp Sea…",
+     "score": 0.3947,
+     "source": "telegram_public",
+     "community": "MEXCofficialNews",
+     "url": "https://t.me/MEXCofficialNews/39096",
+     "ts": "2026-12-26T11:03:48Z"
+    },
+    {
+     "text": "مبروك للفائزين في اللقاء الصوتي جائزة 🎁 10 USDT @The_sniper000 @aloreibi9 @ik_20a @afnan0818 @Ranoush72872 @Samimajad @iq_mu8 @Sabreen006 @GSG711 @Hajar23427 @Hussein12888 @Essaoy224 @yaser10s @Mohy_Pro1 @Rami_Z76 @Islamhafsa123 @AMNE_lDN22 @fleurielle20 @MohamedelsherifII @has…",
+     "score": 0.3567,
+     "source": "telegram_public",
+     "community": "OKXArabicChannel",
+     "url": "https://t.me/OKXArabicChannel/3926",
+     "ts": "2026-12-26T14:14:30Z"
+    },
+    {
+     "text": "🌇 ✨ NEW YEAR WITH KUKU: GOLDEN HOUR 2027 ✨ 🌇 KuFam, look up! The sky is glowing, the sparklers are out, and Kuku has just flipped the magic hourglass. The golden hour before 2027 has begun, and the party is open to new friends! 🎆 🦊 New year, new account, new wins. Join Kuku…",
+     "score": 0.4679,
+     "source": "telegram_public",
+     "community": "Kucoin_News",
+     "url": "https://t.me/Kucoin_News/37730",
+     "ts": "2026-12-26T06:55:13Z"
+    }
+   ]
+  },
+  {
+   "symbol": "XRP",
+   "mentions": 13,
+   "mentionsPrev": 20,
+   "baseline7d": null,
+   "spike": null,
+   "composite": -0.0431,
+   "scores": {
+    "vader": -0.2151,
+    "finbert": -0.0794,
+    "cryptobert": 0.0917
+   },
+   "bullish": 0.1862,
+   "bearish": 0.3058,
+   "neutral": 0.508,
+   "bySource": {
+    "telegram_public": {
+     "mentions": 12,
+     "composite": -0.0411
+    },
+    "rss": {
+     "mentions": 1,
+     "composite": -0.1503
+    }
+   },
+   "samples": [
+    {
+     "text": "🔴 #XRP Liquidated Long: $52K at $0.799",
+     "score": -0.6974,
+     "source": "telegram_public",
+     "community": "BinanceLiquidations",
+     "url": "https://t.me/BinanceLiquidations/432762",
+     "ts": "2026-12-26T04:22:38Z"
+    },
+    {
+     "text": "XRP Ledger新提案提议销毁Ripple托管的308亿枚XRP，价值约253亿美元 PANews 12月26日消息，据Cryptonews报道，一名化名为XRP-Member的开发者于12月24日提出名为「EscrowBurn」的XRP Ledger协议修正案，计划永久销毁Ripple托管合约中剩余的308亿枚XRP，按当前价格计算价值约253亿美元。该提案涉及97份托管合约，若获通过，相关XRP在托管到期后将不再释放给Ripple，而是直接销毁。该提案尚未进入正式投票阶段，需获得超过80%的受信任验证节点连续两周支持才能激活。提案还要求核实Ri…",
+     "score": 0.3035,
+     "source": "telegram_public",
+     "community": "ChannelPANews",
+     "url": "https://t.me/ChannelPANews/192854",
+     "ts": "2026-12-26T09:26:09Z"
+    },
+    {
+     "text": "🚨 Onyx приостановила работу кроссчейн-моста после взлома сети 📈 Биткоин подорожал до $49 700 перед экспирацией опционов на $10,8 млрд 📊 Крупные инвесткомпании переоценили перспективы биткоина в 2026 году 🤖 Сотрудники Meta предупреждали о риске оттока трафика у издателей из-з…",
+     "score": 0.3388,
+     "source": "telegram_public",
+     "community": "forklog",
+     "url": "https://t.me/forklog/51188",
+     "ts": "2026-12-25T17:00:07Z"
+    },
+    {
+     "text": "XRP’s brutal year ends with a proposal to destroy $25 billion of Ripple’s holdings https://cryptoslate.com/xrps-brutal-year-ends-with-a-proposal-to-destroy-25-billion-of-ripples-holdings/",
+     "score": -0.3382,
+     "source": "telegram_public",
+     "community": "cryptoslatenews",
+     "url": "https://t.me/cryptoslatenews/32935",
+     "ts": "2026-12-25T22:05:44Z"
+    },
+    {
+     "text": "🤔 🌙 나이트 브리프 · 주말 시장 점검 방어적 약세 흐름 · 메이저 선물 숏 우세 속 지지력 테스트 • 시장 체온: 심리 12(극단적 공포) · 시총 $1.79T · BTC 비중 55.5% · 김프 +1.2% • 메이저: $BTC $49,215 (-2.3%) | $ETH $1,572 (-2.5%) | $SOL $60 (-3.7%) 업비트 수급 × 해외 스마트머니 레이더 • 🔴 $XRP (과열 주의) — 업비트 거래 2위(₩665억) · 24h -1.8% | 선물 숏 98% 우위 • 🔴…",
+     "score": 0.0709,
+     "source": "telegram_public",
+     "community": "coiniseasy",
+     "url": "https://t.me/coiniseasy/60525",
+     "ts": "2026-12-26T12:30:11Z"
+    }
+   ]
+  },
+  {
+   "symbol": "USDC",
+   "mentions": 11,
+   "mentionsPrev": 14,
+   "baseline7d": null,
+   "spike": null,
+   "composite": 0.2238,
+   "scores": {
+    "vader": 0.1273,
+    "finbert": 0.0166,
+    "cryptobert": 0.4033
+   },
+   "bullish": 0.6279,
+   "bearish": 0.197,
+   "neutral": 0.1751,
+   "bySource": {
+    "telegram_public": {
+     "mentions": 11,
+     "composite": 0.2238
+    }
+   },
+   "samples": [
+    {
+     "text": "Coinbase被盗资金流入38个关联钱包，目前仍持有41,531枚ETH与1868万枚DAI BlockBeats 消息，12 月 26 日，据 Arisk 监测，Coinbase 昨日确认其存款处理系统遭漏洞利用，攻击者盗取公司资金。当日 Coinbase 热钱包向与此次攻击有关的 38 个关联地址转出加密资产，包括 79,046,245.20 USDC 和 101.982 cbBTC，涉及 Ethereum、Base 和 Optimism 网络。Coinbase 此后表示漏洞已修复，客户资金不受影响，公司正追查责任人并尝试追回资金。 38 个关联…",
+     "score": 0.5048,
+     "source": "telegram_public",
+     "community": "theblockbeats",
+     "url": "https://t.me/theblockbeats/213369",
+     "ts": "2026-12-26T10:47:02Z"
+    },
+    {
+     "text": "💵 💵 💵 💵 💵 💵 💵 💵 💵 💵 250,000,000 $USDC (250,056,875 USD) minted at USDC Treasury Details",
+     "score": 0.4343,
+     "source": "telegram_public",
+     "community": "whale_alert_io",
+     "url": "https://t.me/whale_alert_io/106694",
+     "ts": "2026-12-26T02:37:29Z"
+    },
+    {
+     "text": "💵 💵 💵 💵 💵 💵 250,000,000 USDC minted $250.2M 🏦 USDC Treasury ⛓ Solana USDC Market Cap · $69.5B 🟢 24h +$292M (+0.42%) 🟢 7d +$197.6M (+0.29%) 🟢 30d +$115.2M (+0.17%) 2.6% of 24h volume 47 seconds ago · View Transaction @WhaleBotAlerts",
+     "score": 0.4872,
+     "source": "telegram_public",
+     "community": "whalebotalerts",
+     "url": "https://t.me/whalebotalerts/571548",
+     "ts": "2026-12-26T02:37:51Z"
+    },
+    {
+     "text": "泰国监管机构与Tether、Circle就美元稳定币监管举行会谈，同名钱包转账限制有望放宽 BlockBeats 消息，12 月 26 日，泰国前财政部长、民主党副党首 Korn Chatikavanij 透露，Tether（USDT）和 Circle（USDC）代表已与泰国央行及证券交易委员会（SEC）举行会议，讨论美元稳定币的监管框架。此次会议由泰国金融与财政委员会牵头。 Korn 表示，泰国 SEC 在听取行业意见后，已对原有监管提案作出调整。其中，此前要求稳定币仅能在同一实名持有人名下的钱包之间转账（Same-name Wallet）的限制有所…",
+     "score": 0.2718,
+     "source": "telegram_public",
+     "community": "theblockbeats",
+     "url": "https://t.me/theblockbeats/213333",
+     "ts": "2026-12-26T03:43:01Z"
+    },
+    {
+     "text": "On-Chain Investigator Says Bybit Helped Freeze About 604,000 USDC Linked to Coinbase Exploit On-chain investigator Darcy said addresses linked to the Coinbase attacker transferred approximately 604,095 USDC to six Bybit deposit addresses across 17 transactions on Ethereum, Base,…",
+     "score": -0.126,
+     "source": "telegram_public",
+     "community": "wublockchainenglish",
+     "url": "https://t.me/wublockchainenglish/27273",
+     "ts": "2026-12-26T06:08:50Z"
+    }
+   ]
+  },
+  {
+   "symbol": "ZEC",
+   "mentions": 9,
+   "mentionsPrev": 12,
+   "baseline7d": null,
+   "spike": null,
+   "composite": -0.2018,
+   "scores": {
+    "vader": -0.3989,
+    "finbert": -0.4781,
+    "cryptobert": 0.0831
+   },
+   "bullish": 0.0609,
+   "bearish": 0.7251,
+   "neutral": 0.214,
+   "bySource": {
+    "telegram_public": {
+     "mentions": 9,
+     "composite": -0.2018
+    }
+   },
+   "samples": [
+    {
+     "text": "🔴 #ZEC Liquidated Long: $58.6K at $806.82",
+     "score": -0.3879,
+     "source": "telegram_public",
+     "community": "BinanceLiquidations",
+     "url": "https://t.me/BinanceLiquidations/432799",
+     "ts": "2026-12-26T14:31:50Z"
+    },
+    {
+     "text": "🟢 #ZEC Liquidated Short: $52.9K at $800.79",
+     "score": -0.2745,
+     "source": "telegram_public",
+     "community": "BinanceLiquidations",
+     "url": "https://t.me/BinanceLiquidations/432766",
+     "ts": "2026-12-26T07:00:48Z"
+    },
+    {
+     "text": "🔴 #ZEC Liquidated Long: $69.7K at $797.23",
+     "score": -0.3754,
+     "source": "telegram_public",
+     "community": "BinanceLiquidations",
+     "url": "https://t.me/BinanceLiquidations/432748",
+     "ts": "2026-12-26T03:56:56Z"
+    },
+    {
+     "text": "🟢 #ZEC Liquidated Short: $200K at $835.50",
+     "score": -0.2495,
+     "source": "telegram_public",
+     "community": "BinanceLiquidations",
+     "url": "https://t.me/BinanceLiquidations/432702",
+     "ts": "2026-12-25T22:03:35Z"
+    },
+    {
+     "text": "🚀 Günün En Çok Trend Olan Coinleri 1. ZEC 2. INKU 3. TRUMP 4. BTC 5. VVV 6. STRK 7. USELESS 8. ONDO 9. ALGO 10. LINK 11. TAO 12. NEAR 13. HYPE 14. ANTS 15. PEARL @atamertuysaler",
+     "score": 0.336,
+     "source": "telegram_public",
+     "community": "Atamertuysaler",
+     "url": "https://t.me/Atamertuysaler/10393",
+     "ts": "2026-12-25T20:13:11Z"
+    }
+   ]
+  },
+  {
+   "symbol": "HYPE",
+   "mentions": 9,
+   "mentionsPrev": 19,
+   "baseline7d": null,
+   "spike": null,
+   "composite": 0.092,
+   "scores": {
+    "vader": -0.0627,
+    "finbert": -0.1268,
+    "cryptobert": 0.3166
+   },
+   "bullish": 0.4695,
+   "bearish": 0.2108,
+   "neutral": 0.3197,
+   "bySource": {
+    "telegram_public": {
+     "mentions": 8,
+     "composite": 0.104
+    },
+    "rss": {
+     "mentions": 1,
+     "composite": -0.097
+    }
+   },
+   "samples": [
+    {
+     "text": "ai16z创始人：非常接近完整逆向工程还原Hyperliquid BlockBeats 消息，12 月 26 日，ai16z 创始人 Shaw 在社交媒体发文表示，「距离彻底逆向工程 Hyperliquid 已经非常接近。92% 的字节码实现了完全匹配。显然，我并不打算推出一个竞争项目之类的东西——代码才是容易的部分，真正的护城河在于资本和分发能力。」 原文链接 https://m.theblockbeats.info/flash/384831",
+     "score": 0.2519,
+     "source": "telegram_public",
+     "community": "theblockbeats",
+     "url": "https://t.me/theblockbeats/213363",
+     "ts": "2026-12-26T09:00:02Z"
+    },
+    {
+     "text": "Arthur Hayes：不打算长期持有HYPE，交易获利后将增持比特币 BlockBeats 消息，12 月 26 日，Arthur Hayes 在采访中被问及 Hyperliquid 时表示，其投资策略并非长期持有 HYPE，而是通过价格波动择机交易，赚取更多稳定币，再用稳定币支付日常开支并买入比特币。他认为，长期持有者未来可能获得更高收益，但这并不符合自己的交易策略，其核心目标是通过交易持续积累 BTC，而非长期押注单一资产的价格上涨。 原文链接 https://m.theblockbeats.info/flash/384832",
+     "score": 0.2263,
+     "source": "telegram_public",
+     "community": "theblockbeats",
+     "url": "https://t.me/theblockbeats/213364",
+     "ts": "2026-12-26T09:38:02Z"
+    },
+    {
+     "text": "🤔 🗺 [실전 그림 가이드] 미리 준비하는 2단계 대응 (12/26) 1️⃣ Action 1. 다음 미 본장(12/28 월요일 23:30 KST) 첫 30분은 '손가락 묶기' • 30분 네모 박스: 발표·개장 직후 첫 15·30분 차트 기둥의 맨 꼭대기(지붕)·맨 바닥에 줄을 그어 박스를 만들어요. • 코인(BTC·SOL·HYPE): 개장 30분 뒤(자정)에 박스 지붕을 힘 있게 뚫을 때만 단기 진입! 바닥이 뚫리면 억지 물타기 말고 아래 그물망을 기다려요. • 미 기술주(QQQ $680.8…",
+     "score": -0.1247,
+     "source": "telegram_public",
+     "community": "coiniseasy",
+     "url": "https://t.me/coiniseasy/60527",
+     "ts": "2026-12-26T13:01:01Z"
+    },
+    {
+     "text": "TRADER DOWN $7M IN 30 DAYS OPENS $22.26M BTC LONG A Hyperliquid trader just closed a BTC short at a $66.6K loss and flipped to a 25x long on 450.66 $BTC ($22.26M). Lifetime PnL: -$3.32M Win Rate: 50.51% Address: https://hypurrscan.io/address/0x04889bbfa46fcf754ba06b1ca6d3e83265d…",
+     "score": 0.0067,
+     "source": "telegram_public",
+     "community": "OnchainLens",
+     "url": "https://t.me/OnchainLens/8661",
+     "ts": "2026-12-26T11:24:06Z"
+    },
+    {
+     "text": "🚀 Günün En Çok Trend Olan Coinleri 1. ZEC 2. INKU 3. TRUMP 4. BTC 5. VVV 6. STRK 7. USELESS 8. ONDO 9. ALGO 10. LINK 11. TAO 12. NEAR 13. HYPE 14. ANTS 15. PEARL @atamertuysaler",
+     "score": 0.336,
+     "source": "telegram_public",
+     "community": "Atamertuysaler",
+     "url": "https://t.me/Atamertuysaler/10393",
+     "ts": "2026-12-25T20:13:11Z"
+    }
+   ]
+  },
+  {
+   "symbol": "LDO",
+   "mentions": 8,
+   "mentionsPrev": 3,
+   "baseline7d": null,
+   "spike": null,
+   "composite": 0.1295,
+   "scores": {
+    "vader": -0.0785,
+    "finbert": -0.0855,
+    "cryptobert": 0.3876
+   },
+   "bullish": 0.7014,
+   "bearish": 0.2986,
+   "neutral": 0.0,
+   "bySource": {
+    "telegram_public": {
+     "mentions": 7,
+     "composite": 0.1502
+    },
+    "rss": {
+     "mentions": 1,
+     "composite": -0.8599
+    }
+   },
+   "samples": [
+    {
+     "text": "💯 💯 💯 💯 💯 💯 $289M in staked ETH reportedly went offline two days before Lido disclosed the breach. ⚡️ @Cryptocurrency_Inside Powered by Bitunix 👍 Best non kyc futures exchange Save 30% lifetime on fees",
+     "score": 0.5581,
+     "source": "telegram_public",
+     "community": "ethereumnews",
+     "url": "https://t.me/ethereumnews/22600",
+     "ts": "2026-12-26T10:07:45Z"
+    },
+    {
+     "text": "❌ Оператор Lido отключил более 1100 валидаторов Ethereum после взлома Launchnodes вывел из работы 1164 валидатора с 185 300 ETH после компрометации своей инфраструктуры. Компания локализовала проблему и проводит расследование совместно с Lido. Простой уже обошелся как минимум в…",
+     "score": 0.1227,
+     "source": "telegram_public",
+     "community": "forklog",
+     "url": "https://t.me/forklog/51194",
+     "ts": "2026-12-26T12:26:05Z"
+    },
+    {
+     "text": "ETH-Depots waren offline Berichten zufolge waren 289 Millionen Dollar an gestakten $ETH zwei Tage vor der Bekanntgabe des Datenlecks durch Lido offline. Lido hat die Zahl nicht bestätigt. 👍 @KryptoDeutsch Powered by Bitunix 👍 Best non kyc futures exchange Save 30% lifetime on…",
+     "score": 0.3812,
+     "source": "telegram_public",
+     "community": "KryptoKompassDe",
+     "url": "https://t.me/KryptoKompassDe/18308",
+     "ts": "2026-12-26T10:07:16Z"
+    },
+    {
+     "text": "🚨 BIG: $289M in staked $ETH reportedly went offline two days before Lido disclosed the breach. Lido hasn't confirmed the figure. News | Markets | YouTube",
+     "score": -0.1319,
+     "source": "telegram_public",
+     "community": "cointelegraph",
+     "url": "https://t.me/cointelegraph/74111",
+     "ts": "2026-12-26T10:01:09Z"
+    },
+    {
+     "text": "Инфраструктурный провайдер Launchnodes начал вывод всех валидаторов Ethereum, которыми управляет для протокола ликвидного стейкинга Lido, после инцидента с безопасностью. https://forklog.com/news/operator-lido-otklyuchil-1164-validatora-ethereum-posle-vzloma-infrastruktury @fork…",
+     "score": 0.1727,
+     "source": "telegram_public",
+     "community": "forklogfeed",
+     "url": "https://t.me/forklogfeed/72836",
+     "ts": "2026-12-26T12:04:42Z"
+    }
+   ]
+  },
+  {
+   "symbol": "HTX",
+   "mentions": 5,
+   "mentionsPrev": 3,
+   "baseline7d": null,
+   "spike": null,
+   "composite": 0.3179,
+   "scores": {
+    "vader": 0.3704,
+    "finbert": 0.0959,
+    "cryptobert": 0.4062
+   },
+   "bullish": 1.0,
+   "bearish": 0.0,
+   "neutral": 0.0,
+   "bySource": {
+    "telegram_public": {
+     "mentions": 5,
+     "composite": 0.3179
+    }
+   },
+   "samples": [
+    {
+     "text": "📊 Top 10 Trading Opportunities Today 🔥 Stay ahead of the market with HTX's latest Top 10 Trading Opportunities! Explore data-driven trading insights across cryptocurrencies, US stocks, commodities, and indices. 💎 Discover today's market trends, analyze potential entry and exi…",
+     "score": 0.3954,
+     "source": "telegram_public",
+     "community": "HTXGlobalAnnouncementChannel",
+     "url": "https://t.me/HTXGlobalAnnouncementChannel/16078",
+     "ts": "2026-12-26T06:05:35Z"
+    },
+    {
+     "text": "✏️ Key Highlights for DAOs this Week: ✔️ HTX: Leveraged lending interest rates offer a maximum return of 50%, paid out in HTX. ✔️ Listing of Tron Inc. US stock tokens, launch of a TradFi beginner's section, and a 20,000 USDT equivalent HTX spot trading reward program. ✔️ HTX DAO…",
+     "score": 0.5124,
+     "source": "telegram_public",
+     "community": "HTXGlobalAnnouncementChannel",
+     "url": "https://t.me/HTXGlobalAnnouncementChannel/16077",
+     "ts": "2026-12-26T00:01:27Z"
+    },
+    {
+     "text": "比特币跌破4.9万美元，SOL跌破60美元 BlockBeats 消息，12 月 26 日，据 HTX 行情数据，比特币跌破 4.9 万美元，24 小时跌幅 0.84%；SOL 跌破 60 美元，24 小时跌幅 2.83%。 原文链接 https://m.theblockbeats.info/flash/384804",
+     "score": 0.2415,
+     "source": "telegram_public",
+     "community": "theblockbeats",
+     "url": "https://t.me/theblockbeats/213336",
+     "ts": "2026-12-26T04:10:02Z"
+    },
+    {
+     "text": "比特币圣诞节重返5万美元，Glassnode警告称市场底部或尚未出现 BlockBeats 消息，12 月 26 日，据 HTX 行情数据，比特币圣诞节期间重新站上 5 万美元，盘中一度触及 50,667 美元，但 Glassnode 警告，12 月低点仍可能在未来三个月内被跌破，当前反弹尚不足以确认市场已经触底。 Glassnode 在近期发布的周度报告中指出，回顾 2018 年以来的 7 次大型市场暴跌，比特币通常会在首次触底后继续震荡约两个月，价格大多维持在初始低点上下 12% 的区间内，但其中除一次外，其余行情均在三个月内再次跌破初始低点，跌幅…",
+     "score": 0.3021,
+     "source": "telegram_public",
+     "community": "theblockbeats",
+     "url": "https://t.me/theblockbeats/213317",
+     "ts": "2026-12-26T01:00:02Z"
+    },
+    {
+     "text": "🔖 HTX Research | From TRX to TRON: Understanding the Connection Between Tron and US Stocks ➡️ More details HERE ✈️ Telegram | ✖️ X ✈️ Announcements",
+     "score": 0.1482,
+     "source": "telegram_public",
+     "community": "HTXGlobalAnnouncementChannel",
+     "url": "https://t.me/HTXGlobalAnnouncementChannel/16076",
+     "ts": "2026-12-26T00:00:26Z"
+    }
+   ]
+  },
+  {
+   "symbol": "BNB",
+   "mentions": 3,
+   "mentionsPrev": 3,
+   "baseline7d": null,
+   "spike": null,
+   "composite": 0.0224,
+   "scores": {
+    "vader": -0.0917,
+    "finbert": -0.2868,
+    "cryptobert": 0.2702
+   },
+   "bullish": 0.6207,
+   "bearish": 0.3793,
+   "neutral": 0.0,
+   "bySource": {
+    "telegram_public": {
+     "mentions": 3,
+     "composite": 0.0224
+    }
+   },
+   "samples": [
+    {
+     "text": "🔴 #BNB Liquidated Long: $73.6K at $459.26",
+     "score": -0.3997,
+     "source": "telegram_public",
+     "community": "BinanceLiquidations",
+     "url": "https://t.me/BinanceLiquidations/432757",
+     "ts": "2026-12-26T04:22:12Z"
+    },
+    {
+     "text": "📊 Piyasa Genel Bakış: BTC : $49221 ETH : $1572.74 BNB : $465.65 SOL : $59.95 📈 Piyasa Değeri: Toplam : 1.79T DeFi : 79.54B 24s Hacim : 48.44B ⚡ Piyasa Duyarlılığı: FGI : Aşırı Korku (15) Açık Pozisyonlar : 35.51B 24s Likidasyon : $177.6M @atamertuysaler",
+     "score": 0.2761,
+     "source": "telegram_public",
+     "community": "Atamertuysaler",
+     "url": "https://t.me/Atamertuysaler/10401",
+     "ts": "2026-12-26T13:01:05Z"
+    },
+    {
+     "text": "Meme日报，一图了解过去24小时热门Meme（2026.12.26） Solana Top10成交额2266.6万美元，HELP居首、2099涨3551.5%；Robinhood Chain合计651.1万美元，BNB Chain 389.1万美元，4ZKORE领跑；Ethereum达293.6万美元，PEPE++涨5050.5%。注意风险，DYOR。 🔗 https://www.panewslab.com/zh/articles/01a2b080-bf6b-7047-a7dd-177dffa52d6b",
+     "score": 0.2862,
+     "source": "telegram_public",
+     "community": "ChannelPANews",
+     "url": "https://t.me/ChannelPANews/192832",
+     "ts": "2026-12-26T03:59:24Z"
+    }
+   ]
+  },
+  {
+   "symbol": "TRX",
+   "mentions": 3,
+   "mentionsPrev": 1,
+   "baseline7d": null,
+   "spike": null,
+   "composite": 0.2679,
+   "scores": {
+    "vader": 0.199,
+    "finbert": 0.0212,
+    "cryptobert": 0.451
+   },
+   "bullish": 0.7014,
+   "bearish": 0.0,
+   "neutral": 0.2986,
+   "bySource": {
+    "telegram_public": {
+     "mentions": 3,
+     "composite": 0.2679
+    }
+   },
+   "samples": [
+    {
+     "text": "TRX goes up. Does the TRON stock token follow? 👀 Not necessarily. 🔴 TRX is the native token of the TRON network. 🔵 The TRON stock token tracks Tron Inc.’s share price. ✈️ Telegram | ✖️ X ✅ Announcements",
+     "score": 0.4726,
+     "source": "telegram_public",
+     "community": "HTXGlobalAnnouncementChannel",
+     "url": "https://t.me/HTXGlobalAnnouncementChannel/16079",
+     "ts": "2026-12-26T06:06:44Z"
+    },
+    {
+     "text": "🔖 HTX Research | From TRX to TRON: Understanding the Connection Between Tron and US Stocks ➡️ More details HERE ✈️ Telegram | ✖️ X ✈️ Announcements",
+     "score": 0.1482,
+     "source": "telegram_public",
+     "community": "HTXGlobalAnnouncementChannel",
+     "url": "https://t.me/HTXGlobalAnnouncementChannel/16076",
+     "ts": "2026-12-26T00:00:26Z"
+    },
+    {
+     "text": "[빗썸 시세알림] *전일 23:59 기준 대비 비트코인(BTC): 67,416,000원 ▲1.11% 이더리움(ETH): 2,145,000원 ▲1.08% 솔라나(SOL): 82,850원 ▲0.67% 리플(XRP): 1,104원 ▲0.64% 도지코인(DOGE): 67원 ▲0.30% 트론(TRX): 387원 ▲0.52% 이더리움클래식(ETC): 6,700원 ▼0.96% 비트코인에스브이(BSV): 19,140원 ▼0.26% 테더(USDT): 1,350원 ▲0.22% 유에스디코인(USDC): 1,350원…",
+     "score": 0.0935,
+     "source": "telegram_public",
+     "community": "BithumbExchange",
+     "url": "https://t.me/BithumbExchange/13834",
+     "ts": "2026-12-25T23:00:48Z"
+    }
+   ]
+  },
+  {
+   "symbol": "CHZ",
+   "mentions": 3,
+   "mentionsPrev": 3,
+   "baseline7d": null,
+   "spike": null,
+   "composite": 0.0079,
+   "scores": {
+    "vader": -0.2389,
+    "finbert": 0.1535,
+    "cryptobert": 0.0914
+   },
+   "bullish": 0.0,
+   "bearish": 0.0,
+   "neutral": 1.0,
+   "bySource": {
+    "telegram_public": {
+     "mentions": 3,
+     "composite": 0.0079
+    }
+   },
+   "samples": [
+    {
+     "text": "🤔 🌙 나이트 브리프 · 주말 시장 점검 방어적 약세 흐름 · 메이저 선물 숏 우세 속 지지력 테스트 • 시장 체온: 심리 12(극단적 공포) · 시총 $1.79T · BTC 비중 55.5% · 김프 +1.2% • 메이저: $BTC $49,215 (-2.3%) | $ETH $1,572 (-2.5%) | $SOL $60 (-3.7%) 업비트 수급 × 해외 스마트머니 레이더 • 🔴 $XRP (과열 주의) — 업비트 거래 2위(₩665억) · 24h -1.8% | 선물 숏 98% 우위 • 🔴…",
+     "score": 0.0709,
+     "source": "telegram_public",
+     "community": "coiniseasy",
+     "url": "https://t.me/coiniseasy/60525",
+     "ts": "2026-12-26T12:30:11Z"
+    },
+    {
+     "text": "🤔 ☀️ 원화마켓 타임 · 국내 수급 vs 스마트머니 업비트 단기 과열( $XRP ) · 해외 스마트머니 차익실현 주의 • 시장 체온: 심리 12(극단적 공포) · 시총 $1.77T · BTC 비중 55.4% · 김프 +1.1% • 메이저: $BTC $48,826 (-0.8%) | $ETH $1,555 (-0.5%) | $SOL $60 (-2.9%) 업비트 수급 × 해외 스마트머니 레이더 • 🔴 $XRP (과열 주의) — 업비트 거래 2위(₩878억) · 24h -2.0% | 선물 숏 98%…",
+     "score": -0.0334,
+     "source": "telegram_public",
+     "community": "coiniseasy",
+     "url": "https://t.me/coiniseasy/60510",
+     "ts": "2026-12-26T04:30:16Z"
+    },
+    {
+     "text": "🤔 🌅 모닝 플랜 · 주말 마켓 브리프 주말 점검 · 직전 거래일 미 BTC ETF +$281.7M · 선물 숏 헤지 우세 • 시장 체온: 심리 12(극단적 공포) · 시총 $1.81T · BTC 비중 55.6% · 김프 +1.0% • 메이저: $BTC $49,836 (+1.5%) | $ETH $1,587 (+1.8%) | $SOL $61 (+0.5%) • 미 현물 ETF(2026.12.24): $BTC +$281.7M · $ETH +$36.4M 업비트 수급 × 해외 스마트머니 레이더 •…",
+     "score": -0.0709,
+     "source": "telegram_public",
+     "community": "coiniseasy",
+     "url": "https://t.me/coiniseasy/60494",
+     "ts": "2026-12-25T23:30:15Z"
+    }
+   ]
+  },
+  {
+   "symbol": "CRV",
+   "mentions": 2,
+   "mentionsPrev": 0,
+   "baseline7d": null,
+   "spike": null,
+   "composite": 0.2133,
+   "scores": {
+    "vader": 0.0,
+    "finbert": 0.0522,
+    "cryptobert": 0.445
+   },
+   "bullish": 0.7472,
+   "bearish": 0.0,
+   "neutral": 0.2528,
+   "bySource": {
+    "telegram_public": {
+     "mentions": 2,
+     "composite": 0.2133
+    }
+   },
+   "samples": [
+    {
+     "text": "Curve宣布旧版池安全漏洞已修复，FPI/FRAX池此前遭攻击损失5.5万美元 BlockBeats 消息，12 月 26 日，Curve Finance 表示，已发现并处理数项历史遗留池安全问题。此前受 2023 年 Vyper 编译器漏洞影响的 CRV/ETH 池中，仍有少量 ETH 可被提取，现已将约 33 枚 ETH（价值约 5.2 万美元）转入 DAO 金库。 此外，部分 2023 年前部署的旧版加密池存在安全隐患，Curve 已通过快速池交互机制部署防护措施，但 FPI/FRAX 池在防护上线前仍遭攻击，约 5.5 万美元资金被盗。目前其…",
+     "score": 0.2646,
+     "source": "telegram_public",
+     "community": "theblockbeats",
+     "url": "https://t.me/theblockbeats/213388",
+     "ts": "2026-12-26T15:57:01Z"
+    },
+    {
+     "text": "[커브, 해킹 공격 방어 성공...해커 $6.3만 손실] 블록체인 보안업체 고플러스(GoPlus, GPS)가 공식 X를 통해 \"지난 23일(현지시간) 디파이 프로토콜 커브(CRV)를 겨냥한 해킹 공격이 발생했으나, 방어에 성공하면서 오히려 해커가 약 63,000 달러의 순손실을 입었다\"고 전했다. 고플러스는 \"공격자는 플래시론을 활용해 커브의 cbBTC/WBTC 유동성 풀 가격을 조작하고 스테이블코인 crvUSD를 대출받으려 했다. 약 4시간 동안 296건의 트랜잭션을 실행했지만, 차익거래자들의…",
+     "score": 0.0617,
+     "source": "telegram_public",
+     "community": "coinnesskr",
+     "url": "https://t.me/coinnesskr/243235",
+     "ts": "2026-12-25T19:01:16Z"
+    }
+   ]
+  },
+  {
+   "symbol": "XTZ",
+   "mentions": 2,
+   "mentionsPrev": 0,
+   "baseline7d": null,
+   "spike": null,
+   "composite": 0.3358,
+   "scores": {
+    "vader": 0.2471,
+    "finbert": 0.1799,
+    "cryptobert": 0.4815
+   },
+   "bullish": 1.0,
+   "bearish": 0.0,
+   "neutral": 0.0,
+   "bySource": {
+    "telegram_public": {
+     "mentions": 2,
+     "composite": 0.3358
+    }
+   },
+   "samples": [
+    {
+     "text": "Tezos计划于2027年初实现主网抗量子升级 BlockBeats 消息，12 月 26 日，Tezos 联合创始人 Arthur Breitman 发布了一份将 Tezos 区块链迁移至抗量子密码体系的设计提案，目标是在 2027 年初部署至主网。该提案目前已开放社区审议，发布于 Tezos Agora 治理论坛，核心是引入一种新的账户结构——状态账户，支持同时存储多个密码学密钥及一个专用救援密钥。 该设计允许用户在保留现有地址的情况下添加后量子密钥，无需将资金全面迁移至新地址。方案支持多种基于不同数学体系的签名算法，并考虑到随着密码学研究进展，部…",
+     "score": 0.274,
+     "source": "telegram_public",
+     "community": "theblockbeats",
+     "url": "https://t.me/theblockbeats/213367",
+     "ts": "2026-12-26T10:05:02Z"
+    },
+    {
+     "text": "🎄 Hot out of the Oven: The Baking Sheet – Issue #339 A Special Christmas Edition ➡️ A Christmas Letter to the Tezos Community – Today, we're taking a moment to celebrate the people who make this ecosystem such a wonderful place to belong. From the bakers and developers to the a…",
+     "score": 0.5231,
+     "source": "telegram_public",
+     "community": "TezosAnnouncements",
+     "url": "https://t.me/TezosAnnouncements/4912",
+     "ts": "2026-12-25T19:25:19Z"
+    }
+   ]
+  },
+  {
+   "symbol": "DOGE",
+   "mentions": 2,
+   "mentionsPrev": 5,
+   "baseline7d": null,
+   "spike": null,
+   "composite": -0.2036,
+   "scores": {
+    "vader": -0.4381,
+    "finbert": -0.4949,
+    "cryptobert": 0.1146
+   },
+   "bullish": 0.0,
+   "bearish": 0.6436,
+   "neutral": 0.3564,
+   "bySource": {
+    "telegram_public": {
+     "mentions": 2,
+     "composite": -0.2036
+    }
+   },
+   "samples": [
+    {
+     "text": "🔴 #DOGE Liquidated Long: $78.6K at $0.0492",
+     "score": -0.3682,
+     "source": "telegram_public",
+     "community": "BinanceLiquidations",
+     "url": "https://t.me/BinanceLiquidations/432749",
+     "ts": "2026-12-26T04:00:31Z"
+    },
+    {
+     "text": "[빗썸 시세알림] *전일 23:59 기준 대비 비트코인(BTC): 67,416,000원 ▲1.11% 이더리움(ETH): 2,145,000원 ▲1.08% 솔라나(SOL): 82,850원 ▲0.67% 리플(XRP): 1,104원 ▲0.64% 도지코인(DOGE): 67원 ▲0.30% 트론(TRX): 387원 ▲0.52% 이더리움클래식(ETC): 6,700원 ▼0.96% 비트코인에스브이(BSV): 19,140원 ▼0.26% 테더(USDT): 1,350원 ▲0.22% 유에스디코인(USDC): 1,350원…",
+     "score": 0.0935,
+     "source": "telegram_public",
+     "community": "BithumbExchange",
+     "url": "https://t.me/BithumbExchange/13834",
+     "ts": "2026-12-25T23:00:48Z"
+    }
+   ]
+  },
+  {
+   "symbol": "TAO",
+   "mentions": 2,
+   "mentionsPrev": 0,
+   "baseline7d": null,
+   "spike": null,
+   "composite": 0.3191,
+   "scores": {
+    "vader": 0.6472,
+    "finbert": 0.0153,
+    "cryptobert": 0.269
+   },
+   "bullish": 1.0,
+   "bearish": 0.0,
+   "neutral": 0.0,
+   "bySource": {
+    "telegram_public": {
+     "mentions": 2,
+     "composite": 0.3191
+    }
+   },
+   "samples": [
+    {
+     "text": "🤔 🚀 오늘의 상승 TOP 5 (시총 100위 내 · 2026-12-26) 1. $CC 캔톤 +8.3% 📈 2. $LIT 라이터 +7.1% 3. $PIEVERSE 파이버스 +5.9% 4. $TAO 비트텐서 +5.0% 5. $XMR Monero +2.8% 🔥 이 중 하나라도 들고 있다면 불꽃, 👀 지켜보는 중이면 눈 리액션 눌러주세요! 24시간 가격 변동률(USD) 기준이에요. 스테이블·래핑 토큰은 뺐어요. 급등 직후엔 변동성이 커요. 투자 조언이 아닙니다. Data: CoinMarket…",
+     "score": 0.3114,
+     "source": "telegram_public",
+     "community": "coiniseasy",
+     "url": "https://t.me/coiniseasy/60528",
+     "ts": "2026-12-26T13:45:05Z"
+    },
+    {
+     "text": "🚀 Günün En Çok Trend Olan Coinleri 1. ZEC 2. INKU 3. TRUMP 4. BTC 5. VVV 6. STRK 7. USELESS 8. ONDO 9. ALGO 10. LINK 11. TAO 12. NEAR 13. HYPE 14. ANTS 15. PEARL @atamertuysaler",
+     "score": 0.336,
+     "source": "telegram_public",
+     "community": "Atamertuysaler",
+     "url": "https://t.me/Atamertuysaler/10393",
+     "ts": "2026-12-25T20:13:11Z"
+    }
+   ]
+  },
+  {
+   "symbol": "SUI",
+   "mentions": 2,
+   "mentionsPrev": 5,
+   "baseline7d": null,
+   "spike": null,
+   "composite": 0.077,
+   "scores": {
+    "vader": 0.0,
+    "finbert": 0.08,
+    "cryptobert": 0.1267
+   },
+   "bullish": 0.0,
+   "bearish": 0.0,
+   "neutral": 1.0,
+   "bySource": {
+    "telegram_public": {
+     "mentions": 2,
+     "composite": 0.077
+    }
+   },
+   "samples": [
+    {
+     "text": "12월 26일 토요일 저녁, 낮 동안 알트 위주로 밀리며 약세 마감하는 주말 장입니다. 시세 $BTC $49,116 (-1.88%) · $ETH $1,567 (-1.62%) $XRP $0.805 (-1.85%) · $SOL $60.03 (-3.23%) $SUI $0.576 (-3.20%) 심리 공포탐욕 12(극단적 공포) · 김프 0.05% 트렌딩 $BTC -1.79% · $SKYAI +30.80% · $VVV +0.02% 인사이트 전체 시총이 하루 새 5.5% 빠졌고 $BTC 도미넌스는 55.…",
+     "score": 0.0858,
+     "source": "telegram_public",
+     "community": "coiniseasy",
+     "url": "https://t.me/coiniseasy/60516",
+     "ts": "2026-12-26T09:00:10Z"
+    },
+    {
+     "text": "12/26(토) 아침, 거래 얇은 주말장. 밤사이 $BTC 소폭 반등했지만 심리는 여전히 얼어붙은 상태. 시세 $BTC $49,869 (+1.66%) · $ETH $1,587 (+1.91%) $XRP $0.816 (+0.95%) · $SOL $61.29 (+0.62%) $SUI $0.585 (+0.55%) 심리 : 공포탐욕 12(극단적 공포) · 김프 -0.04% 트렌딩 : $TRUMP +0.10% · $BTC +1.33% · $ZEC -0.06% 인사이트 : 극단적 공포 속에서도 $BTC·$E…",
+     "score": 0.0616,
+     "source": "telegram_public",
+     "community": "coiniseasy",
+     "url": "https://t.me/coiniseasy/60493",
+     "ts": "2026-12-25T23:00:10Z"
+    }
+   ]
+  },
+  {
+   "symbol": "PEPE",
+   "mentions": 2,
+   "mentionsPrev": 0,
+   "baseline7d": null,
+   "spike": null,
+   "composite": 0.2792,
+   "scores": {
+    "vader": 0.0,
+    "finbert": 0.0541,
+    "cryptobert": 0.5904
+   },
+   "bullish": 1.0,
+   "bearish": 0.0,
+   "neutral": 0.0,
+   "bySource": {
+    "telegram_public": {
+     "mentions": 2,
+     "composite": 0.2792
+    }
+   },
+   "samples": [
+    {
+     "text": "Meme日报，一图了解过去24小时热门Meme（2026.12.26） Solana Top10成交额2266.6万美元，HELP居首、2099涨3551.5%；Robinhood Chain合计651.1万美元，BNB Chain 389.1万美元，4ZKORE领跑；Ethereum达293.6万美元，PEPE++涨5050.5%。注意风险，DYOR。 🔗 https://www.panewslab.com/zh/articles/01a2b080-bf6b-7047-a7dd-177dffa52d6b",
+     "score": 0.2862,
+     "source": "telegram_public",
+     "community": "ChannelPANews",
+     "url": "https://t.me/ChannelPANews/192832",
+     "ts": "2026-12-26T03:59:24Z"
+    },
+    {
+     "text": "⭐ Pepe Entered cherrytrend ! PEPE | 212.43% | 7.4K MC | SOLANA 📊 DexS ✈️ Cherry 🍒 Web 🔗 Twitter",
+     "score": 0.2499,
+     "source": "telegram_public",
+     "community": "cherrytrending",
+     "url": "https://t.me/cherrytrending/867109",
+     "ts": "2026-12-26T14:51:04Z"
+    }
+   ]
+  },
+  {
+   "symbol": "KAS",
+   "mentions": 1,
+   "mentionsPrev": 1,
+   "baseline7d": null,
+   "spike": null,
+   "composite": 0.2498,
+   "scores": {
+    "vader": 0.0,
+    "finbert": 0.0333,
+    "cryptobert": 0.5367
+   },
+   "bullish": 1.0,
+   "bearish": 0.0,
+   "neutral": 0.0,
+   "bySource": {
+    "telegram_public": {
+     "mentions": 1,
+     "composite": 0.2498
+    }
+   },
+   "samples": [
+    {
+     "text": "unlost money：首笔「救援」KAS完成认领，约15.86亿枚KAS认领申请通过初步审核 BlockBeats 消息，12 月 26 日，unlost money 更新 Kaspa 资产认领进展表示，首笔涉及 104 万枚 KAS 的认领资产已在 7 天通知期结束后全额返还，另外两笔认领预计将于 12 月 27 日完成。此外，某实体（涉及约 15.86 亿枚 KAS）已提交相关证明材料，并通过初步审核。 此前报道，神鱼开展链上资产「救援」，15 个地址约 3760 万美元 KAS 待原主认领，unlost money 已向涉及的 15 个原地址…",
+     "score": 0.2498,
+     "source": "telegram_public",
+     "community": "theblockbeats",
+     "url": "https://t.me/theblockbeats/213374",
+     "ts": "2026-12-26T11:31:03Z"
+    }
+   ]
+  },
+  {
+   "symbol": "ZK",
+   "mentions": 1,
+   "mentionsPrev": 0,
+   "baseline7d": null,
+   "spike": null,
+   "composite": -0.0102,
+   "scores": {
+    "vader": -0.4019,
+    "finbert": 0.0871,
+    "cryptobert": 0.1969
+   },
+   "bullish": 0.0,
+   "bearish": 0.0,
+   "neutral": 1.0,
+   "bySource": {
+    "telegram_public": {
+     "mentions": 1,
+     "composite": -0.0102
+    }
+   },
+   "samples": [
+    {
+     "text": "🌐 zkSync aktiviert Post-Quanten-Proofs im Mainnet zkSync hat kurz vor dem Jahreswechsel Post-Quanten-Proofs erfolgreich im Mainnet aktiviert und damit seine kryptografische Infrastruktur gezielt gestärkt. Die neue Funktion soll das Netzwerk widerstandsfähiger gegen potenzielle…",
+     "score": -0.0102,
+     "source": "telegram_public",
+     "community": "CRYPTO_insider_deutscher",
+     "url": "https://t.me/CRYPTO_insider_deutscher/3165",
+     "ts": "2026-12-26T15:09:46Z"
+    }
+   ]
+  },
+  {
+   "symbol": "ARB",
+   "mentions": 1,
+   "mentionsPrev": 21,
+   "baseline7d": null,
+   "spike": null,
+   "composite": -0.126,
+   "scores": {
+    "vader": -0.743,
+    "finbert": -0.2149,
+    "cryptobert": 0.3347
+   },
+   "bullish": 0.0,
+   "bearish": 1.0,
+   "neutral": 0.0,
+   "bySource": {
+    "telegram_public": {
+     "mentions": 1,
+     "composite": -0.126
+    }
+   },
+   "samples": [
+    {
+     "text": "On-Chain Investigator Says Bybit Helped Freeze About 604,000 USDC Linked to Coinbase Exploit On-chain investigator Darcy said addresses linked to the Coinbase attacker transferred approximately 604,095 USDC to six Bybit deposit addresses across 17 transactions on Ethereum, Base,…",
+     "score": -0.126,
+     "source": "telegram_public",
+     "community": "wublockchainenglish",
+     "url": "https://t.me/wublockchainenglish/27273",
+     "ts": "2026-12-26T06:08:50Z"
+    }
+   ]
+  },
+  {
+   "symbol": "SHIB",
+   "mentions": 1,
+   "mentionsPrev": 0,
+   "baseline7d": null,
+   "spike": null,
+   "composite": 0.2134,
+   "scores": {
+    "vader": 0.0,
+    "finbert": 0.0551,
+    "cryptobert": 0.4436
+   },
+   "bullish": 1.0,
+   "bearish": 0.0,
+   "neutral": 0.0,
+   "bySource": {
+    "telegram_public": {
+     "mentions": 1,
+     "composite": 0.2134
+    }
+   },
+   "samples": [
+    {
+     "text": "以太坊网络Boss Token Brokerbot遭重入攻击，11,125枚BOSS被盗 BlockBeats 消息，12 月 26 日，据安全监测机构 ExVul 预警，以太坊上的 Boss Token Brokerbot 遭遇攻击，攻击者通过单笔交易盗取 11,125 枚 BOSS，并将其兑换为 23.4167 枚 ETH（未扣除 Gas 费用）。 攻击者利用 PaymentHub 合约的重入漏洞，通过恶意代币合约在一次 ZCHF 付款后，重复触发 49 次重入调用，使多次交易错误地通过余额校验，尽管相关兑换实际支付的是 SHIB 而非 ZCHF，…",
+     "score": 0.2134,
+     "source": "telegram_public",
+     "community": "theblockbeats",
+     "url": "https://t.me/theblockbeats/213349",
+     "ts": "2026-12-26T07:02:02Z"
+    }
+   ]
+  },
+  {
+   "symbol": "CC",
+   "mentions": 1,
+   "mentionsPrev": 1,
+   "baseline7d": null,
+   "spike": null,
+   "composite": 0.3114,
+   "scores": {
+    "vader": 0.9086,
+    "finbert": 0.0196,
+    "cryptobert": 0.0753
+   },
+   "bullish": 1.0,
+   "bearish": 0.0,
+   "neutral": 0.0,
+   "bySource": {
+    "telegram_public": {
+     "mentions": 1,
+     "composite": 0.3114
+    }
+   },
+   "samples": [
+    {
+     "text": "🤔 🚀 오늘의 상승 TOP 5 (시총 100위 내 · 2026-12-26) 1. $CC 캔톤 +8.3% 📈 2. $LIT 라이터 +7.1% 3. $PIEVERSE 파이버스 +5.9% 4. $TAO 비트텐서 +5.0% 5. $XMR Monero +2.8% 🔥 이 중 하나라도 들고 있다면 불꽃, 👀 지켜보는 중이면 눈 리액션 눌러주세요! 24시간 가격 변동률(USD) 기준이에요. 스테이블·래핑 토큰은 뺐어요. 급등 직후엔 변동성이 커요. 투자 조언이 아닙니다. Data: CoinMarket…",
+     "score": 0.3114,
+     "source": "telegram_public",
+     "community": "coiniseasy",
+     "url": "https://t.me/coiniseasy/60528",
+     "ts": "2026-12-26T13:45:05Z"
+    }
+   ]
+  },
+  {
+   "symbol": "LIT",
+   "mentions": 1,
+   "mentionsPrev": 0,
+   "baseline7d": null,
+   "spike": null,
+   "composite": 0.3114,
+   "scores": {
+    "vader": 0.9086,
+    "finbert": 0.0196,
+    "cryptobert": 0.0753
+   },
+   "bullish": 1.0,
+   "bearish": 0.0,
+   "neutral": 0.0,
+   "bySource": {
+    "telegram_public": {
+     "mentions": 1,
+     "composite": 0.3114
+    }
+   },
+   "samples": [
+    {
+     "text": "🤔 🚀 오늘의 상승 TOP 5 (시총 100위 내 · 2026-12-26) 1. $CC 캔톤 +8.3% 📈 2. $LIT 라이터 +7.1% 3. $PIEVERSE 파이버스 +5.9% 4. $TAO 비트텐서 +5.0% 5. $XMR Monero +2.8% 🔥 이 중 하나라도 들고 있다면 불꽃, 👀 지켜보는 중이면 눈 리액션 눌러주세요! 24시간 가격 변동률(USD) 기준이에요. 스테이블·래핑 토큰은 뺐어요. 급등 직후엔 변동성이 커요. 투자 조언이 아닙니다. Data: CoinMarket…",
+     "score": 0.3114,
+     "source": "telegram_public",
+     "community": "coiniseasy",
+     "url": "https://t.me/coiniseasy/60528",
+     "ts": "2026-12-26T13:45:05Z"
+    }
+   ]
+  },
+  {
+   "symbol": "PIEVERSE",
+   "mentions": 1,
+   "mentionsPrev": 1,
+   "baseline7d": null,
+   "spike": null,
+   "composite": 0.3114,
+   "scores": {
+    "vader": 0.9086,
+    "finbert": 0.0196,
+    "cryptobert": 0.0753
+   },
+   "bullish": 1.0,
+   "bearish": 0.0,
+   "neutral": 0.0,
+   "bySource": {
+    "telegram_public": {
+     "mentions": 1,
+     "composite": 0.3114
+    }
+   },
+   "samples": [
+    {
+     "text": "🤔 🚀 오늘의 상승 TOP 5 (시총 100위 내 · 2026-12-26) 1. $CC 캔톤 +8.3% 📈 2. $LIT 라이터 +7.1% 3. $PIEVERSE 파이버스 +5.9% 4. $TAO 비트텐서 +5.0% 5. $XMR Monero +2.8% 🔥 이 중 하나라도 들고 있다면 불꽃, 👀 지켜보는 중이면 눈 리액션 눌러주세요! 24시간 가격 변동률(USD) 기준이에요. 스테이블·래핑 토큰은 뺐어요. 급등 직후엔 변동성이 커요. 투자 조언이 아닙니다. Data: CoinMarket…",
+     "score": 0.3114,
+     "source": "telegram_public",
+     "community": "coiniseasy",
+     "url": "https://t.me/coiniseasy/60528",
+     "ts": "2026-12-26T13:45:05Z"
+    }
+   ]
+  },
+  {
+   "symbol": "GLM",
+   "mentions": 1,
+   "mentionsPrev": 0,
+   "baseline7d": null,
+   "spike": null,
+   "composite": 0.1769,
+   "scores": {
+    "vader": 0.0,
+    "finbert": 0.077,
+    "cryptobert": 0.3504
+   },
+   "bullish": 1.0,
+   "bearish": 0.0,
+   "neutral": 0.0,
+   "bySource": {
+    "telegram_public": {
+     "mentions": 1,
+     "composite": 0.1769
+    }
+   },
+   "samples": [
+    {
+     "text": "2026年AI行业加速迈入Agent时代，Anthropic崛起成年度最大科技事件 BlockBeats 消息，12 月 26 日，科技媒体人 Alex Kantrowitz 与 Margins 作者 Ranjan Roy 在《Big Technology Podcast》圣诞特别节目中表示，2026 年是科技史上影响最深远的年份之一，并将 Anthropic 崛起评为年度最重要的科技事件。 两人指出，AI 行业正从聊天机器人加速迈向 Agent 时代，AI 已能够自主承担复杂知识工作，Claude Code、Claude Cowork 等产品推动 A…",
+     "score": 0.1769,
+     "source": "telegram_public",
+     "community": "theblockbeats",
+     "url": "https://t.me/theblockbeats/213348",
+     "ts": "2026-12-26T06:15:02Z"
+    }
+   ]
+  },
+  {
+   "symbol": "AAVE",
+   "mentions": 1,
+   "mentionsPrev": 4,
+   "baseline7d": null,
+   "spike": null,
+   "composite": 0.2329,
+   "scores": {
+    "vader": 0.0,
+    "finbert": 0.0524,
+    "cryptobert": 0.4883
+   },
+   "bullish": 1.0,
+   "bearish": 0.0,
+   "neutral": 0.0,
+   "bySource": {
+    "telegram_public": {
+     "mentions": 1,
+     "composite": 0.2329
+    }
+   },
+   "samples": [
+    {
+     "text": "Looputo遭攻击损失约43.8万美元，团队提供10%白帽赏金 BlockBeats 消息，12 月 26 日，DeFi 借贷协议 Looputo 发布安全事件复盘报告称，12 月 21 日，其部署在以太坊上的两个自动循环借贷市场遭攻击，分别涉及 Aave V3 的 wstETH/WETH 和 weETH/WETH 池，共有 301.786 枚 WETH 被盗，按当时价格计算约合 43.8 万美元。 Looputo 表示，此次事件并非智能合约逻辑漏洞，而是服务器上的 Keeper 私钥遭窃。攻击者利用被盗密钥调用特权 Keeper 函数，通过 Mor…",
+     "score": 0.2329,
+     "source": "telegram_public",
+     "community": "theblockbeats",
+     "url": "https://t.me/theblockbeats/213316",
+     "ts": "2026-12-26T00:50:02Z"
+    }
+   ]
+  },
+  {
+   "symbol": "ATOM",
+   "mentions": 1,
+   "mentionsPrev": 1,
+   "baseline7d": null,
+   "spike": null,
+   "composite": 0.0298,
+   "scores": {
+    "vader": 0.0,
+    "finbert": -0.0335,
+    "cryptobert": 0.0849
+   },
+   "bullish": 0.0,
+   "bearish": 0.0,
+   "neutral": 1.0,
+   "bySource": {
+    "telegram_public": {
+     "mentions": 1,
+     "composite": 0.0298
+    }
+   },
+   "samples": [
+    {
+     "text": "[코스모스 창업자 \"그노랜드 해킹 피해액 전액 부담\"] 코스모스(ATOM) 공동 창업자 재권(Jae Kwon)이 설립한 레이어1 블록체인 노랜드(GNOT)의 컨트랙트 취약점 공격과 관련해 뉴텐더민트(NewTendermint)가 피해액을 부담할 예정이라고 밝혔다. 그는 \"피해 규모는 약 25,000 달러로, 모든 이용자 자산은 안전하다. 이번 공격은 그노 가상머신(GnoVM)에 내재된 결함에서 비롯됐으며, 개발팀은 해당 취약점에 대한 패치를 완료했다\"고 설명했다. https://coinness.c…",
+     "score": 0.0298,
+     "source": "telegram_public",
+     "community": "coinnesskr",
+     "url": "https://t.me/coinnesskr/243238",
+     "ts": "2026-12-26T00:01:46Z"
+    }
+   ]
+  },
+  {
+   "symbol": "ETC",
+   "mentions": 1,
+   "mentionsPrev": 1,
+   "baseline7d": null,
+   "spike": null,
+   "composite": 0.0935,
+   "scores": {
+    "vader": 0.0,
+    "finbert": 0.001,
+    "cryptobert": 0.2073
+   },
+   "bullish": 0.0,
+   "bearish": 0.0,
+   "neutral": 1.0,
+   "bySource": {
+    "telegram_public": {
+     "mentions": 1,
+     "composite": 0.0935
+    }
+   },
+   "samples": [
+    {
+     "text": "[빗썸 시세알림] *전일 23:59 기준 대비 비트코인(BTC): 67,416,000원 ▲1.11% 이더리움(ETH): 2,145,000원 ▲1.08% 솔라나(SOL): 82,850원 ▲0.67% 리플(XRP): 1,104원 ▲0.64% 도지코인(DOGE): 67원 ▲0.30% 트론(TRX): 387원 ▲0.52% 이더리움클래식(ETC): 6,700원 ▼0.96% 비트코인에스브이(BSV): 19,140원 ▼0.26% 테더(USDT): 1,350원 ▲0.22% 유에스디코인(USDC): 1,350원…",
+     "score": 0.0935,
+     "source": "telegram_public",
+     "community": "BithumbExchange",
+     "url": "https://t.me/BithumbExchange/13834",
+     "ts": "2026-12-25T23:00:48Z"
+    }
+   ]
+  },
+  {
+   "symbol": "ADA",
+   "mentions": 1,
+   "mentionsPrev": 3,
+   "baseline7d": null,
+   "spike": null,
+   "composite": 0.3388,
+   "scores": {
+    "vader": 0.3818,
+    "finbert": 0.1422,
+    "cryptobert": 0.4194
+   },
+   "bullish": 1.0,
+   "bearish": 0.0,
+   "neutral": 0.0,
+   "bySource": {
+    "telegram_public": {
+     "mentions": 1,
+     "composite": 0.3388
+    }
+   },
+   "samples": [
+    {
+     "text": "🚨 Onyx приостановила работу кроссчейн-моста после взлома сети 📈 Биткоин подорожал до $49 700 перед экспирацией опционов на $10,8 млрд 📊 Крупные инвесткомпании переоценили перспективы биткоина в 2026 году 🤖 Сотрудники Meta предупреждали о риске оттока трафика у издателей из-з…",
+     "score": 0.3388,
+     "source": "telegram_public",
+     "community": "forklog",
+     "url": "https://t.me/forklog/51188",
+     "ts": "2026-12-25T17:00:07Z"
+    }
+   ]
+  },
+  {
+   "symbol": "ALGO",
+   "mentions": 1,
+   "mentionsPrev": 2,
+   "baseline7d": null,
+   "spike": null,
+   "composite": 0.3388,
+   "scores": {
+    "vader": 0.3818,
+    "finbert": 0.1422,
+    "cryptobert": 0.4194
+   },
+   "bullish": 1.0,
+   "bearish": 0.0,
+   "neutral": 0.0,
+   "bySource": {
+    "telegram_public": {
+     "mentions": 1,
+     "composite": 0.3388
+    }
+   },
+   "samples": [
+    {
+     "text": "🚨 Onyx приостановила работу кроссчейн-моста после взлома сети 📈 Биткоин подорожал до $49 700 перед экспирацией опционов на $10,8 млрд 📊 Крупные инвесткомпании переоценили перспективы биткоина в 2026 году 🤖 Сотрудники Meta предупреждали о риске оттока трафика у издателей из-з…",
+     "score": 0.3388,
+     "source": "telegram_public",
+     "community": "forklog",
+     "url": "https://t.me/forklog/51188",
+     "ts": "2026-12-25T17:00:07Z"
+    }
+   ]
+  },
+  {
+   "symbol": "PUMP",
+   "mentions": 1,
+   "mentionsPrev": 0,
+   "baseline7d": null,
+   "spike": null,
+   "composite": -0.097,
+   "scores": {
+    "vader": 0.1735,
+    "finbert": -0.8619,
+    "cryptobert": 0.1477
+   },
+   "bullish": 0.0,
+   "bearish": 0.0,
+   "neutral": 1.0,
+   "bySource": {
+    "rss": {
+     "mentions": 1,
+     "composite": -0.097
+    }
+   },
+   "samples": [
+    {
+     "text": "Crypto’s biggest buyback tokens all beat Bitcoin in 2026 but most still lost money. Crypto's ten biggest token-buyback programs spent $1.17 billion in 2026, yet six of their tokens declined in value. Hyperliquid led with $643 million in repurchases, followed by memecoin launchpa…",
+     "score": -0.097,
+     "source": "rss",
+     "community": "CryptoSlate",
+     "url": "https://cryptoslate.com/cryptos-biggest-buyback-tokens-all-beat-bitcoin-in-2026-but-most-still-lost-money/",
+     "ts": "2026-12-26T15:06:44Z"
+    }
+   ]
+  },
+  {
+   "symbol": "TRUMP",
+   "mentions": 1,
+   "mentionsPrev": 0,
+   "baseline7d": null,
+   "spike": null,
+   "composite": 0.0616,
+   "scores": {
+    "vader": 0.0,
+    "finbert": 0.08,
+    "cryptobert": 0.0925
+   },
+   "bullish": 0.0,
+   "bearish": 0.0,
+   "neutral": 1.0,
+   "bySource": {
+    "telegram_public": {
+     "mentions": 1,
+     "composite": 0.0616
+    }
+   },
+   "samples": [
+    {
+     "text": "12/26(토) 아침, 거래 얇은 주말장. 밤사이 $BTC 소폭 반등했지만 심리는 여전히 얼어붙은 상태. 시세 $BTC $49,869 (+1.66%) · $ETH $1,587 (+1.91%) $XRP $0.816 (+0.95%) · $SOL $61.29 (+0.62%) $SUI $0.585 (+0.55%) 심리 : 공포탐욕 12(극단적 공포) · 김프 -0.04% 트렌딩 : $TRUMP +0.10% · $BTC +1.33% · $ZEC -0.06% 인사이트 : 극단적 공포 속에서도 $BTC·$E…",
+     "score": 0.0616,
+     "source": "telegram_public",
+     "community": "coiniseasy",
+     "url": "https://t.me/coiniseasy/60493",
+     "ts": "2026-12-25T23:00:10Z"
+    }
+   ]
+  },
+  {
+   "symbol": "SPX",
+   "mentions": 1,
+   "mentionsPrev": 0,
+   "baseline7d": null,
+   "spike": null,
+   "composite": 0.2509,
+   "scores": {
+    "vader": 0.0,
+    "finbert": -0.0116,
+    "cryptobert": 0.564
+   },
+   "bullish": 1.0,
+   "bearish": 0.0,
+   "neutral": 0.0,
+   "bySource": {
+    "telegram_public": {
+     "mentions": 1,
+     "composite": 0.2509
+    }
+   },
+   "samples": [
+    {
+     "text": "⭐ SPX6900 Entered cherrytrend ! SPX6900 | 73.4% | 5.1K MC | SOLANA 📊 DexS ✈️ Cherry 🍒 Web 🔗 Twitter",
+     "score": 0.2509,
+     "source": "telegram_public",
+     "community": "cherrytrending",
+     "url": "https://t.me/cherrytrending/867114",
+     "ts": "2026-12-26T14:57:53Z"
+    }
+   ]
+  }
+ ]
+}
