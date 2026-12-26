@@ -1,0 +1,11 @@
+set results/cover/mix0.txt: outcomes sampled per tier 40 (x4 for 6 and 5+1), 29s
+  7    net 3.1554 ± 0.0000   P(this tier pays >= 50,000) 4.4613e-06
+  6+1  net 2.0795 ± 0.0508   P(this tier pays >= 50,000) 2.8106e-05
+  6    net 2.4246 ± 0.1137
+  5+1  net 0.9745 ± 0.0855
+  5    net 1.7492 ± 0.0694
+  4+1  net 0.4912 ± 0.0159
+  4    net 2.1015 ± 0.0462
+  3+1  net 1.0681 ± 0.0272
+  0+1  net 1.3206 ± 0.0000
+  sum of tiers 15.3645 ± 0.1754

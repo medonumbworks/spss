@@ -1,0 +1,1 @@
+{'near a past draw': 166701, '4+ consecutive': 130355, '4+ in an arithmetic chain, step 2-10': 628179, '5+ in one row or column of a grid': 416502, '4+ same last digit': 22475, 'all <=12 or all >=24': 1584} excluded 1137698 of 6724520 (16.9%)

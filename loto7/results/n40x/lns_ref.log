@@ -1,0 +1,14 @@
+start any 184415351 w1 38.6572 w3 19.7746
+6s step 7 admissible 3487 T 180 any 0.979440 w1 38.6572 w3 19.7746 obj 184415351 best 0
+12s step 14 admissible 3259 T 160 any 0.979440 w1 38.6572 w3 19.7746 obj 184415351 best 0
+18s step 21 admissible 2972 T 141 any 0.979440 w1 38.6572 w3 19.7746 obj 184415351 best 0
+24s step 28 admissible 3475 T 125 any 0.979440 w1 38.6572 w3 19.7746 obj 184415351 best 0
+30s step 35 admissible 2838 T 111 any 0.979440 w1 38.6572 w3 19.7746 obj 184415351 best 0
+36s step 42 admissible 4051 T 0 any 0.979440 w1 38.6572 w3 19.7746 obj 184415351 best 0
+41s step 49 admissible 4362 T 0 any 0.979440 w1 38.6572 w3 19.7746 obj 184415351 best 0
+47s step 56 admissible 3655 T 0 any 0.979440 w1 38.6572 w3 19.7746 obj 184415351 best 0
+53s step 63 admissible 2701 T 0 any 0.979440 w1 38.6572 w3 19.7746 obj 184415351 best 0
+59s step 70 admissible 3169 T 0 any 0.979440 w1 38.6572 w3 19.7746 obj 184415351 best 0
+65s step 77 admissible 3573 T 0 any 0.979440 w1 38.6572 w3 19.7746 obj 184415351 best 0
+67s local optimum any 0.9794398 w1 38.6572 w3 19.7746 obj 184415351
+end 69s steps 80 best any 184415351 (0.97943980) w1 38.65722 w3 19.77465 max overlap 2 certified 1 recount ok

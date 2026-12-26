@@ -1,0 +1,11 @@
+0 random 0.93698 0.93619 0.93595* 0.93523 best 0.93731 results/final/r3_0.txt
+1 start 0.93850 0.93794 0.93731 0.93731 best 0.9385 results/loop/A_1_0.txt
+2 random 0.93682 0.93638 0.93629 0.93615 best 0.9385 results/loop/A_1_0.txt
+3 start 0.93851 0.93850 0.93791 0.93702 best 0.93851 results/loop/A_3_0.txt
+4 random 0.93705 0.93607* 0.93604 0.93576* best 0.93851 results/loop/A_3_0.txt
+5 start 0.93851 0.93851 0.93851 0.93851 best 0.93851 results/loop/A_3_0.txt
+6 random 0.93728 0.93705 0.93692 0.93646 best 0.93851 results/loop/A_3_0.txt
+7 start 0.93862* 0.93862* 0.93862* 0.93772 best 0.93851 results/loop/A_3_0.txt
+8 random 0.93819 0.93702 0.93642 0.93448 best 0.93851 results/loop/A_3_0.txt
+9 start 0.93851 0.93851 0.93851 0.93851 best 0.93851 results/loop/A_3_0.txt
+10 random 0.93793 0.93680* 0.93648 0.93574 best 0.93851 results/loop/A_3_0.txt

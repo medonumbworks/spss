@@ -1,0 +1,4 @@
+K1 2.0 K3 9.0 iters 6e+08 runs 3 seed 103: 48s
+   F 372.7759M any 0.93569 w1 29.3904 w3 15.3130 results/long/K9_s103_1.txt
+   F 372.6836M any 0.93406 w1 29.4098 w3 15.3326 results/long/K9_s103_0.txt
+   F 372.6731M any 0.93768 w1 29.3937 w3 15.2592 results/long/K9_s103_2.txt

@@ -1,0 +1,7 @@
+phi on 7/35: 0.149 gain 10.76
+  phi from first half -> second half 0.149 gain on the other half 5.38
+  phi from second half -> first half 0.149 gain on the other half 5.37
+7/35 2018-10..2026     n= 855 own phi +0.149 (se 0.035), log-likelihood gain with phi=0.149: +10.76; with half of it: +8.27
+6/45 2018-10..2026     n= 852 own phi +0.114 (se 0.047), log-likelihood gain with phi=0.149: +3.04; with half of it: +2.95
+6/45 2010..2018-10     n= 484 own phi -0.054 (se 0.046), log-likelihood gain with phi=0.149: -6.94; with half of it: -2.66
+7/39 2006..2018-09     n=1329 own phi +0.010 (se 0.024), log-likelihood gain with phi=0.149: -14.76; with half of it: -3.34

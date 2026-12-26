@@ -1,0 +1,15 @@
+PASS draws = 6,724,520 and outcomes = 6,724,520 x 28
+PASS single ticket: nine hand-derived tier counts
+PASS 30 random tickets, 3 slips of 10: pairs with exactly k hits = 30 x single
+PASS 30 random tickets, 3 slips of 10: tier pair counts = 30 x single
+PASS 30 random tickets, 3 slips of 10: C = Python on every integer (C 5.2s, Python 42.2s)
+   any prize 173426573 >=5 6754468 >=6 165480 mean losing slips 1.314298816654784
+PASS 30 random tickets, 30 slips: pairs with exactly k hits = 30 x single
+PASS 30 random tickets, 30 slips: tier pair counts = 30 x single
+PASS 30 random tickets, 30 slips: C = Python on every integer (C 5.4s, Python 43.4s)
+   any prize 173426573 >=5 6754468 >=6 165480 mean losing slips 27.67486749983642
+PASS 30 clumped tickets from 10 numbers (with repeats), 7 slips: pairs with exactly k hits = 30 x single
+PASS 30 clumped tickets from 10 numbers (with repeats), 7 slips: tier pair counts = 30 x single
+PASS 30 clumped tickets from 10 numbers (with repeats), 7 slips: C = Python on every integer (C 2.8s, Python 43.6s)
+   any prize 63367810 >=5 2199960 >=6 98560 mean losing slips 5.5444987151499285
+ALL PASS

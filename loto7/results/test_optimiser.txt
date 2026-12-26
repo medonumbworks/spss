@@ -1,0 +1,8 @@
+7 of 15, 3 tickets, max overlap 3: 3997175 sets tried, optimum 51480.000 (14700 optimal sets) | annealing: 51480.000 51480.000 51480.000 | full neighbourhood: 51480.000 51480.000 51480.000  PASS
+7 of 16, 3 tickets, max overlap 7: 65419641 sets tried, optimum 101560.000 (1134 optimal sets) | annealing: 101560.000 101560.000 101560.000 | full neighbourhood: 101560.000 101560.000 101560.000  PASS
+7 of 16, 3 tickets, max overlap 2: 793800 sets tried, optimum 99600.000 (198450 optimal sets) | annealing: 99600.000 99600.000 99600.000 | full neighbourhood: 99600.000 99600.000 99600.000  PASS
+7 of 12, 3 tickets, max overlap 7, weighted: 82485480 sets tried, optimum 4859.050 (1 optimal sets) | annealing: 4859.050 4859.050 4859.050 | full neighbourhood: 4859.050 4859.050 4859.050  PASS
+
+real	1m50.007s
+user	3m59.944s
+sys	0m0.291s

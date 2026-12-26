@@ -1,0 +1,13 @@
+prior weight   50, scoring from draw 200: total log-likelihood gain +2.49 on 655 draws (e^gain = 12.1)
+prior weight   50, scoring from draw 428: total log-likelihood gain +4.54 on 427 draws (e^gain = 93.8)
+prior weight  200, scoring from draw 200: total log-likelihood gain +3.98 on 655 draws (e^gain = 53.7)
+prior weight  200, scoring from draw 428: total log-likelihood gain +4.45 on 427 draws (e^gain = 85.4)
+prior weight 1000, scoring from draw 200: total log-likelihood gain +3.24 on 655 draws (e^gain = 25.6)
+prior weight 1000, scoring from draw 428: total log-likelihood gain +3.00 on 427 draws (e^gain = 20.0)
+first half counts [68, 181, 145, 29, 4, 0, 0, 0] expected [np.float64(75.2), np.float64(167.5), np.float64(131.1), np.float64(45.5), np.float64(7.3), np.float64(0.5), np.float64(0.0), np.float64(0.0)]
+second half counts [70, 196, 127, 32, 3, 0, 0, 0] expected [np.float64(75.4), np.float64(167.9), np.float64(131.4), np.float64(45.6), np.float64(7.3), np.float64(0.5), np.float64(0.0), np.float64(0.0)]
+mean 1.324 (fair 1.400, z=-2.31), variance 0.734 (fair 0.922, ratio 0.80)
+Wed draw after Sat 37 of 428 expected 53.4
+Sat draw after Wed 31 of 427 expected 53.3
+previous bonus among the 7: 198 expected 171.0  new bonus among previous 7: 170 expected 171.0  same bonus: 18 expected 24.4
+overlap of all 8 balls [81, 240, 354, 150, 30, 0, 0, 0, 0] expected [np.float64(80.7), np.float64(258.1), np.float64(301.1), np.float64(164.2), np.float64(44.6), np.float64(6.0), np.float64(0.4), np.float64(0.0), np.float64(0.0)]

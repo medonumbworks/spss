@@ -1,0 +1,29 @@
+draws 856 2018-10-13 2026-12-23 simulations 3000
+chi       observed    39.078  fair mean    34.344 sd   8.325  two-sided p = 0.5267
+chib      observed    36.418  fair mean    34.025 sd   8.223  two-sided p = 0.7180
+chip      observed   577.236  fair mean   575.137 sd  49.263  two-sided p = 0.9267
+maxc      observed   206.000  fair mean   196.738 sd   5.614  two-sided p = 0.1493
+minc      observed   147.000  fair mean   146.513 sd   5.189  two-sided p = 1.0000
+ov3       observed    68.000  fair mean   106.499 sd   9.822  two-sided p = 0.0000
+ovmean    observed     1.324  fair mean     1.399 sd   0.032  two-sided p = 0.0193
+ovvar     observed     0.734  fair mean     0.919 sd   0.042  two-sided p = 0.0000
+lagmax    observed     1.435  fair mean     1.451 sd   0.020  two-sided p = 0.4307
+lagmin    observed     1.324  fair mean     1.350 sd   0.020  two-sided p = 0.1940
+halfcorr  observed    -0.002  fair mean     0.003 sd   0.169  two-sided p = 0.9900
+adj       observed     1.165  fair mean     1.201 sd   0.030  two-sided p = 0.2293
+summean   observed   125.421  fair mean   125.997 sd   0.834  two-sided p = 0.4853
+sumvar    observed   557.396  fair mean   586.893 sd  27.287  two-sided p = 0.2820
+overlap with previous draw, histogram [138, 377, 272, 61, 7, 0, 0, 0] expected [150.5, 335.3, 262.4, 91.1, 14.6, 1.0, 0.0, 0.0]
+>=3 shared: 68 of 855, expected 106.7, one-sided binomial p = 1.43e-05
+by year:  {2018: (0, 22, 2.7), 2019: (5, 104, 13.0), 2020: (11, 105, 13.1), 2021: (7, 104, 13.0), 2022: (11, 105, 13.1), 2023: (8, 104, 13.0), 2024: (6, 104, 13.0), 2025: (9, 105, 13.1), 2026: (11, 102, 12.7)}
+lag 2: >=3 shared 103 of 854 expected 106.6 p2=0.757
+lag 3: >=3 shared 116 of 853 expected 106.5 p2=0.349
+lag 4: >=3 shared 111 of 852 expected 106.4 p2=0.660
+lag 5: >=3 shared 114 of 851 expected 106.2 p2=0.447
+lag 6: >=3 shared 109 of 850 expected 106.1 p2=0.794
+lag 7: >=3 shared 109 of 849 expected 106.0 p2=0.784
+lag 8: >=3 shared 110 of 848 expected 105.9 p2=0.697
+lag 9: >=3 shared 120 of 847 expected 105.7 p2=0.156
+lag 10: >=3 shared 93 of 846 expected 105.6 p2=0.205
+lag 11: >=3 shared 99 of 845 expected 105.5 p2=0.539
+lag 12: >=3 shared 124 of 844 expected 105.4 p2=0.063

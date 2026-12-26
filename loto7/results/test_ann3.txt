@@ -1,0 +1,8 @@
+7 of 16, 3 tickets, overlap <= 2: 793800 sets tried, optimum 99600.000 | ann3: 99600.000 99600.000 99600.000  PASS
+7 of 15, 2 tickets, overlap <= 2, weighted: 4440150 sets tried, optimum 59446.432 | ann3: 59446.432 59446.432 59446.432  PASS
+7 of 16, 2 tickets, overlap <= 2, weighted: 18704400 sets tried, optimum 101128.950 | ann3: 101128.950 101128.950 101128.950  PASS
+ALL PASS
+
+real	1m10.630s
+user	1m26.731s
+sys	0m0.249s

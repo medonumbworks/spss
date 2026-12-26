@@ -1,0 +1,21 @@
+test draws 556, chance level 1.4000 hits, standard error 0.0407
+  forest     mean hits 1.4442  z +1.09  draws with >=5 hits 0 (chance 0.67)
+  hot100     mean hits 1.4119  z +0.29  draws with >=5 hits 2 (chance 0.67)
+  markov     mean hits 1.4011  z +0.03  draws with >=5 hits 1 (chance 0.67)
+  hot_all    mean hits 1.3993  z -0.02  draws with >=5 hits 0 (chance 0.67)
+  logistic   mean hits 1.3921  z -0.19  draws with >=5 hits 0 (chance 0.67)
+  hot10      mean hits 1.3885  z -0.28  draws with >=5 hits 0 (chance 0.67)
+  overdue    mean hits 1.3849  z -0.37  draws with >=5 hits 0 (chance 0.67)
+  hot30      mean hits 1.3831  z -0.42  draws with >=5 hits 1 (chance 0.67)
+  boosting   mean hits 1.3831  z -0.42  draws with >=5 hits 0 (chance 0.67)
+  cold10     mean hits 1.3705  z -0.72  draws with >=5 hits 0 (chance 0.67)
+  cold30     mean hits 1.3669  z -0.81  draws with >=5 hits 0 (chance 0.67)
+  cold_all   mean hits 1.3579  z -1.03  draws with >=5 hits 0 (chance 0.67)
+  cold100    mean hits 1.3543  z -1.12  draws with >=5 hits 0 (chance 0.67)
+  pairs      mean hits 1.3165  z -2.05  draws with >=5 hits 0 (chance 0.67)
+  recent     mean hits 1.2950  z -2.58  draws with >=5 hits 0 (chance 0.67)
+best of the 13 non-tree methods: z +0.29; share of 60 fair simulated histories with a best z at least as large: 1.000
+
+real	0m22.737s
+user	0m31.640s
+sys	0m0.321s

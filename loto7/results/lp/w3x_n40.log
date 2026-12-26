@@ -1,0 +1,5 @@
+round 0 cuts 0 columns 7974 LP 21.05790 proven bound 21.05790 48s
+round 1 cuts 300 columns 8524 LP 21.03393 proven bound 21.03393 81s
+round 2 cuts 600 columns 8803 LP 21.01929 proven bound 21.01935 127s
+round 3 cuts 900 columns 8803 LP 21.01140 proven bound 21.01935 154s
+final proven bound 21.019349650964763

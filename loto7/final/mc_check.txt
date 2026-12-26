@@ -1,0 +1,11 @@
+set final/plan.txt: outcomes sampled per tier 50 (x4 for 6 and 5+1), 40s
+  7    net 4.2072 ± 0.0000   P(this tier pays >= 50,000) 5.9484e-06
+  6+1  net 2.8854 ± 0.0282   P(this tier pays >= 50,000) 4.0806e-05
+  6    net 3.0012 ± 0.1336
+  5+1  net 1.0387 ± 0.0837
+  5    net 2.1186 ± 0.0855
+  4+1  net 0.6243 ± 0.0206
+  4    net 2.6952 ± 0.0633
+  3+1  net 1.4228 ± 0.0328
+  0+1  net 1.7608 ± 0.0000
+  sum of tiers 19.7542 ± 0.1961

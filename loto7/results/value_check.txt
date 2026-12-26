@@ -1,0 +1,22 @@
+[1, 2, 3, 4, 5, 6, 7] popularity 0.2049 / 0.2049
+   net7    python 0.10497413  C 0.10497413  ratio 1.000000
+   P50_61  python 9.9320769e-07  C 9.9320766e-07  ratio 1.000000
+   net61   python 0.077240188  C 0.077240184  ratio 1.000000
+   net6    python 0.08607436  C 0.08607436  ratio 1.000000
+   net51   python 0.03211054  C 0.032000493  ratio 1.003439  (sampling error 0.0181)
+[7, 9, 11, 17, 21, 27, 33] popularity 4.9119 / 4.9119
+   net7    python 0.10039038  C 0.10039038  ratio 1.000000
+   P50_61  python 6.5211725e-07  C 6.5211725e-07  ratio 1.000000
+   net61   python 0.063603103  C 0.063603103  ratio 1.000000
+   net6    python 0.026977534  C 0.026977535  ratio 1.000000
+   net51   python 0.0080366108  C 0.0079344623  ratio 1.012874  (sampling error 0.0121)
+[14, 15, 20, 21, 28, 29, 34] popularity 0.2264 / 0.2264
+   net7    python 0.10495254  C 0.10495254  ratio 1.000000
+   P50_61  python 9.972295e-07  C 9.9722945e-07  ratio 1.000000
+   net61   python 0.077388993  C 0.077388994  ratio 1.000000
+   net6    python 0.097373173  C 0.097373173  ratio 1.000000
+   net51   python 0.048893097  C 0.04887335  ratio 1.000404  (sampling error 0.0183)
+
+real	0m14.680s
+user	0m14.013s
+sys	0m0.655s

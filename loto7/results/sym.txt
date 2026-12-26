@@ -1,0 +1,16 @@
+any prize only
+  group order  1 (30 base tickets): F 179.617M any 0.95395 w1 27.136 w3 13.553 results/sym/o1_a_1.txt
+  group order  2 (15 base tickets): F 179.504M any 0.95336 w1 27.386 w3 13.603 results/sym/o2_a_2.txt
+  group order  3 (10 base tickets): F 179.720M any 0.95450 w1 27.387 w3 13.635 results/sym/o3_a_3.txt
+  group order  5 (6 base tickets): F 179.923M any 0.95558 w1 27.292 w3 13.566 results/sym/o5_a_1.txt
+  group order  6 (5 base tickets): F 179.777M any 0.95480 w1 27.523 w3 13.686 results/sym/o6_a_0.txt
+  group order 10 (3 base tickets): F 176.733M any 0.93864 w1 27.351 w3 13.654 results/sym/o10_a_1.txt
+  group order 15 (2 base tickets): F 171.184M any 0.90917 w1 27.497 w3 13.808 results/sym/o15_a_0.txt
+K1=2 K3=10
+  group order  1 (30 base tickets): F 387.209M any 0.93807 w1 29.314 w3 15.196 results/sym/o1_w_0.txt
+  group order  2 (15 base tickets): F 380.559M any 0.93928 w1 28.719 w3 14.627 results/sym/o2_w_3.txt
+  group order  3 (10 base tickets): F 378.610M any 0.93789 w1 28.539 w3 14.494 results/sym/o3_w_3.txt
+  group order  5 (6 base tickets): F 376.537M any 0.94182 w1 28.332 w3 14.254 results/sym/o5_w_3.txt
+  group order  6 (5 base tickets): F 374.228M any 0.93674 w1 28.097 w3 14.166 results/sym/o6_w_3.txt
+  group order 10 (3 base tickets): F 369.308M any 0.92468 w1 27.796 w3 13.961 results/sym/o10_w_2.txt
+  group order 15 (2 base tickets): F 366.932M any 0.90691 w1 27.920 w3 14.033 results/sym/o15_w_2.txt

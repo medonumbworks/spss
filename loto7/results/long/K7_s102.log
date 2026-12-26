@@ -1,0 +1,4 @@
+K1 2.0 K3 7.0 iters 6e+08 runs 3 seed 102: 43s
+   F 342.3626M any 0.93783 w1 29.3941 w3 15.2849 results/long/K7_s102_2.txt
+   F 342.3478M any 0.93705 w1 29.4102 w3 15.2991 results/long/K7_s102_0.txt
+   F 341.9805M any 0.94020 w1 29.3321 w3 15.1842 results/long/K7_s102_1.txt

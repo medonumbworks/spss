@@ -1,0 +1,10 @@
+round 0 cuts 0 columns 6462 LP 39.48688 proven bound 39.48688 13s
+round 1 cuts 300 columns 6651 LP 39.46139 proven bound 39.46139 23s
+round 2 cuts 600 columns 6826 LP 39.44945 proven bound 39.44945 36s
+round 3 cuts 900 columns 6995 LP 39.44142 proven bound 39.44142 54s
+round 4 cuts 1161 columns 7085 LP 39.43774 proven bound 39.43774 73s
+round 5 cuts 1349 columns 7141 LP 39.43571 proven bound 39.43571 90s
+round 6 cuts 1507 columns 7195 LP 39.43467 proven bound 39.43467 116s
+round 7 cuts 1588 columns 7211 LP 39.43444 proven bound 39.43445 142s
+round 8 cuts 1616 columns 7211 LP 39.43442 proven bound 39.43445 153s
+final proven bound 39.43444667243032
