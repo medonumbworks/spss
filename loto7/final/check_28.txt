@@ -1,0 +1,31 @@
+PROLAZI  broj kombinacija: 28
+PROLAZI  svaka ima 7 različitih brojeva od 1 do 35
+PROLAZI  različitih kombinacija: 28
+PROLAZI  listića: 28 (po jedna kombinacija na svakom)
+PROLAZI  najviše zajedničkih brojeva u paru kombinacija: 2
+PROLAZI  oba programa završila bez pogreške
+PROLAZI  ishoda ukupno: 188.286.560
+
+vrsta       parovi C  parovi Python     ručno 28x    ishodi s barem 1: C        Python  vjerojatnost  jednako
+7                784            784           784                    784           784     0.000416%  DA
+6+1            5.488          5.488         5.488                  5.488         5.488     0.002915%  DA
+6            148.176        148.176       148.176                148.176       148.176     0.078697%  DA
+5+1          444.528        444.528       444.528                444.528       444.528     0.236091%  DA
+5          5.778.864      5.778.864     5.778.864              5.778.864     5.778.864     3.069186%  DA
+4+1        9.631.440      9.631.440     9.631.440              9.595.240     9.595.240     5.096083%  DA
+4         80.262.000     80.262.000    80.262.000             69.701.885    69.701.885    37.019044%  DA
+3+1       80.262.000     80.262.000    80.262.000             69.664.175    69.664.175    36.999016%  DA
+0+1      232.071.840    232.071.840   232.071.840            143.847.716   143.847.716    76.398292%  DA
+
+PROLAZI  sedmica: C 784 = Python 784 ishoda, 0.000416 %
+PROLAZI  6+1: C 5.488 = Python 5.488 ishoda, 0.002915 %
+PROLAZI  šestica ili bolje: C 154.448 = Python 154.448 ishoda, 0.082028 %
+PROLAZI  petica ili bolje: C 6.377.840 = Python 6.377.840 ishoda, 3.387305 %
+PROLAZI  bilo koji dobitak: C 173.798.926 = Python 173.798.926 ishoda, 92.305540 %
+PROLAZI  6 ili bolje i 5 ili bolje jednaki su dokazanoj gornjoj granici (28 x 197 i 28 x 8.135 izvlačenja)
+PROLAZI  raspodjela broja nedobitnih listića jednaka
+PROLAZI  raspodjela broja dobitnih kombinacija jednaka
+PROLAZI  očekivani broj nedobitnih listića: 25.829876 (= 28 x (1 - 521.180/6.724.520))
+
+SVE PROLAZI: C i Python daju iste cijele brojeve za svih 9 vrsta.
+exit code: 0

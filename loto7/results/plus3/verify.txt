@@ -1,0 +1,4 @@
+P50 of 6+1 (1e-6): found 2.838929; best single 0.948091; tickets that could be in a better triple: 7; best of all their triples 2.838929 ((12, 13, 16, 19, 21, 23, 34), (9, 10, 11, 22, 23, 24, 26), (2, 6, 13, 21, 30, 32, 35))  PASS
+   without the overlap rule the three best allowed tickets give 3.046712
+net of 7 and 6+1 (EUR): found 0.522464; best single 0.174230; tickets that could be in a better triple: 7; best of all their triples 0.522464 ((12, 13, 16, 19, 21, 23, 34), (9, 10, 11, 22, 23, 24, 26), (2, 6, 13, 21, 30, 32, 35))  PASS
+   without the overlap rule the three best allowed tickets give 0.531167

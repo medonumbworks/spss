@@ -6,7 +6,7 @@
 Izlazni kod 0 samo ako je sve jednako."""
 import sys, os, json, subprocess, itertools, tempfile
 from math import comb
-H=os.path.dirname(os.path.abspath(__file__)); fn=sys.argv[1] if len(sys.argv)>1 else f"{H}/final/plan.txt"; bad=[]; NT=25
+H=os.path.dirname(os.path.abspath(__file__)); fn=sys.argv[1] if len(sys.argv)>1 else f"{H}/final/plan.txt"; bad=[]; NT=int(os.environ.get('BROJ','25'))
 def check(ok,msg):
     print(("PROLAZI  " if ok else "NE PROLAZI  ")+msg,flush=True)
     if not ok: bad.append(msg)

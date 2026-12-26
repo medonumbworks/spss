@@ -47,3 +47,5 @@ Rad počeo: 2026-12-26 07:18 UTC. Cijeli posao je u mapi `loto7/` jer je ostatak
 - Zaustavljanje: ann3 (slučajni početak i dorada), točno kaljenje i puna okolina ne nalaze bolje; puna okolina potvrđuje da nijedna pojedinačna zamjena ne pomaže.
 - check.py je namjerno pao dok je izvještaj sadržavao stari popis od 40 kombinacija; nakon novog izvještaja prolazi.
 - Recenzija plana za 25: 1. krug našao samo zastarjeli ispis provjere u izvještaju (ispravljeno); 2. krug bez grešaka -> kraj.
+- 14:19 UTC **25 kombinacija je odigrano; tražene još 3 s ciljem najvećeg dobitka.** src/plus3.py prolazi sve dopuštene kombinacije (98.333) uz najviše 2 zajednička broja s odigranima; ista trojka je optimum i po P(6+1 >= 50.000) i po neto vrijednosti 7 i 6+1; src/plus3_verify.py to potvrđuje isprobavanjem svih trojki od 7 mogućih kandidata.
+- Bez pravila o najviše 2 zajednička broja dobilo bi se 0,21e-6 (0,2 % ukupne šanse za 50.000 EUR), ali bi pala šansa za 5 ili bolje -> pravilo zadržano.

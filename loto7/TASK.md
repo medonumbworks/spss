@@ -58,3 +58,6 @@ Ispravak prvotnog prompta. Želim 40 kombinacija. Imaš pola sata da dovršis sv
 # Drugi ispravak korisnika (26.12.2026., 12:13 UTC)
 Ispravak, zelim ipak ukupno 25 kombinacija. Jos nista nije odigrano.
 (Vrijedi umjesto 30 i 40; usporedba: 25 slučajnih kombinacija na tri listića, 10 + 10 + 5.)
+
+# Treći zahtjev korisnika (14:19 UTC)
+Ovih 25 je odigrano. Daj mi jos 3 s ciljem max dobitka.

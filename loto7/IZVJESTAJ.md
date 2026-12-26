@@ -148,3 +148,15 @@ exit code: 0
 **Pretpostavke:** usporedba je 25 slučajnih kombinacija na tri listića (10 + 10 + 5); ostala polja kola nose po 1.000 EUR; treći kriterij mjerim ukupnim očekivanim neto iznosom. Sjemena završne pretrage su kriptografska, pa nitko tko ponovi postupak neće dobiti isti skup.
 
 **Glavni izvori:** [LotteryExtreme, rezultati i isplate](https://www.lotteryextreme.com/croatia/loto7-results) · [Narodne novine 72/2025](https://narodne-novine.nn.hr/clanci/sluzbeni/2025_04_72_937.html) · [Zakon o igrama na sreću](https://www.zakon.hr/z/315/zakon-o-igrama-na-srecu) · [pravilo Druge šanse, casino.hr](https://casino.hr/hrvatska-lutrija-loto-igre/) (samo preko tražilice) · [kolo sa 7 polja od 100.000 EUR, KAportal](https://kaportal.net.hr/aktualno/vijesti/1381677/) (samo preko tražilice) · [rok uplate, geek.hr](https://geek.hr/jackpot/clanak/kada-su-loto-izvlacenja/) (samo preko tražilice). Svi izvori: `sources/sources.md`. Raniji plan za 40 kombinacija: `final/arhiva_40/`.
+
+## Dodatak (26. 12., 15:20): još 3 kombinacije uz odigranih 25
+
+```
+ 2  6 13 21 30 32 35
+ 9 10 11 22 23 24 26
+12 13 16 19 21 23 34
+```
+
+- Cilj je najveći dobitak. Od 98.333 dopuštene kombinacije koje s odigranih 25 dijele najviše 2 broja ova je trojka točan optimum [D, uz model popularnosti]: i po šansi da 6+1 isplati barem 50.000 EUR i po očekivanoj vrijednosti sedmice i 6+1. Potvrđeno drugom metodom (`results/plus3/verify.txt`).
+- Svih 28 zajedno: barem 50.000 EUR 0,01061 % (1 : 9.420) umjesto 0,00949 % (1 : 10.540) [P]; sedmica 1 : 240.161 [I]; bilo koji dobitak 92,306 % [I]; očekivani neto povrat 20,60 EUR na 28 EUR [P].
+- C i Python daju iste brojeve za svih 28 (`final/check_28.txt`, izlazni kod 0). Za ovaj dodatak nije rađena nova recenzija.
