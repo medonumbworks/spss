@@ -11,3 +11,5 @@ Tvrdnje:
 - najveći presjek dviju kombinacija 3 (26 parova); 6 ili bolje 176.512 ishoda; 5 ili bolje 7.262.752 ishoda = 3,857286 % (granica 3,871205 %); bilo koji dobitak 176.786.801 ishoda = 93,892416 %;
 - očekivani neto iznos ako nova kombinacija pogodi vrstu 3: 2.881 EUR (prosjek 4 modela publike s donjom granicom popularnosti 0 / 0,5 / 0,6 i težinama 0,19 / 0,25 / 0,55); po modelima 2.699 do 3.315 EUR; slučajna kombinacija 2.023 EUR;
 - barem 50.000 EUR svih 32: 1,2133e-4 = 1 : 8.240 (od toga Druga šansa 8,514e-5, 6+1 s isplatom od barem 50.000 EUR 3,143e-5, sedmica 4,759e-6); očekivani neto povrat 16,53 + 7,17 = 23,70 EUR.
+- izbor: 6.496.740 kombinacija dijeli najviše 4 broja sa svakom od odigranih 28; nakon izbacivanja pravilnih uzoraka i kombinacija blizu 856 prošlih dobitnih (6 ili 7 zajedničkih brojeva) ostaje ih 5.403.252;
+- granica 3,871205 % za 5 ili bolje dostižna je: npr. uz 1 18 20 25 29 31 33 / 3 14 16 19 20 27 29 / 1 4 12 14 21 29 32 / 6 7 15 24 27 28 35 sve 32 kombinacije dijele najviše 2 broja.
