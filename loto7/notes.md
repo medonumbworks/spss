@@ -46,3 +46,4 @@ Rad počeo: 2026-12-26 07:18 UTC. Cijeli posao je u mapi `loto7/` jer je ostatak
 - Pravilo "najviše 2 broja iz zadnjeg kola": 18 krugova slučajnih početaka po varijanti; s pravilom najbolje 0,89608, bez njega 0,89729 -> košta 0,12 postotnih bodova, dakle nije besplatno -> odbačeno za 25.
 - Zaustavljanje: ann3 (slučajni početak i dorada), točno kaljenje i puna okolina ne nalaze bolje; puna okolina potvrđuje da nijedna pojedinačna zamjena ne pomaže.
 - check.py je namjerno pao dok je izvještaj sadržavao stari popis od 40 kombinacija; nakon novog izvještaja prolazi.
+- Recenzija plana za 25: 1. krug našao samo zastarjeli ispis provjere u izvještaju (ispravljeno); 2. krug bez grešaka -> kraj.

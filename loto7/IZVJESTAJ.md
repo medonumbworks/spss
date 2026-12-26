@@ -127,7 +127,7 @@ exit code: 0
 **Ostale provjere**
 - Mala lutrija s isprobanim svim skupovima: glavni optimizator našao je optimum u 3 od 3 slučaja.
 - Novac: C 12,92 EUR, neovisna simulacija 13,02 ± 0,14 EUR. Kanal 6+1 točno izračunat dvaput: C 2,46073 × 10⁻⁵, Python 2,46073 × 10⁻⁵.
-- Neovisni recenzent: prvi recenzent potvrdio je sve brojke, a našao je samo zastarjeli ispis provjere u izvještaju; ispravljeno. Drugi krug je u tijeku.
+- Neovisni recenzent: dva kruga za ovaj plan, svaki s novim recenzentom koji je prvo sam izračunao svoje brojke. Prvi je potvrdio brojke, a našao je samo zastarjeli ispis provjere u izvještaju; ispravljeno. Drugi nije našao grešku koja mijenja broj ili zaključak. Nisu ponovno računali gornje granice, prognozu prodaje ni statističke testove. Neto iz igre ovisi o modelu popularnosti: grublja procjena drugog recenzenta je oko 12,2 umjesto 12,92 EUR, dakle ukupno oko 17,8 umjesto 18,5 EUR.
 
 **Koliko je plan blizu optimuma**
 - Za 5 ili bolje, 6 ili bolje i broj listića: optimalno [D].
