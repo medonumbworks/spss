@@ -187,7 +187,7 @@ To je najviše moguće za 4 odnosno 32 kombinacije [D]: dvije kombinacije mogu i
 | Kad padne šestica | Ove 4 | Slučajna kombinacija |
 |---|---|---|
 | Očekivani neto iznos [P] | **oko 2.880 EUR** (2.700 do 3.320, ovisno o modelu) | oko 2.020 EUR (1.950 do 2.100) |
-| Recenzentova grublja procjena [P] | oko 2.760 EUR | oko 2.180 EUR |
+| Grublje procjene dvaju recenzenata [P] | 2.330 do 3.030 EUR | 1.890 do 2.240 EUR |
 | Očekivani broj drugih dobitnika [P] | oko 2,1 do 2,7 | oko 3,6 |
 
 Potvrda na stvarnim isplatama: 300 kola poredano je prema prognozi modela koji ta kola nije vidio. U 60 kola s najmanje popularnim brojevima dodatni bi dobitnik šestice dobio prosječno 3.010 ± 253 EUR neto, u srednjih 60 kola 2.060 ± 157, a u 60 s najpopularnijima 1.590 ± 147 [I]. Uz recenzentov jednostavniji poredak razlika je manja: 2.570 ± 220, 2.340 ± 200 i 1.730 ± 150.
@@ -201,6 +201,12 @@ Potvrda na stvarnim isplatama: 300 kola poredano je prema prognozi modela koji t
 
 **Što nije pomoglo:** 16 metoda predviđanja (vrući, hladni, zakašnjeli brojevi, Markov, strojno učenje) ispitano je na 556 kola baš za šesticu. Nijedna ne diže šansu izvan slučajnosti. Najbolja je izbjegavanje brojeva iz prošlog kola (z = +2,48; uz 16 pokušaja vjerojatnost takvog slučajnog rezultata je oko 0,2).
 
-**Svih 32 zajedno večeras:** barem 50.000 EUR 0,01213 % (1 : 8.240) [P]; bilo koji dobitak 93,892 % [I]; očekivani neto povrat 23,70 EUR na 32 EUR (recenzentova grublja procjena 21,9 do 22,7) [P].
+**Svih 32 zajedno večeras:** barem 50.000 EUR 0,01213 % (1 : 8.240) [P]; bilo koji dobitak 93,892 % [I]; očekivani neto povrat 23,70 EUR na 32 EUR (grublje procjene recenzenata 21,9 do 22,7) [P].
 
 **Provjera:** `final/check_32.txt`, izlazni kod 0; C i Python daju iste cijele brojeve za svih 9 vrsta. Iznos za šesticu izračunat je odvojeno u C-u i Pythonu (razlika manja od 0,001 EUR).
+
+**Recenzija:** dva kruga, svaki s novim recenzentom koji je prvo sam izračunao svoje brojke.
+- Prvi je potvrdio listiće, šanse i iznose, a našao je pogrešan opis broja pregledanih kombinacija; ispravljeno.
+- Drugi nije našao grešku koja mijenja broj ili zaključak. Upozorio je da se iznos oslanja na to da igrači izbjegavaju susjedne brojeve, osobito kod 1 2 3 29 30 32 33.
+- Zato sam dodao dva modela u kojima taj učinak smije oslabiti kad je susjednih parova više. Nije oslabio (koeficijent +0,02 i −0,02), a sve četiri kombinacije ostale su podjednako dobre: 2.780 do 2.853 EUR prema 1.946 EUR za slučajnu [P].
+- Recenzenti nisu ponovno računali test 16 metoda ni izbor među 5.403.252 kombinacije.
