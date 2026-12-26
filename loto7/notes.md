@@ -40,3 +40,4 @@ Rad počeo: 2026-12-26 07:18 UTC. Cijeli posao je u mapi `loto7/` jer je ostatak
 - Recenzija 1. krug: sve brojke potvrđene; jedna greška u zaključku (nedostajao redak za 6.1.2027., koji je po točkastoj procjeni 2,3 % ispred večerašnjeg kola). Ispravljeno: dva kola su jednaka unutar pogreške prognoze, neto 28,73 i 28,77 EUR; večeras zbog poznatog stanja fondova.
 - 6+1 kanal točno izračunat i u Pythonu bez uzorkovanja (src/exact61.py): 3,865722e-5, isto kao econ.c.
 - Sjemena dviju pomoćnih pretraga samo po jednoj vrijednosti (w1max, w3max za 40) nisu zabilježena; služe samo za pragove, ne za konačni skup.
+- Recenzija 2. krug (novi recenzent): nema greške koja mijenja broj ili zaključak -> kraj recenzije.

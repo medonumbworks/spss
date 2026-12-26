@@ -110,6 +110,7 @@ PROLAZI  svaka ima 7 različitih brojeva od 1 do 35
 PROLAZI  različitih kombinacija: 40
 PROLAZI  listića: 40 (po jedna kombinacija na svakom)
 PROLAZI  najviše zajedničkih brojeva u paru kombinacija: 2
+PROLAZI  kombinacije u izvještaju iste su kao u final/plan.txt (40)
 PROLAZI  oba programa završila bez pogreške
 PROLAZI  ishoda ukupno: 188.286.560
 
@@ -141,16 +142,16 @@ exit code: 0
 **Ostale provjere**
 - Mala lutrija s isprobanim svim skupovima: glavni optimizator našao je optimum u 3 od 3 slučaja.
 - Novac: C 19,77 EUR, neovisna simulacija 19,75 ± 0,20 EUR. Kanal 6+1 točno izračunat dvaput: 3,865722 × 10⁻⁵ u oba programa.
-- Neovisni recenzent: @@REVIEW@@
+- Neovisni recenzent: dva kruga, svaki s novim recenzentom koji je prvo sam izračunao svoje brojke. Prvi je potvrdio brojke, ali je našao grešku u obrazloženju kola (nedostajao je redak za 6. siječnja); ispravljeno. Drugi nije našao grešku koja mijenja broj ili zaključak. Nisu ponovno računali model popularnosti, gornje granice ni statističke testove.
 
 **Koliko je plan blizu optimuma**
 - Za 5 ili bolje, 6 ili bolje i broj listića: optimalno [D].
-- Šansa za 50.000 EUR: uz isti model najviše 0,5 % ispod dokazane gornje granice. Neto iz igre: 5,9 % ispod granice.
+- Šansa za 50.000 EUR: uz isti model najviše 0,52 % ispod dokazane gornje granice. Neto iz igre: 5,9 % ispod granice.
 - Bilo koji dobitak: **nije dokazano optimalno.** Stao sam jer tri metode više nisu našle bolje.
 - Jednakima sam smatrao skupove unutar 0,1 % po prvom i 1 % po trećem kriteriju, pa među njima birao najveću šansu za bilo koji dobitak.
 
 **Što je nesigurno**
-- Stranica lutrija.hr blokira automatski pristup, pa pravila Druge šanse znam samo iz posrednih izvora. Procjena je 40.437 tuđih nedobitnih listića; raspon 30.800–53.100 daje šansu od 0,0184 % do 0,0126 %. Prvi recenzent drži da je raspon preuzak prema dolje: uz 13.000 listića šansa bi bila oko 0,037 %, pa bi prednost plana bila još veća.
+- Stranica lutrija.hr blokira automatski pristup, pa pravila Druge šanse znam samo iz posrednih izvora. Procjena je 40.437 tuđih nedobitnih listića; raspon 30.800–53.100 daje šansu od 0,0184 % do 0,0126 %. Prvi recenzent drži da je raspon preuzak prema dolje: uz 13.000 listića šansa bi bila oko 0,0375 %, pa bi prednost plana bila još veća.
 - Ako Druga šansa ne vrijedi tako, plan ima 0,00446 % prema 0,00423 %. Preporuka ostaje ista jer 40 listića košta jednako.
 - Fond 6+1 od 89.556 EUR izračunat je iz pravila koje pogađa 14 ranijih isplata (najveća razlika 1,59 EUR), a nije službena objava.
 
