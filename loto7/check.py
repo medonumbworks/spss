@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Provjera konačnog plana: python3 check.py [final/plan.txt]
-1) ulaz: 40 različitih valjanih kombinacija (7 različitih brojeva 1-35), svaka na svom listiću;
+1) ulaz: 25 različitih valjanih kombinacija (7 različitih brojeva 1-35), svaka na svom listiću;
 2) broji sve ishode dvaput: C (src/eval.c, prolazi kroz svih 6.724.520 izvlačenja x 28 dopunskih) i Python (src/verify.py, druga metoda, bez zajedničkog koda);
 3) uspoređuje cijele brojeve za svaku vrstu dobitka i svaki događaj, te s vrijednostima izvedenima ručno.
 Izlazni kod 0 samo ako je sve jednako."""
 import sys, os, json, subprocess, itertools, tempfile
 from math import comb
-H=os.path.dirname(os.path.abspath(__file__)); fn=sys.argv[1] if len(sys.argv)>1 else f"{H}/final/plan.txt"; bad=[]; NT=40
+H=os.path.dirname(os.path.abspath(__file__)); fn=sys.argv[1] if len(sys.argv)>1 else f"{H}/final/plan.txt"; bad=[]; NT=25
 def check(ok,msg):
     print(("PROLAZI  " if ok else "NE PROLAZI  ")+msg,flush=True)
     if not ok: bad.append(msg)

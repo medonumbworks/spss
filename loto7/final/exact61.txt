@@ -1,1 +1,1 @@
-6+1 exact in Python: P(prize >= 50,000) 3.865722e-05   expected net 2.81124 EUR
+6+1 exact in Python: P(prize >= 50,000) 2.460732e-05   expected net 1.77252 EUR

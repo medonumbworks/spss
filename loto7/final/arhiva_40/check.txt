@@ -1,0 +1,32 @@
+PROLAZI  broj kombinacija: 40
+PROLAZI  svaka ima 7 različitih brojeva od 1 do 35
+PROLAZI  različitih kombinacija: 40
+PROLAZI  listića: 40 (po jedna kombinacija na svakom)
+PROLAZI  najviše zajedničkih brojeva u paru kombinacija: 2
+PROLAZI  kombinacije u izvještaju iste su kao u final/plan.txt (40)
+PROLAZI  oba programa završila bez pogreške
+PROLAZI  ishoda ukupno: 188.286.560
+
+vrsta       parovi C  parovi Python     ručno 40x    ishodi s barem 1: C        Python  vjerojatnost  jednako
+7              1.120          1.120         1.120                  1.120         1.120     0.000595%  DA
+6+1            7.840          7.840         7.840                  7.840         7.840     0.004164%  DA
+6            211.680        211.680       211.680                211.680       211.680     0.112424%  DA
+5+1          635.040        635.040       635.040                635.040       635.040     0.337273%  DA
+5          8.255.520      8.255.520     8.255.520              8.255.520     8.255.520     4.384551%  DA
+4+1       13.759.200     13.759.200    13.759.200             13.682.200    13.682.200     7.266690%  DA
+4        114.660.000    114.660.000   114.660.000             92.955.230    92.955.230    49.369020%  DA
+3+1      114.660.000    114.660.000   114.660.000             92.947.337    92.947.337    49.364828%  DA
+0+1      331.531.200    331.531.200   331.531.200            167.332.323   167.332.323    88.871093%  DA
+
+PROLAZI  sedmica: C 1.120 = Python 1.120 ishoda, 0.000595 %
+PROLAZI  6+1: C 7.840 = Python 7.840 ishoda, 0.004164 %
+PROLAZI  šestica ili bolje: C 220.640 = Python 220.640 ishoda, 0.117183 %
+PROLAZI  petica ili bolje: C 9.111.200 = Python 9.111.200 ishoda, 4.839007 %
+PROLAZI  bilo koji dobitak: C 184.415.351 = Python 184.415.351 ishoda, 97.943980 %
+PROLAZI  6 ili bolje i 5 ili bolje jednaki su dokazanoj gornjoj granici (40 x 197 i 40 x 8.135 izvlačenja)
+PROLAZI  raspodjela broja nedobitnih listića jednaka
+PROLAZI  raspodjela broja dobitnih kombinacija jednaka
+PROLAZI  očekivani broj nedobitnih listića: 36.899823 (= 40 x (1 - 521.180/6.724.520))
+
+SVE PROLAZI: C i Python daju iste cijele brojeve za svih 9 vrsta.
+exit code: 0

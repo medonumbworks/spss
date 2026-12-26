@@ -54,3 +54,7 @@ Every figure in the report must come from a command output or a source opened in
 # Ispravak korisnika (26.12.2026., oko 11:18 UTC)
 Ispravak prvotnog prompta. Želim 40 kombinacija. Imaš pola sata da dovršis sve.
 (Vrijedi umjesto 30 kombinacija svugdje gore; usporedba: 40 slučajnih kombinacija na četiri listića po deset.)
+
+# Drugi ispravak korisnika (26.12.2026., 12:13 UTC)
+Ispravak, zelim ipak ukupno 25 kombinacija. Jos nista nije odigrano.
+(Vrijedi umjesto 30 i 40; usporedba: 25 slučajnih kombinacija na tri listića, 10 + 10 + 5.)

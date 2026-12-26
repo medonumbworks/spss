@@ -1,32 +1,32 @@
-PROLAZI  broj kombinacija: 40
+PROLAZI  broj kombinacija: 25
 PROLAZI  svaka ima 7 različitih brojeva od 1 do 35
-PROLAZI  različitih kombinacija: 40
-PROLAZI  listića: 40 (po jedna kombinacija na svakom)
+PROLAZI  različitih kombinacija: 25
+PROLAZI  listića: 25 (po jedna kombinacija na svakom)
 PROLAZI  najviše zajedničkih brojeva u paru kombinacija: 2
-PROLAZI  kombinacije u izvještaju iste su kao u final/plan.txt (40)
+PROLAZI  kombinacije u izvještaju iste su kao u final/plan.txt (25)
 PROLAZI  oba programa završila bez pogreške
 PROLAZI  ishoda ukupno: 188.286.560
 
-vrsta       parovi C  parovi Python     ručno 40x    ishodi s barem 1: C        Python  vjerojatnost  jednako
-7              1.120          1.120         1.120                  1.120         1.120     0.000595%  DA
-6+1            7.840          7.840         7.840                  7.840         7.840     0.004164%  DA
-6            211.680        211.680       211.680                211.680       211.680     0.112424%  DA
-5+1          635.040        635.040       635.040                635.040       635.040     0.337273%  DA
-5          8.255.520      8.255.520     8.255.520              8.255.520     8.255.520     4.384551%  DA
-4+1       13.759.200     13.759.200    13.759.200             13.682.200    13.682.200     7.266690%  DA
-4        114.660.000    114.660.000   114.660.000             92.955.230    92.955.230    49.369020%  DA
-3+1      114.660.000    114.660.000   114.660.000             92.947.337    92.947.337    49.364828%  DA
-0+1      331.531.200    331.531.200   331.531.200            167.332.323   167.332.323    88.871093%  DA
+vrsta       parovi C  parovi Python     ručno 25x    ishodi s barem 1: C        Python  vjerojatnost  jednako
+7                700            700           700                    700           700     0.000372%  DA
+6+1            4.900          4.900         4.900                  4.900         4.900     0.002602%  DA
+6            132.300        132.300       132.300                132.300       132.300     0.070265%  DA
+5+1          396.900        396.900       396.900                396.900       396.900     0.210796%  DA
+5          5.159.700      5.159.700     5.159.700              5.159.700     5.159.700     2.740344%  DA
+4+1        8.599.500      8.599.500     8.599.500              8.571.900     8.571.900     4.552582%  DA
+4         71.662.500     71.662.500    71.662.500             63.422.653    63.422.653    33.684111%  DA
+3+1       71.662.500     71.662.500    71.662.500             63.401.945    63.401.945    33.673112%  DA
+0+1      207.207.000    207.207.000   207.207.000            135.850.294   135.850.294    72.150818%  DA
 
-PROLAZI  sedmica: C 1.120 = Python 1.120 ishoda, 0.000595 %
-PROLAZI  6+1: C 7.840 = Python 7.840 ishoda, 0.004164 %
-PROLAZI  šestica ili bolje: C 220.640 = Python 220.640 ishoda, 0.117183 %
-PROLAZI  petica ili bolje: C 9.111.200 = Python 9.111.200 ishoda, 4.839007 %
-PROLAZI  bilo koji dobitak: C 184.415.351 = Python 184.415.351 ishoda, 97.943980 %
-PROLAZI  6 ili bolje i 5 ili bolje jednaki su dokazanoj gornjoj granici (40 x 197 i 40 x 8.135 izvlačenja)
+PROLAZI  sedmica: C 700 = Python 700 ishoda, 0.000372 %
+PROLAZI  6+1: C 4.900 = Python 4.900 ishoda, 0.002602 %
+PROLAZI  šestica ili bolje: C 137.900 = Python 137.900 ishoda, 0.073239 %
+PROLAZI  petica ili bolje: C 5.694.500 = Python 5.694.500 ishoda, 3.024379 %
+PROLAZI  bilo koji dobitak: C 168.947.030 = Python 168.947.030 ishoda, 89.728672 %
+PROLAZI  6 ili bolje i 5 ili bolje jednaki su dokazanoj gornjoj granici (25 x 197 i 25 x 8.135 izvlačenja)
 PROLAZI  raspodjela broja nedobitnih listića jednaka
 PROLAZI  raspodjela broja dobitnih kombinacija jednaka
-PROLAZI  očekivani broj nedobitnih listića: 36.899823 (= 40 x (1 - 521.180/6.724.520))
+PROLAZI  očekivani broj nedobitnih listića: 23.062390 (= 25 x (1 - 521.180/6.724.520))
 
 SVE PROLAZI: C i Python daju iste cijele brojeve za svih 9 vrsta.
 exit code: 0

@@ -41,3 +41,8 @@ Rad počeo: 2026-12-26 07:18 UTC. Cijeli posao je u mapi `loto7/` jer je ostatak
 - 6+1 kanal točno izračunat i u Pythonu bez uzorkovanja (src/exact61.py): 3,865722e-5, isto kao econ.c.
 - Sjemena dviju pomoćnih pretraga samo po jednoj vrijednosti (w1max, w3max za 40) nisu zabilježena; služe samo za pragove, ne za konačni skup.
 - Recenzija 2. krug (novi recenzent): nema greške koja mijenja broj ili zaključak -> kraj recenzije.
+- 12:13 UTC **Drugi ispravak korisnika: ukupno 25 kombinacija.** Plan za 40 arhiviran u final/arhiva_40/. Sve se računa ponovno (nova pretraga, ne podskup od 40). Usporedba: 25 slučajnih na tri listića 10 + 10 + 5.
+- Pragovi za 25: zbroj w1 >= 24,555 (najbolje nađeno 24,650; dokazana granica 24,825), zbroj neto >= 12,921 (najbolje 13,052; granica 13,466).
+- Pravilo "najviše 2 broja iz zadnjeg kola": 18 krugova slučajnih početaka po varijanti; s pravilom najbolje 0,89608, bez njega 0,89729 -> košta 0,12 postotnih bodova, dakle nije besplatno -> odbačeno za 25.
+- Zaustavljanje: ann3 (slučajni početak i dorada), točno kaljenje i puna okolina ne nalaze bolje; puna okolina potvrđuje da nijedna pojedinačna zamjena ne pomaže.
+- check.py je namjerno pao dok je izvještaj sadržavao stari popis od 40 kombinacija; nakon novog izvještaja prolazi.

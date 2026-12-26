@@ -5,7 +5,7 @@ from math import comb
 SP=sys.argv[1]; w1=np.fromfile(f"{SP}/T_w1.f32",dtype=np.float32); w3=np.fromfile(f"{SP}/T_w3.f32",dtype=np.float32); rk=lambda t: sum(comb(x-1,k+1) for k,x in enumerate(sorted(t))); runs=[]
 def score(f):
     S=[list(map(int,l.split()))[1:8] for l in open(f) if l.strip()]
-    if len(S) not in (30,40): return None
+    if len(S) not in (25,30,40): return None
     mo=max(len(set(a)&set(b)) for a,b in itertools.combinations(S,2)); e=json.loads(subprocess.run([f"{SP}/cover","eval",f],capture_output=True,text=True).stdout)
     return dict(any_outcomes=e['any'],p_any=round(e['any']/e['outcomes'],7),w1=round(sum(float(w1[rk(t)]) for t in S),4),w3=round(sum(float(w3[rk(t)]) for t in S),4),max_overlap=mo)
 def add(f,method,settings,seed):

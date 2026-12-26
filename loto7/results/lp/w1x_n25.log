@@ -1,0 +1,8 @@
+round 0 cuts 0 columns 5646 LP 24.86304 proven bound 24.86304 2s
+round 1 cuts 300 columns 5685 LP 24.83856 proven bound 24.83859 6s
+round 2 cuts 600 columns 5738 LP 24.82966 proven bound 24.82966 11s
+round 3 cuts 847 columns 5774 LP 24.82589 proven bound 24.82589 17s
+round 4 cuts 944 columns 5792 LP 24.82516 proven bound 24.82516 22s
+round 5 cuts 980 columns 5800 LP 24.82508 proven bound 24.82508 27s
+round 6 cuts 988 columns 5800 LP 24.82507 proven bound 24.82507 30s
+final proven bound 24.825069479379746
