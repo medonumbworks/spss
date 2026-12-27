@@ -1,6 +1,6 @@
 # Loto 6: plan za 20 kombinacija
 
-**Ukratko:** igraj ovih 20 kombinacija u sljedećem kolu (nedjelja, 27. prosinca 2026., 104. kolo). Šansa za barem 100.000 EUR je 1 : 414.661, a s 20 slučajnih kombinacija 1 : 417.175. To je gotovo isto i nijedna metoda to ne može bitno promijeniti [D]. Stvarna je prednost u tome što dobitke dijeliš s manje ljudi: očekivani neto povrat na 5 EUR je 2,38 EUR umjesto 2,10 EUR [P]. Igra i dalje u prosjeku gubi. Za veću **šansu** za barem 100.000 EUR euro uložen u Joker vrijedi dvostruko više od eura u kombinacijama, ali mu je glavni dobitak manji: 100.000 umjesto 150.000 EUR (dio 2).
+**Ukratko:** igraj ovih 20 kombinacija u sljedećem kolu (nedjelja, 27. prosinca 2026., 104. kolo). Šansa za barem 100.000 EUR je 1 : 414.661, a s 20 slučajnih kombinacija 1 : 417.175, dakle gotovo ista [P]. Nijedna metoda ne može s 20 kombinacija prijeći 1 : 407.253 [D]. Stvarna je prednost u tome što dobitke dijeliš s manje ljudi: očekivani neto povrat na 5 EUR je 2,38 EUR umjesto 2,10 EUR [P]. Igra i dalje u prosjeku gubi. Za veću **šansu** za barem 100.000 EUR euro uložen u Joker vrijedi dvostruko više od eura u kombinacijama, ali mu je glavni dobitak manji: 100.000 umjesto 150.000 EUR (dio 2). Strogo po tvom redoslijedu kriterija malo je bolje čekati jackpot od 200.000 EUR, ali on ne može doći prije sredine travnja (dio 3).
 
 Oznake: **[D]** dokazano, **[I]** izračunato točno, **[P]** procijenjeno iz podataka, **[PR]** pretpostavljeno.
 
@@ -45,7 +45,7 @@ Oznake: **[D]** dokazano, **[I]** izračunato točno, **[P]** procijenjeno iz po
 | Očekivani neto povrat [P] | 2,10 EUR | **2,38 EUR** | 2,92 EUR | 3,47 EUR |
 | Povrat u odnosu na cijenu | 42 % | 48 % | 49 % | 50 % |
 
-- Stupac „slučajnih” je prosjek svih mogućih skupova od 20 različitih kombinacija [I]. Tvoj podatak 37,7 % za bilo koji dobitak nije prosjek: prosjek je 38,27 %.
+- Stupac „slučajnih” je prosjek svih mogućih skupova od 20 različitih kombinacija; za šesticu, 5+1, 5, 4 i bilo koji dobitak izračunat je točno [I], a šansa za 100.000 EUR i povrat su procjene [P]. Tvoj podatak 37,7 % za bilo koji dobitak nije prosjek: prosjek je 38,27 %.
 - Za 100.000 EUR moraš šesticu pogoditi **bez drugog dobitnika**, jer se 150.000 EUR dijeli. Plan je pri pogotku jedini dobitnik u 98,2 % slučajeva, prosječna kombinacija u 97,6 % [P].
 - Neto iznos šestice od 150.000 EUR je 112.285 EUR, Jokera od 100.000 EUR 77.285 EUR, a 5+1 od 7.000 EUR 5.885 EUR [I].
 - Kad plan dobije, prosječni neto dobitak po dobitnoj kombinaciji je 4,99 EUR prema 4,40 EUR. Trojka nosi 1,96 prema 1,80, četvorka 16,29 prema 13,38, petica 1.249 prema 1.018 EUR [P].
@@ -55,10 +55,10 @@ Oznake: **[D]** dokazano, **[I]** izračunato točno, **[P]** procijenjeno iz po
 
 | Kako potrošiti 5 EUR | Šansa | Prema planu |
 |---|---|---|
-| 20 kombinacija Loto 6 | 1 : 414.718 | 1,00 x |
-| 16 kombinacija + 1 Joker | 1 : 345.237 | 1,20 x |
-| 12 kombinacija + 2 Jokera | 1 : 295.697 | 1,40 x |
-| 4 kombinacije + 4 Jokera (2 listića) | 1 : 229.758 | 1,81 x |
+| 20 kombinacija Loto 6 | 1 : 414.661 | 1,00 x |
+| 16 kombinacija + 1 Joker | 1 : 345.206 | 1,20 x |
+| 12 kombinacija + 2 Jokera | 1 : 295.679 | 1,40 x |
+| 4 kombinacije + 4 Jokera (2 listića) | 1 : 229.754 | 1,80 x |
 | Loto 7: 5 listića po 1 kombinacija, s Drugom šansom | 1 : 71.170 (raspon 1 : 23.734 – 1 : 91.933) | 5,8 x (4,5 – 17,5 x) |
 
 Ako ti je važna samo šansa za šesteroznamenkasti iznos, Loto 6 nije najbolja igra. Red za Loto 7 najmanje je siguran. Prema posrednim izvorima u svakom se kolu izvlači jedan nedobitni listić, a njegov vlasnik može okrenuti kolo sreće na kojem 7 od 60 polja nosi 100.000 EUR. Šansa za to je zato 7/60 podijeljeno s brojem nedobitnih listića, koji procjenjujem na oko 40.400 (raspon 13.000–53.100). Raspon u tablici obuhvaća samo nesigurnost tog broja, ne i pravila.
@@ -69,7 +69,7 @@ Ako ti je važna samo šansa za šesteroznamenkasti iznos, Loto 6 nije najbolja 
 
 **Razina vrijedna čekanja je 200.000 EUR.** Tada i podijeljena šestica nosi 100.000 EUR: šansa raste na 1 : 407.318 (+1,8 %), a neto iznos na 147.285 EUR (+31 %). Strogo po tvom redoslijedu to je bolje kolo za uplatu. Preporučujem ipak sljedeće, jer ta razina ne može doći prije otprilike 18. travnja 2027., vjerojatnost da do tada nitko ne pogodi šesticu je 48 %, prosječno čekanje je oko 68 kola, a korist je oko 0,09 EUR po uplati [P]. Ako ti se ne žuri, čekanje je opravdano, a iste kombinacije vrijede i tada (povrat manji za oko 0,3 %).
 
-Igra bi za ovaj plan bila na nuli tek pri jackpotu od oko 1,69 milijuna EUR prije poreza, a za slučajne kombinacije oko 1,86 milijuna, uz današnju prodaju [P]. Podatak 1,26 milijuna iz tvojih naputaka blizu je iznosu *nakon* poreza (oko 1,31 milijun).
+Igra bi za ovaj plan bila na nuli tek pri jackpotu od oko 1,69 milijuna EUR prije poreza, a za slučajne kombinacije oko 1,86 milijuna, uz današnju prodaju [P]. Podatak 1,26 milijuna iz tvojih naputaka točan je za slučajne kombinacije samo ako se zanemare porez i dijeljenje.
 
 ## 4. Što je donio koji pristup
 

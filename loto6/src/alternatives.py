@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Other ways to spend 5 EUR when only the chance of >=100,000 EUR before tax in one draw counts. All inputs are listed; est. = estimate."""
 from math import comb,exp
-N=comb(45,6); al6=.982; jk=33000; aj=exp(-jk/1e6); pt=al6/N; pj=aj/1e6
+N=comb(45,6); al6=.982134; jk=33000; aj=exp(-jk/1e6); pt=al6/N; pj=aj/1e6
 rows=[]
 def add(n,p,c): rows.append((n,p,c))
 add("Loto 6: 20 combinations",20*pt,5.); add("Loto 6: 16 combinations + 1 Joker",16*pt+pj,5.); add("Loto 6: 12 combinations + 2 Jokers",12*pt+2*pj,5.); add("Loto 6: 4 combinations + 4 Jokers (two slips with 2 each)",4*pt+4*pj,5.)
