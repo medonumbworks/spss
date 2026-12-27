@@ -82,18 +82,20 @@ Igra bi za ovaj plan bila na nuli tek pri jackpotu od oko 1,69 milijuna EUR prij
 | Transverzalni dizajn TD(6,7) | slabije: 2,353 EUR, 40,92 % |
 | Simulirano kaljenje s točnom tablicom svih 8.145.060 kombinacija | najbolji rezultat, konačni skup |
 | Velika susjedstva s točnim popunjavanjem, vođena linearnim programom | 0,2–0,4 % slabije od kaljenja; neovisna potvrda |
-| Linearni program (stupčasto generiranje) | dokazana gornja granica 2,4032 EUR za skupove s najviše 1 zajedničkim brojem, uz tablicu isplata iz modela; plan 2,3794 EUR, 1,0 % ispod |
+| Linearni program (stupčasto generiranje) | dokazana gornja granica 2,4033 EUR za sve skupove s najviše 1 zajedničkim brojem, uz tablicu isplata iz modela (2,4032 bez izostavljenih kombinacija); plan 2,3794 EUR, 1,0 % ispod |
 | Najveća šansa za bilo koji dobitak | moguće 42,60 %, ali povrat pada na 2,25 EUR; zato nije odabrano |
 | Fizička pristranost kuglica (1.339 kola od 2010.) | ništa iskoristivo; brojevi su izvučeni čak ravnomjernije od očekivanog |
 | Vrući, hladni, zakašnjeli, parovi, Markov, strojno učenje (18 metoda, 639 kola) | ništa; najbolja z = 1,86, a tako dobar rezultat slučajno se pojavi u 42 % od 120 simuliranih povijesti (16 metoda bez modela sa stablima; ta dva su bila lošija od slučaja) |
-| Izostavljene kombinacije (194.620: prijašnji dobitni nizovi, pravilni razmaci, 4+ uzastopna broja i sl.) | oprez zbog omiljenih uzoraka; bez njih je gornja granica praktički ista (2,4033) |
+| Izostavljene kombinacije (194.620: prijašnji dobitni nizovi, pravilni razmaci, 4+ uzastopna broja i sl.) | oprez zbog omiljenih uzoraka; gornja granica zbog toga pada samo s 2,4033 na 2,4032 EUR |
 | Pravila oblika (zbroj, parnost, raspon…) | ništa; najmanji p = 0,063 od 11 pravila |
 | Raspored na listiću, desetice, završne znamenke kao model popularnosti | uglavnom pogoršavaju predviđanje; mreža od 11 stupaca pomaže malo i ušla je u dio modela |
 | Druga šansa | odnosi se samo na Loto 7; za Loto 6 nema učinka |
 
-Odluka o jednakosti: skupove čiji je očekivani povrat unutar 0,3 % najboljeg nađenog smatram jednakima, pa sam među njima uzeo najveću šansu za bilo koji dobitak. Traženje je stalo jer je očekivani povrat 1,0 % ispod dokazane granice, a zajednička mjera (povrat i šansa za bilo koji dobitak) 0,6 % ispod svoje. Nakon odabira još 24 nova početka kaljenja, trostruko dulja, kao ni druge dvije metode, nisu dali bolji rezultat. Skup **nije** dokazano najbolji. Početne vrijednosti pretrage su iz kriptografskog generatora, pa drugi ne bi dobili isti skup.
+Odluka o jednakosti: skupove čiji je očekivani povrat unutar 0,3 % najboljeg nađenog smatram jednakima, pa sam među njima uzeo najveću šansu za bilo koji dobitak. Traženje je stalo jer je očekivani povrat 1,0 % ispod dokazane granice, a mjera pretrage (povrat umanjen za cijenu svakog para kombinacija sa zajedničkim brojem) 0,6 % ispod svoje. Za samu šansu za bilo koji dobitak nemam dokazanu granicu. Nakon odabira još 24 nova početka kaljenja, trostruko dulja, kao ni druge dvije metode, nisu dali bolji rezultat. Skup **nije** dokazano najbolji. Početne vrijednosti pretrage su iz kriptografskog generatora, pa drugi ne bi dobili isti skup.
 
 ## 5. Provjere, ograničenja i što potvrditi
+
+Tri nova recenzenta zaredom, svaki s vlastitim kodom, potvrdila su kombinacije i sve točne šanse. Prvi je ispravio jednu rečenicu i nekoliko sporednih brojeva, drugi dva sporedna podatka, a treći nije našao pogrešku koja mijenja broj ili zaključak. Kombinacije se pritom nisu mijenjale.
 
 `python3 check.py` (izlazni kod 0), jedinica je par izvlačenje i dopunski broj:
 
