@@ -1,0 +1,8 @@
+one number: draws with exactly 0..6 matching digits [900000, 90000, 9000, 900, 90, 9, 1]
+two numbers with different last digits: any prize 200000 of 1,000,000; same last digit: 100000
+two random numbers: 0.1900
+other Joker numbers 20000: P(alone | win) 0.9802  P(>=100,000) per number 9.802e-07  expected net per number 0.5444 EUR (gross with 100,000 alone 0.5860)
+other Joker numbers 33000: P(alone | win) 0.9675  P(>=100,000) per number 9.675e-07  expected net per number 0.5439 EUR (gross with 100,000 alone 0.5860)
+other Joker numbers 50000: P(alone | win) 0.9512  P(>=100,000) per number 9.512e-07  expected net per number 0.5433 EUR (gross with 100,000 alone 0.5860)
+other Joker numbers 70000: P(alone | win) 0.9324  P(>=100,000) per number 9.324e-07  expected net per number 0.5426 EUR (gross with 100,000 alone 0.5860)
+net of 100,000: 77285.0 net of 150,000: 112285.0 net of 200,000: 147285.0 net of 7,000: 5885.0 net of 8,000: 6685.0

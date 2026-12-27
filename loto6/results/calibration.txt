@@ -1,0 +1,36 @@
+== results/cv4.jsonl pairs+low31 0.2 0.1 0.6
+sd of residual tier 3 0.0553, tier 4 0.1439, correlation of the two 0.66; slope observed on predicted 1.017
+   prev       r -0.274  t -4.98
+   run3       r +0.067  t +1.18
+   all31      r +0.049  t +0.86
+   pred       r +0.040  t +0.70
+   15 least popular  obs/pred tier 3 1.022  tier 4 0.978  tier 5 1.158 (n5=64)   mean predicted rel. popularity 0.78
+   30 least          obs/pred tier 3 1.011  tier 4 0.977  tier 5 1.124 (n5=131)   mean predicted rel. popularity 0.80
+   next 60           obs/pred tier 3 0.994  tier 4 0.983  tier 5 1.068 (n5=265)   mean predicted rel. popularity 0.88
+   middle            obs/pred tier 3 0.997  tier 4 0.993  tier 5 1.023 (n5=662)   mean predicted rel. popularity 0.98
+   60 popular        obs/pred tier 3 1.000  tier 4 0.984  tier 5 0.940 (n5=370)   mean predicted rel. popularity 1.13
+   30 most           obs/pred tier 3 1.011  tier 4 1.003  tier 5 0.909 (n5=249)   mean predicted rel. popularity 1.27
+== results/cv3.jsonl pairs+low31 0.1 0.05 0.35
+sd of residual tier 3 0.0570, tier 4 0.1472, correlation of the two 0.69; slope observed on predicted 1.041
+   prev       r -0.264  t -4.80
+   pred       r +0.092  t +1.62
+   run3       r +0.087  t +1.53
+   all31      r +0.063  t +1.10
+   15 least popular  obs/pred tier 3 1.029  tier 4 0.997  tier 5 1.125 (n5=59)   mean predicted rel. popularity 0.77
+   30 least          obs/pred tier 3 1.013  tier 4 1.001  tier 5 1.144 (n5=129)   mean predicted rel. popularity 0.80
+   next 60           obs/pred tier 3 0.990  tier 4 0.971  tier 5 1.032 (n5=257)   mean predicted rel. popularity 0.88
+   middle            obs/pred tier 3 0.994  tier 4 0.982  tier 5 1.014 (n5=671)   mean predicted rel. popularity 0.99
+   60 popular        obs/pred tier 3 1.007  tier 4 0.993  tier 5 0.962 (n5=374)   mean predicted rel. popularity 1.12
+   30 most           obs/pred tier 3 1.025  tier 4 1.034  tier 5 0.934 (n5=246)   mean predicted rel. popularity 1.25
+== results/cv4.jsonl pairs+low31 0.2 0.1 0.72
+sd of residual tier 3 0.0592, tier 4 0.1496, correlation of the two 0.69; slope observed on predicted 1.129
+   prev       r -0.267  t -4.85
+   pred       r +0.260  t +4.72
+   all31      r +0.104  t +1.84
+   run3       r +0.011  t +0.19
+   15 least popular  obs/pred tier 3 0.979  tier 4 0.916  tier 5 0.955 (n5=58)   mean predicted rel. popularity 0.81
+   30 least          obs/pred tier 3 0.985  tier 4 0.935  tier 5 1.043 (n5=130)   mean predicted rel. popularity 0.82
+   next 60           obs/pred tier 3 0.984  tier 4 0.964  tier 5 1.042 (n5=270)   mean predicted rel. popularity 0.89
+   middle            obs/pred tier 3 1.003  tier 4 0.998  tier 5 1.025 (n5=660)   mean predicted rel. popularity 0.98
+   60 popular        obs/pred tier 3 1.020  tier 4 1.008  tier 5 0.988 (n5=372)   mean predicted rel. popularity 1.11
+   30 most           obs/pred tier 3 1.030  tier 4 1.036  tier 5 0.927 (n5=245)   mean predicted rel. popularity 1.24

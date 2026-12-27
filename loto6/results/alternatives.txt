@@ -1,0 +1,10 @@
+Loto 6: 20 combinations                                                                              cost 5 EUR  1 in   414,718   1.00 x the 20 combinations
+Loto 6: 16 combinations + 1 Joker                                                                    cost 5 EUR  1 in   345,237   1.20 x the 20 combinations
+Loto 6: 12 combinations + 2 Jokers                                                                   cost 5 EUR  1 in   295,697   1.40 x the 20 combinations
+Loto 6: 4 combinations + 4 Jokers (two slips with 2 each)                                            cost 5 EUR  1 in   229,758   1.81 x the 20 combinations
+Loto 6: 20 combinations + 1 Joker                                                                    cost 6 EUR  1 in   295,962   1.40 x the 20 combinations
+Loto 6: 20 combinations + 2 Jokers                                                                   cost 7 EUR  1 in   230,078   1.80 x the 20 combinations
+Loto 7: 5 slips with one combination each, second-chance draw among 13000 other losing slips (est.)  cost 5 EUR  1 in    23,734   17.47 x the 20 combinations
+Loto 7: 5 slips with one combination each, second-chance draw among 40437 other losing slips (est.)  cost 5 EUR  1 in    71,170   5.83 x the 20 combinations
+Loto 7: 5 slips with one combination each, second-chance draw among 53100 other losing slips (est.)  cost 5 EUR  1 in    91,933   4.51 x the 20 combinations
+losing share of a one-combination Loto 7 slip 0.9225

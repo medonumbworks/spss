@@ -1,0 +1,5 @@
+correlation of the two tables over all tickets: 0.938
+optimised on half 1, lam 0: gain over the average ticket on the same half 17.0 %, on the other half 15.3 %, retained 0.90
+optimised on half 1, lam 8e-7: gain over the average ticket on the same half 13.2 %, on the other half 11.9 %, retained 0.90
+optimised on half 2, lam 0: gain over the average ticket on the same half 16.6 %, on the other half 15.2 %, retained 0.92
+optimised on half 2, lam 8e-7: gain over the average ticket on the same half 13.2 %, on the other half 11.9 %, retained 0.90

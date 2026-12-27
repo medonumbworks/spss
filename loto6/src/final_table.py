@@ -1,0 +1,12 @@
+#!/usr/bin/env python3
+"""Final table: plan against 20 random combinations, with 0, 1 and 2 Joker numbers. usage: final_table.py plan.txt boot.jsonl u date  -> results/final_table.txt/json"""
+import sys,json; sys.path.insert(0,'src'); from finaleval import *; from math import exp
+fn,f,u,date=sys.argv[1],sys.argv[2],float(sys.argv[3]),sys.argv[4]; T=np.loadtxt(fn,dtype=int); R=evaluate({'plan':T},f,u,date)['plan']; g=lambda z: float(np.mean([e[z] for e in R])); s=lambda z: float(np.std([e[z] for e in R]))
+z=np.load(SP+'/tabT.npz'); rb=json.load(open('results/random_base.json')); vr=20*float(sum(z[k].astype(float).mean() for k in ('v3','v4','v5','v51','v6'))); ar=float(z['alone'].astype(float).mean())
+aj=exp(-.033); nj=.5439; O=dict(plan=dict(net=g('net'),net_sd=s('net'),alone=g('alone'),alone_sd=s('alone'),p100=g('p100'),pany=g('pany'),per_win=g('net_per_winning_ticket'),net_given_win=g('net_given_win'),mean3=g('mean3'),mean4=g('mean4'),mean5=g('mean5'),parts={k:g(k) for k in ('6','5+1','5','4','3')}),random=dict(net=vr,alone=ar,p100=20*ar/N6,pany=rb['any prize'],per_win=vr/(20*194130/N6),parts={k:20*float(z[v].astype(float).mean()) for k,v in (('6','v6'),('5+1','v51'),('5','v5'),('4','v4'),('3','v3'))}))
+O['random'].update(mean3=O['random']['parts']['3']/(20*182780/N6),mean4=O['random']['parts']['4']/(20*11115/N6),mean5=O['random']['parts']['5']/(20*228/N6))
+for k,o in O.items(): print(k,{a:(round(b,6) if not isinstance(b,dict) else {x:round(y,4) for x,y in b.items()}) for a,b in o.items()})
+print("%-22s %12s %14s %10s %10s %10s"%('','cost','P(>=100k)','1 in','any prize','net EUR'))
+for n,p,j in (('random',O['random'],0),('plan',O['plan'],0),('plan + 1 Joker',O['plan'],1),('plan + 2 Jokers',O['plan'],2)): q=p['p100']+j*aj*1e-6; a=1-(1-p['pany'])*(1,.9,.81)[j]; a2=1-(1-p['pany'])*(1,.9,.8)[j]; print("%-22s %12d %14.6e %10.0f %9.3f%% (%.3f%% different last digits) %8.3f  = %.1f %% of the cost"%(n,5+j,q,1/q,100*a,100*a2,p['net']+j*nj,100*(p['net']+j*nj)/(5+j)))
+print("break-even jackpot before tax for 5 EUR on the plan: other tiers %.3f EUR net -> net jackpot needed %.0f -> before tax about %.0f EUR"%(O['plan']['net']-O['plan']['parts']['6'],(5-O['plan']['net']+O['plan']['parts']['6'])*N6/20,((5-O['plan']['net']+O['plan']['parts']['6'])*N6/20-(70000-13865+0)+0)/.7+70000 if False else ((5-O['plan']['net']+O['plan']['parts']['6'])*N6/20-net(70000))/.7+70000))
+json.dump(O,open('results/final_table.json','w'),indent=1)

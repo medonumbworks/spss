@@ -1,0 +1,32 @@
+pairs+low31 0 mean V 0.10532 max 0.14167 sec 5
+pairs+low31 0 mean V 0.10514 max 0.13215 sec 10
+pairs+low31+run3 0 mean V 0.10527 max 0.13934 sec 14
+pairs+low31+grid11 0 mean V 0.10535 max 0.14099 sec 19
+pairs+low31 0 mean V 0.10497 max 0.12433 sec 23
+pairs+low31 1 mean V 0.10401 max 0.13935 sec 28
+pairs+low31 1 mean V 0.10389 max 0.12996 sec 33
+pairs+low31+grid11 1 mean V 0.10402 max 0.13905 sec 38
+pairs+low31 1 mean V 0.10384 max 0.12289 sec 43
+pairs+low31+run3 1 mean V 0.10395 max 0.13644 sec 47
+pairs+low31 2 mean V 0.10435 max 0.13138 sec 52
+pairs+low31+grid11 2 mean V 0.10452 max 0.14012 sec 57
+pairs+low31 2 mean V 0.10454 max 0.14165 sec 61
+pairs+low31+run3 2 mean V 0.10447 max 0.13877 sec 65
+pairs+low31 2 mean V 0.10420 max 0.12348 sec 69
+pairs+low31 3 mean V 0.10428 max 0.13169 sec 74
+pairs+low31 3 mean V 0.10464 max 0.14207 sec 78
+pairs+low31+grid11 3 mean V 0.10464 max 0.14201 sec 82
+pairs+low31+run3 3 mean V 0.10448 max 0.13928 sec 87
+pairs+low31 4 mean V 0.10539 max 0.13261 sec 91
+pairs+low31 3 mean V 0.10422 max 0.12378 sec 95
+pairs+low31 4 mean V 0.10566 max 0.14245 sec 100
+pairs+low31+grid11 4 mean V 0.10568 max 0.14204 sec 105
+pairs+low31+run3 4 mean V 0.10553 max 0.13975 sec 110
+pairs+low31 4 mean V 0.10540 max 0.12481 sec 115
+pairs+low31 5 mean V 0.10521 max 0.13232 sec 120
+pairs+low31 5 mean V 0.10530 max 0.14303 sec 124
+pairs+low31+grid11 5 mean V 0.10535 max 0.14300 sec 129
+pairs+low31+run3 5 mean V 0.10529 max 0.13994 sec 134
+pairs+low31 5 mean V 0.10500 max 0.12419 sec 139
+correlation of the tables between models: min 0.939 mean 0.974
+V mean 0.10480 sd over tickets 0.00773 max 0.13524; mean model sd 0.00138

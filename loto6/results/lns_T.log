@@ -1,0 +1,5 @@
+candidates 1696731 bound 2.2837322582154163
+seed 21 F 2.260135 (1.033 % below the bound) sum V 2.36376 pairs 157 iter 3628
+seed 22 F 2.265412 (0.802 % below the bound) sum V 2.37299 pairs 163 iter 3417
+seed 23 F 2.261975 (0.953 % below the bound) sum V 2.36824 pairs 161 iter 3450
+seed 24 F 2.264274 (0.852 % below the bound) sum V 2.36591 pairs 154 iter 3606

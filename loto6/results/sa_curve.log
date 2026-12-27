@@ -1,0 +1,16 @@
+lam 0 seed 11 F 2.45401 sum V 2.45401 pairs 175 numbers 40 any prize 40.2093 % (4+: 227000 draws) restarts 2.45318..2.45401
+lam 0 seed 12 F 2.45461 sum V 2.45461 pairs 181 numbers 36 any prize 40.0342 % (4+: 227000 draws) restarts 2.45247..2.45461
+lam 2e-07 seed 11 F 2.33742 sum V 2.44698 pairs 166 numbers 41 any prize 40.4808 % (4+: 227000 draws) restarts 2.33474..2.33742
+lam 2e-07 seed 12 F 2.33764 sum V 2.44852 pairs 168 numbers 40 any prize 40.4157 % (4+: 227000 draws) restarts 2.33577..2.33764
+lam 4e-07 seed 11 F 2.23479 sum V 2.42619 pairs 145 numbers 45 any prize 41.1616 % (4+: 227000 draws) restarts 2.23232..2.23479
+lam 4e-07 seed 12 F 2.23501 sum V 2.42905 pairs 147 numbers 45 any prize 41.0857 % (4+: 227000 draws) restarts 2.23193..2.23501
+lam 8e-07 seed 11 F 2.05836 sum V 2.38044 pairs 122 numbers 45 any prize 41.9717 % (4+: 227000 draws) restarts 2.05502..2.05836
+lam 8e-07 seed 12 F 2.05847 sum V 2.39111 pairs 126 numbers 45 any prize 41.8405 % (4+: 227000 draws) restarts 2.05645..2.05846
+lam 1.2e-06 seed 11 F 1.90450 sum V 2.34802 pairs 112 numbers 45 any prize 42.3350 % (4+: 227000 draws) restarts 1.90297..1.90450
+lam 1.2e-06 seed 12 F 1.90411 sum V 2.34763 pairs 112 numbers 45 any prize 42.3350 % (4+: 227000 draws) restarts 1.90067..1.90411
+lam 2e-06 seed 11 F 1.61229 sum V 2.33169 pairs 109 numbers 45 any prize 42.4488 % (4+: 227000 draws) restarts 1.61097..1.61229
+lam 2e-06 seed 12 F 1.61186 sum V 2.32466 pairs 108 numbers 45 any prize 42.4853 % (4+: 227000 draws) restarts 1.61153..1.61186
+lam 4e-06 seed 11 F 0.91419 sum V 2.30019 pairs 105 numbers 45 any prize 42.5975 % (4+: 227000 draws) restarts 0.91382..0.91419
+lam 4e-06 seed 12 F 0.91491 sum V 2.30091 pairs 105 numbers 45 any prize 42.5952 % (4+: 227000 draws) restarts 0.91197..0.91491
+lam 0.0001 seed 11 F -32.34966 sum V 2.30034 pairs 105 numbers 45 any prize 42.5998 % (4+: 227000 draws) restarts -32.35154..-32.34966
+lam 0.0001 seed 12 F -32.34754 sum V 2.30246 pairs 105 numbers 45 any prize 42.6006 % (4+: 227000 draws) restarts -32.34992..-32.34754

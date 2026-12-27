@@ -20,3 +20,11 @@
 
 ## Pretpostavke
 - Nema odgovora lutrija.hr; pravila iz sekundarnih izvora označena su T u sources/sources.md.
+- opt2.c: prva verzija vraćala je skupove s preklapanjem (spremljen poredak prije miješanja); otkrio je to rezultat iznad dokazane granice; ispravljeno, dodana provjera preklapanja, 4 neispravna zapisa izbrisana iz results.json
+- Kalibracija na neviđenim kolima (results/slope.txt): vrsta 3 nagib 1,03 ± 0,02, vrsta 4 1,03 ± 0,04, vrsta 5 0,74 ± 0,10 → razlike za peticu stisnute na potenciju 0,74, za točnu kombinaciju 0,6 (pretpostavka). Tablice i pretraga ponovljene (tag T).
+- Test po polovicama (results/splithalf.txt): dobitak u očekivanoj isplati zadržava 90–92 % na drugoj polovici kola.
+- Izbjegavanje brojeva iz zadnjeg kola: −0,020 po broju u vrsti 3 (t = −4,6), 0 od 308 pomaka jednako jako → brojevi zadnjeg kola dobivaju težinu −0,045 ± 0,012.
+- "Jednako" na kriteriju 3 = očekivani neto najviše 0,3 % ispod najboljeg nađenog (to je manje od razlike koju model može razlučiti: sd po modelima 1,8 %, upareni sd 0,1–0,2 %); unutar toga bira se najveća šansa za bilo koji dobitak.
+- Kriterij 1: skup s najmanje popularnim kombinacijama bez uvjeta preklapanja ima P(sam | šestica) 0,9837, plan 0,982 (razlika 0,17 %, manja od nesigurnosti modela 0,25 %) → smatra se jednakim; zadržava se preklapanje ≤ 1 zbog kriterija 2.
+- Doslovni E[neto | dobitak] najveći je za podskup projektivne ravnine (5,99 prema 5,88 EUR), ali samo zato što rjeđe dobiva pri istom ukupnom povratu → ne koristi se.
+- 60 s po sjemenu; sjeme iz `secrets` (results/seeds_T.txt).

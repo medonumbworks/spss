@@ -1,0 +1,4 @@
+  it 0 columns 3000 LP -18.406998 bound 40.355840 new 7912867 sec 0
+  it 10 columns 18000 LP 2.306737 bound 2.519804 new 941177 sec 6
+  it 18 columns 24443 LP 2.358090 bound 2.358090 new 0 sec 13
+lam 2e-07 LP 2.3580897 proven bound 2.3580895725212447 support 200

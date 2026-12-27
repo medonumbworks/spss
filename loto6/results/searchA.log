@@ -1,0 +1,17 @@
+candidates 1500000
+lam 0.0e+00 seed 1  sum V 2.41467  any prize 40.4095 %  numbers 38  obj 2.41467  iter 1460 moves 648
+lam 1.0e-07 seed 1  sum V 2.42043  any prize 40.5295 %  numbers 39  obj 2.75054  iter 940 moves 511
+lam 2.0e-07 seed 1  sum V 2.41779  any prize 40.8745 %  numbers 43  obj 3.08364  iter 800 moves 441
+lam 4.0e-07 seed 1  sum V 2.41645  any prize 41.1050 %  numbers 44  obj 3.75567  iter 940 moves 475
+lam 8.0e-07 seed 1  sum V 2.38381  any prize 41.7489 %  numbers 45  obj 5.10419  iter 980 moves 381
+lam 1.6e-06 seed 1  sum V 2.32126  any prize 42.2884 %  numbers 45  obj 7.83232  iter 980 moves 277
+lam 4.0e-06 seed 1  sum V 2.31510  any prize 42.3335 %  numbers 45  obj 16.10745  iter 880 moves 238
+lam 2.0e-05 seed 1  sum V 2.30277  any prize 42.4121 %  numbers 45  obj 71.39259  iter 880 moves 194
+lam 0.0e+00 seed 2  sum V 2.42766  any prize 40.3625 %  numbers 39  obj 2.42766  iter 2120 moves 780
+lam 1.0e-07 seed 2  sum V 2.41711  any prize 40.5201 %  numbers 40  obj 2.74715  iter 920 moves 430
+lam 2.0e-07 seed 2  sum V 2.42554  any prize 40.7992 %  numbers 43  obj 3.09016  iter 860 moves 426
+lam 4.0e-07 seed 2  sum V 2.42180  any prize 41.0105 %  numbers 43  obj 3.75793  iter 800 moves 408
+lam 8.0e-07 seed 2  sum V 2.37933  any prize 41.7923 %  numbers 45  obj 5.10253  iter 520 moves 227
+lam 1.6e-06 seed 2  sum V 2.32074  any prize 42.3334 %  numbers 45  obj 7.83768  iter 540 moves 212
+lam 4.0e-06 seed 2  sum V 2.31606  any prize 42.3320 %  numbers 45  obj 16.10792  iter 480 moves 138
+lam 2.0e-05 seed 2  sum V 2.30742  any prize 42.3411 %  numbers 45  obj 71.28152  iter 520 moves 152

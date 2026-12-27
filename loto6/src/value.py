@@ -4,7 +4,7 @@ For each draw D the expected number of other winners per tier comes from the cro
 tables(x, model, u) -> dict of arrays over all 8,145,060 tickets (colex order), in EUR per ticket: v3,v4,v5,v51,v6 and alone = P(no other winner of tier 6 | T wins)."""
 import sys; sys.path.insert(0,'src'); from crowdfit import *
 def net(g): g=np.asarray(g,float); return g-(.10*np.clip(g-100,0,1400)+.15*np.clip(g-1500,0,2500)+.20*np.clip(g-4000,0,66000)+.30*np.clip(g-70000,0,None))
-POOL51=7000.; JACK=150000.
+POOL51=7000.; JACK=150000.; B5,B6=.74,.6      # calibration slopes of tier 5 (results/slope.txt) and of the exact ticket (assumed, no data can measure it)
 def pmf(mu,al,kmax):
     """negative binomial pmf for k=0..kmax, mean mu (array), dispersion al"""
     r=1/al; k=np.arange(kmax+1); return np.exp(gammaln(k+r)-gammaln(r)-gammaln(k+1)+r*np.log(r/(r+mu[:,None]))+k*np.log(np.maximum(mu[:,None],1e-300)/(r+mu[:,None])))
@@ -16,7 +16,7 @@ def crowd(x,m,nth=4):
     """probabilities: q (each ticket) and expected share of tickets with 3,4,5 hits for each draw"""
     w,E=m.wE(x); _,_,xr,xl,le,lk,la=m.split(x); eps=1/(1+np.exp(-le)); Z,F3,F4,F5,q=forward(w,E,xr,xl,nth,True); q=q.astype(float)
     n5=gather(np.zeros(N3),np.zeros(N4),F5,nth)-6*q; n4=gather(np.zeros(N3),F4,-5*F5,nth)+15*q; n3=gather(F3,-4*F4,10*F5,nth)-20*q
-    f=lambda n,p: eps*p+(1-eps)*n/Z; return f(q,1/N6),f(n3,P0[0]),f(n4,P0[1]),f(n5,P0[2])
+    f=lambda n,p: eps*p+(1-eps)*n/Z; g=lambda x,p,b: x if b==1 else (lambda y: p*y/y.mean())((x/p)**b); return g(f(q,1/N6),1/N6,B6),f(n3,P0[0]),f(n4,P0[1]),g(f(n5,P0[2]),P0[2],B5)
 def hit_sums(f,k,nth=4):
     """for every ticket T: sum of f(D) over all draws with exactly k hits"""
     F3,F4,F5=scatter(f,nth); z3,z4=np.zeros(N3),np.zeros(N4)

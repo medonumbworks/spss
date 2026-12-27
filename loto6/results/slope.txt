@@ -1,0 +1,3 @@
+tier 3: level a 1.000  slope b 1.029 (bootstrap sd 0.022)  dispersion alpha 0.0026;  spread of log(mu/base) sd 0.132
+tier 4: level a 0.988  slope b 1.032 (bootstrap sd 0.038)  dispersion alpha 0.0161;  spread of log(mu/base) sd 0.194
+tier 5 incl. 5+1: level a 1.008  slope b 0.742 (bootstrap sd 0.102)  dispersion alpha 0.1270;  spread of log(mu/base) sd 0.258

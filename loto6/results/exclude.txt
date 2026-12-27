@@ -1,0 +1,8 @@
+past winning sets: 1339
+5 of 6 numbers of one of the last 60 winning sets: 14051
+arithmetic progression: 180
+4 or more consecutive: 32800
+5+ equal last digits: 200
+5+ multiples of 3..9: 116120
+5+ numbers in one decade: 36160
+excluded in total 194620 of 8145060

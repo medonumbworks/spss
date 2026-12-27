@@ -1,0 +1,30 @@
+lam 2e-7
+candidates 1054335 bound 2.3580895725212447
+seed 1 F 2.330383 (1.175 % below the bound) sum V 2.43862 pairs 164 iter 4623
+seed 2 F 2.334366 (1.006 % below the bound) sum V 2.43865 pairs 158 iter 4998
+seed 3 F 2.333215 (1.055 % below the bound) sum V 2.43816 pairs 159 iter 4494
+seed 4 F 2.336428 (0.919 % below the bound) sum V 2.44005 pairs 157 iter 5011
+lam 4e-7
+candidates 1207138 bound 2.2521305248079666
+seed 1 F 2.232964 (0.851 % below the bound) sum V 2.42304 pairs 144 iter 4415
+seed 2 F 2.230906 (0.942 % below the bound) sum V 2.42363 pairs 146 iter 3406
+seed 3 F 2.230381 (0.966 % below the bound) sum V 2.41914 pairs 143 iter 4313
+seed 4 F 2.229700 (0.996 % below the bound) sum V 2.41450 pairs 140 iter 3282
+lam 8e-7
+candidates 1582229 bound 2.072478092903814
+seed 1 F 2.057310 (0.732 % below the bound) sum V 2.38467 pairs 124 iter 2803
+seed 2 F 2.055705 (0.809 % below the bound) sum V 2.38571 pairs 125 iter 2636
+seed 3 F 2.053681 (0.907 % below the bound) sum V 2.37576 pairs 122 iter 2748
+seed 4 F 2.052207 (0.978 % below the bound) sum V 2.37693 pairs 123 iter 2729
+lam 1.6e-6
+candidates 1987291 bound 1.7708791938571313
+seed 1 F 1.747204 (1.337 % below the bound) sum V 2.32800 pairs 110 iter 1708
+seed 2 F 1.749463 (1.209 % below the bound) sum V 2.33026 pairs 110 iter 1636
+seed 3 F 1.748628 (1.257 % below the bound) sum V 2.32943 pairs 110 iter 1639
+seed 4 F 1.745038 (1.459 % below the bound) sum V 2.32584 pairs 110 iter 1715
+lam 4e-6
+candidates 2224361 bound 0.9280590083150211
+seed 1 F 0.898751 (3.158 % below the bound) sum V 2.28475 pairs 105 iter 1462
+seed 2 F 0.895341 (3.525 % below the bound) sum V 2.28134 pairs 105 iter 1446
+seed 3 F 0.895171 (3.544 % below the bound) sum V 2.28117 pairs 105 iter 1531
+seed 4 F 0.900209 (3.001 % below the bound) sum V 2.28621 pairs 105 iter 1530

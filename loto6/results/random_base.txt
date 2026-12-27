@@ -1,0 +1,6 @@
+6               average over all sets of 20 different combinations: 0.000246 %  = 1 in 407,253.0
+5+1 or better   average over all sets of 20 different combinations: 0.001719 %  = 1 in 58,179.4
+5 or better     average over all sets of 20 different combinations: 0.057688 %  = 1 in 1,733.5
+4 or better     average over all sets of 20 different combinations: 2.750381 %  = 1 in 36.4
+any prize       average over all sets of 20 different combinations: 38.273366 %  = 1 in 2.6
+300 random sets counted exactly: {'6': 0.000246, '5+1': 0.001719, '5': 0.057689, '4': 2.750566, '3': 38.27241} any prize: lowest 0.3574 highest 0.4000

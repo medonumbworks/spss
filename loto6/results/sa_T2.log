@@ -1,0 +1,4 @@
+lam 8e-07 seed 4219916099556665638 F 1.99411 sum V 2.31355 pairs 121 numbers 45 any prize 42.0144 % (4+: 227000 draws) restarts 1.99278..1.99411
+lam 8e-07 seed 3538415563114993306 F 1.99427 sum V 2.31635 pairs 122 numbers 45 any prize 41.9727 % (4+: 227000 draws) restarts 1.99232..1.99427
+lam 0.0001 seed 4219916099556665638 F -32.40198 sum V 2.24802 pairs 105 numbers 45 any prize 42.6006 % (4+: 227000 draws) restarts -32.40415..-32.40198
+lam 0.0001 seed 3538415563114993306 F -32.40183 sum V 2.24817 pairs 105 numbers 45 any prize 42.5936 % (4+: 227000 draws) restarts -32.40486..-32.40183

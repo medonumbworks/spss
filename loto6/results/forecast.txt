@@ -1,0 +1,14 @@
+smoothing 0.3    rms log error 0.0479
+smoothing 0.2    rms log error 0.0481
+mean of last 8   rms log error 0.0489
+mean of last 2   rms log error 0.0492
+smoothing 0.5    rms log error 0.0492
+mean of last 12  rms log error 0.0498
+smoothing 0.1    rms log error 0.0499
+mean of last 6   rms log error 0.0500
+mean of last 4   rms log error 0.0501
+mean of last 20  rms log error 0.0524
+mean of last 40  rms log error 0.0582
+mean of last 1   rms log error 0.0593
+draws 26-31 Dec: [('2024-12-26', 880, 'previous 8: 1129'), ('2024-12-29', 1178, 'previous 8: 1110'), ('2025-12-28', 1092, 'previous 8: 1079')]
+next draw: mean of last 8 = 1084, last 4 = 1121; combinations sold about 192961
