@@ -1,6 +1,6 @@
 # Loto 6: plan za 20 kombinacija
 
-**Ukratko:** igraj ovih 20 kombinacija u sljedećem kolu (nedjelja, 27. prosinca 2026., 104. kolo). Šansa za barem 100.000 EUR je 1 : 414.661, a s 20 slučajnih kombinacija 1 : 417.175. To je gotovo isto i nijedna metoda to ne može bitno promijeniti [D]. Stvarna je prednost u tome što dobitke dijeliš s manje ljudi: očekivani neto povrat na 5 EUR je 2,38 EUR umjesto 2,10 EUR [P]. Igra i dalje u prosjeku gubi. Za veći glavni dobitak više vrijedi euro uložen u Joker nego euro u kombinacije (dio 2).
+**Ukratko:** igraj ovih 20 kombinacija u sljedećem kolu (nedjelja, 27. prosinca 2026., 104. kolo). Šansa za barem 100.000 EUR je 1 : 414.661, a s 20 slučajnih kombinacija 1 : 417.175. To je gotovo isto i nijedna metoda to ne može bitno promijeniti [D]. Stvarna je prednost u tome što dobitke dijeliš s manje ljudi: očekivani neto povrat na 5 EUR je 2,38 EUR umjesto 2,10 EUR [P]. Igra i dalje u prosjeku gubi. Za veću **šansu** za barem 100.000 EUR euro uložen u Joker vrijedi dvostruko više od eura u kombinacijama, ali mu je glavni dobitak manji: 100.000 umjesto 150.000 EUR (dio 2).
 
 Oznake: **[D]** dokazano, **[I]** izračunato točno, **[P]** procijenjeno iz podataka, **[PR]** pretpostavljeno.
 
@@ -61,15 +61,15 @@ Oznake: **[D]** dokazano, **[I]** izračunato točno, **[P]** procijenjeno iz po
 | 4 kombinacije + 4 Jokera (2 listića) | 1 : 229.758 | 1,81 x |
 | Loto 7: 5 listića po 1 kombinacija, s Drugom šansom | 1 : 71.170 (raspon 1 : 23.734 – 1 : 91.933) | 5,8 x (4,5 – 17,5 x) |
 
-Ako ti je važna samo šansa za šesteroznamenkasti iznos, Loto 6 nije najbolja igra. Joker pritom ima manji iznos (100.000 umjesto 150.000 EUR). Račun za Loto 7 ovisi o pravilima Druge šanse koja znam samo iz posrednih izvora i o procjeni broja nedobitnih listića.
+Ako ti je važna samo šansa za šesteroznamenkasti iznos, Loto 6 nije najbolja igra. Red za Loto 7 najmanje je siguran. Prema posrednim izvorima u svakom se kolu izvlači jedan nedobitni listić, a njegov vlasnik može okrenuti kolo sreće na kojem 7 od 60 polja nosi 100.000 EUR. Šansa za to je zato 7/60 podijeljeno s brojem nedobitnih listića, koji procjenjujem na oko 40.400 (raspon 13.000–53.100). Raspon u tablici obuhvaća samo nesigurnost tog broja, ne i pravila.
 
 ## 3. Koje kolo
 
-**Sljedeće, 27. prosinca.** Zajamčeno je 150.000 EUR; u vlastitom fondu od 1. studenoga skupljeno je tek 64.104 EUR [I]. Fond 5+1 ima 4.483 EUR, pa vrijedi donja granica od 7.000 EUR [I]. Čekanje nekoliko kola ne donosi ništa.
+**Sljedeće, 27. prosinca.** Zajamčeno je 150.000 EUR; u vlastitom fondu od 1. studenoga skupljeno je tek oko 64.100 EUR. Fond 5+1 ima oko 4.480 EUR, pa vrijedi donja granica od 7.000 EUR. Te sam iznose rekonstruirao iz objavljenih isplata, ne iz objavljenog pravila [P]. Čekanje nekoliko kola ne donosi ništa.
 
-**Razina vrijedna čekanja je 200.000 EUR.** Tada i podijeljena šestica nosi 100.000 EUR: šansa raste na 1 : 407.318 (+1,8 %), a neto iznos na 147.285 EUR (+31 %). Strogo po tvom redoslijedu to je bolje kolo za uplatu. Preporučujem ipak sljedeće, jer ta razina ne može doći prije otprilike 18. travnja 2027., vjerojatnost da do nje dođe bez dobitnika je 47 %, prosječno čekanje je oko 70 kola, a korist je oko 0,09 EUR po uplati [P]. Ako ti se ne žuri, čekanje je opravdano, a iste kombinacije vrijede i tada (povrat manji za oko 0,3 %).
+**Razina vrijedna čekanja je 200.000 EUR.** Tada i podijeljena šestica nosi 100.000 EUR: šansa raste na 1 : 407.318 (+1,8 %), a neto iznos na 147.285 EUR (+31 %). Strogo po tvom redoslijedu to je bolje kolo za uplatu. Preporučujem ipak sljedeće, jer ta razina ne može doći prije otprilike 18. travnja 2027., vjerojatnost da do tada nitko ne pogodi šesticu je 48 %, prosječno čekanje je oko 68 kola, a korist je oko 0,09 EUR po uplati [P]. Ako ti se ne žuri, čekanje je opravdano, a iste kombinacije vrijede i tada (povrat manji za oko 0,3 %).
 
-Igra bi za ovaj plan bila na nuli tek pri jackpotu od oko 1,67 milijuna EUR prije poreza, a za slučajne kombinacije oko 1,84 milijuna [P]. Podatak 1,26 milijuna iz tvojih naputaka blizu je iznosu *nakon* poreza (1,29 milijuna).
+Igra bi za ovaj plan bila na nuli tek pri jackpotu od oko 1,69 milijuna EUR prije poreza, a za slučajne kombinacije oko 1,86 milijuna, uz današnju prodaju [P]. Podatak 1,26 milijuna iz tvojih naputaka blizu je iznosu *nakon* poreza (oko 1,31 milijun).
 
 ## 4. Što je donio koji pristup
 
@@ -81,16 +81,17 @@ Igra bi za ovaj plan bila na nuli tek pri jackpotu od oko 1,67 milijuna EUR prij
 | Projektivna ravnina reda 5 | gotovo jednako: povrat 2,384 EUR, ali 39,78 % za bilo koji dobitak |
 | Transverzalni dizajn TD(6,7) | slabije: 2,353 EUR, 40,92 % |
 | Simulirano kaljenje s točnom tablicom svih 8.145.060 kombinacija | najbolji rezultat, konačni skup |
-| Velika susjedstva s točnim popunjavanjem, vođena linearnim programom | do 0,2 % slabije od kaljenja; neovisna potvrda |
-| Linearni program (stupčasto generiranje) | dokazana gornja granica 2,4032 EUR po modelu; plan 2,3794 EUR, 1,0 % ispod |
+| Velika susjedstva s točnim popunjavanjem, vođena linearnim programom | 0,2–0,4 % slabije od kaljenja; neovisna potvrda |
+| Linearni program (stupčasto generiranje) | dokazana gornja granica 2,4032 EUR za skupove s najviše 1 zajedničkim brojem, uz tablicu isplata iz modela; plan 2,3794 EUR, 1,0 % ispod |
 | Najveća šansa za bilo koji dobitak | moguće 42,60 %, ali povrat pada na 2,25 EUR; zato nije odabrano |
 | Fizička pristranost kuglica (1.339 kola od 2010.) | ništa iskoristivo; brojevi su izvučeni čak ravnomjernije od očekivanog |
-| Vrući, hladni, zakašnjeli, parovi, Markov, strojno učenje (18 metoda, 639 kola) | ništa; najbolja z = 1,86, što se i slučajno dogodi u oko 30 % pokusa |
+| Vrući, hladni, zakašnjeli, parovi, Markov, strojno učenje (18 metoda, 639 kola) | ništa; najbolja z = 1,86, a tako dobar rezultat slučajno se pojavi u 42 % od 120 simuliranih povijesti (16 metoda bez modela sa stablima; ta dva su bila lošija od slučaja) |
+| Izostavljene kombinacije (194.620: prijašnji dobitni nizovi, pravilni razmaci, 4+ uzastopna broja i sl.) | oprez zbog omiljenih uzoraka; bez njih je gornja granica praktički ista (2,4033) |
 | Pravila oblika (zbroj, parnost, raspon…) | ništa; najmanji p = 0,063 od 11 pravila |
 | Raspored na listiću, desetice, završne znamenke kao model popularnosti | uglavnom pogoršavaju predviđanje; mreža od 11 stupaca pomaže malo i ušla je u dio modela |
 | Druga šansa | odnosi se samo na Loto 7; za Loto 6 nema učinka |
 
-Odluka o jednakosti: skupove čiji je očekivani povrat unutar 0,3 % najboljeg nađenog smatram jednakima, pa sam među njima uzeo najveću šansu za bilo koji dobitak. Traženje je stalo jer je rezultat 1,0 % ispod dokazane granice i jer tri različite metode s novim početnim točkama više ne daju bolje. Skup **nije** dokazano najbolji. Početne vrijednosti pretrage su iz kriptografskog generatora, pa drugi ne bi dobili isti skup.
+Odluka o jednakosti: skupove čiji je očekivani povrat unutar 0,3 % najboljeg nađenog smatram jednakima, pa sam među njima uzeo najveću šansu za bilo koji dobitak. Traženje je stalo jer je očekivani povrat 1,0 % ispod dokazane granice, a zajednička mjera (povrat i šansa za bilo koji dobitak) 0,6 % ispod svoje. Nakon odabira još 24 nova početka kaljenja, trostruko dulja, kao ni druge dvije metode, nisu dali bolji rezultat. Skup **nije** dokazano najbolji. Početne vrijednosti pretrage su iz kriptografskog generatora, pa drugi ne bi dobili isti skup.
 
 ## 5. Provjere, ograničenja i što potvrditi
 
@@ -106,7 +107,7 @@ vrsta      parovi C  parovi Python     ručno 20x    ishodi s barem 1: C        
 bilo koji dobitak: C 128.803.389 = Python 128.803.389 ishoda, 40.547903 %
 ```
 
-- Male lutrije (4 od 12 i 4 od 13), gdje su isprobani svi skupovi (68,6 odnosno 585,2 milijuna): prvi optimizator našao je najbolji u 5 od 5 pokusa, a kaljenje koje je dalo konačni skup u 6 od 6. U prvom pokusu kaljenje nije radilo jer su probne vrijednosti bile previše raspršene; prolazi s raspršenošću kakva je u stvarnoj igri.
+- Male lutrije (4 od 12 i 4 od 13), gdje su isprobani svi skupovi od 4 kombinacije s najviše 1 zajedničkim brojem (68,6 odnosno 585,2 milijuna): prvi optimizator našao je najbolji u 5 od 5 pokusa, a kaljenje koje je dalo konačni skup u 6 od 6. U prvom pokusu kaljenje nije radilo jer su probne vrijednosti bile previše raspršene; prolazi s raspršenošću kakva je u stvarnoj igri.
 - Model popularnosti na kolima koja nije vidio: nagib 1,03 za trojku i četvorku, 0,74 za peticu (razlike su zato stisnute). Kad se bira na jednoj polovici kola, na drugoj ostaje oko 90 % prednosti.
 - Stvarne isplate: u 309 kola plan bi trojku pogodio 140 puta uz prosječno 1,97 EUR, a prosjek svih kola je 1,79 EUR (+10,5 %). Od 4.000 slučajnih skupova najbolji ima +6,7 %. Ta su kola korištena i za model.
 - Raspodjela fonda (7 : 3 : 5) i rast fondova slažu se s objavljenim isplatama na nekoliko centi, osim u dva razdoblja u kojima podaci za jedno kolo nedostaju.

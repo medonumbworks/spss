@@ -20,4 +20,8 @@ Način: **O** = otvoreno izravno u ovoj sesiji; **T** = pročitano samo kroz ala
 | L14 | https://studenac.hr/documents/HL-ENG-loto_6.pdf | T | stariji letak: Loto 6 + dopunska igra Joker (cijena u kunama, zastarjela) |
 | L15 | https://geek.hr/jackpot/clanak/kada-su-loto-izvlacenja/ | T | uplata do 18:30 na dan izvlačenja, izvlačenje u 20:00 |
 | L16 | https://casino.hr/hrvatska-lutrija-loto-igre/ ; https://hrk.hr/druga-sansa-loto-7-kako-do-dobitka-od-100-tisuca-eura/ | T | Druga šansa opisana samo za Loto 7 |
+| L18 | https://geek.hr/jackpot/clanak/druga-sansa/ ; https://casino.hr/hrvatska-lutrija-loto-igre/ (citira pravila) | T | Loto 7: u svakom kolu izvlači se jedan uplatni broj među nedobitnim listićima; svaki listić ima svoj uplatni broj |
+| L19 | https://dalmatinskiportal.hr/hedonistika/loto-uz-sedam-jackpot-polja-do-100-000-eura/182255 ; https://kaportal.net.hr/aktualno/vijesti/1381677/ | T | Druga šansa: vlasnik izvučenog listića bira 150 EUR ili okreće kolo sreće sa 60 polja, od kojih 7 nosi 100.000 EUR (omjer 7/60 u src/alternatives.py odnosi se na polja kola, ne na učestalost izvlačenja) |
+| L20 | https://sib.net.hr/vijesti/osijek/1289138/ ; https://www.glasistre.hr/lifestyle/2026/11/11/u-istri-izvucen-loto-7-u-iznosu-od-23616591-eura-evo-gdje-ide-veliki-dobitak-1090266 | T | Loto 7: jedna kombinacija = 1 EUR (4 kola = 4 EUR); Druga šansa 100.000 EUR 24.10.2026.; zajamčena sedmica 1.000.000 EUR |
+| L21 | vlastita procjena iz ../loto7 (IZVJESTAJ.md, dio 5) | procjena | broj nedobitnih listića Loto 7 po kolu 40.437 (raspon 30.800–53.100; jedan recenzent 13.000) |
 | L17 | pretraga 27.12.2026. "Loto 6 jackpot nedjelja 27. prosinca 2026" | T | nije nađena potvrda iznosa baš za 27.12.; nije nađena ni promocija za Loto 6 |

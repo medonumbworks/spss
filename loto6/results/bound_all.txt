@@ -1,0 +1,1 @@
+bound without any exclusions, lam 0: 2.403344

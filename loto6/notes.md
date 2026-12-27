@@ -29,3 +29,5 @@
 - Doslovni E[neto | dobitak] najveći je za podskup projektivne ravnine (5,99 prema 5,88 EUR), ali samo zato što rjeđe dobiva pri istom ukupnom povratu → ne koristi se.
 - 60 s po sjemenu; sjeme iz `secrets` (results/seeds_T.txt).
 - sa.c na maloj lutriji: prvi test 4 od 13 nije dao rezultat jer su vrijednosti bile 8 puta raspršenije od stvarnih pa cijena beta (u EUR) nije bila dovoljna; s raspršenošću kao u stvarnoj tablici 6 od 6 točno (results/test_sa.txt)
+- Recenzija 1 (nova, samo zadatak + plan + izvori): kombinacije i sve točne šanse potvrđene. Ispravljeno: rečenica o Jokeru (šansa, ne iznos), jackpot za nulu uz dijeljenje 1,69/1,86 mil., čekanje 48 % i 68 kola (32 kola bez dobitnika, ne 33), 120 simulacija → 42 %, LNS 0,2–0,4 %, oznake [I]→[P] za rekonstruirane fondove, navedene izostavljene kombinacije. Primjedba o 7/60 bila je pogrešno shvaćena (polja kola sreće, ne učestalost), ali izvor je nedostajao → dodani L18–L21.
+- Zadnji krug (T4): 8 sjemena x 3 početka x 60 s, najbolji F 2,29250 < plan 2,29278 → stop.

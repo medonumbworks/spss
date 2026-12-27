@@ -17,4 +17,4 @@ test draws 639, chance level 0.8000 hits, standard error 0.0310
   markov     mean hits 0.7700  z -0.97  draws with >=4 hits 0 (chance 0.89)
   boosting   mean hits 0.7606  z -1.27  draws with >=4 hits 2 (chance 0.89)
   forest     mean hits 0.7074  z -2.99  draws with >=4 hits 0 (chance 0.89)
-best of the 16 non-tree methods: z +1.86; share of 20 fair simulated histories with a best z at least as large: 0.300
+best of the 16 non-tree methods: z +1.86; share of 120 fair simulated histories with a best z at least as large: 0.417

@@ -10,7 +10,7 @@ for pop,name in ((1.,'average ticket'),(.7876,'plan (popularity 0.788 from P(alo
         print("   jackpot %d: P(>=100,000 | hit) %.5f -> 20 combinations 1 in %.0f; expected net size of the jackpot win %.0f EUR (alone %.0f)"%(J,P,N6/20/P,nt,net(J)))
 print("levels: draws needed without a win, chance to get there, expected number of draws until the level is on offer (including restarts at zero pool)")
 for J in (150000,200000,250000,300000):
-    a=int(np.ceil(max(0,J-pool0)/(4*um))); b=int(np.ceil(J/(4*um))); pa=(1-q)**a; T0=(1-(1-q)**b)/q/(1-q)**b; Ta=(1-(1-q)**a)/q+(1-pa)*T0; print("   %d: %d draws (%.0f weeks), chance %.3f, expected wait %.0f draws (%.0f weeks)"%(J,a,a/2,pa,Ta,Ta/2))
+    a=int(np.ceil(max(0,J-pool0)/(4*um))); b=int(np.ceil(J/(4*um))); pa=(1-q)**(a-1); T0=(1-(1-q)**(b-1))/q/(1-q)**(b-1)+1; Ta=(1-(1-q)**(a-1))/q+pa+(1-pa)*T0; print("   %d: %d th draw from now (%.0f weeks), chance that nobody wins before it %.3f, expected wait %.0f draws (%.0f weeks)"%(J,a,a/2,pa,Ta,Ta/2))
 be=None
 import datetime as dt; a=int(np.ceil((200000-pool0)/(4*um))); x=[dt.date(2026,12,27)+dt.timedelta(i) for i in range(400)]; x=[y for y in x if y.weekday() in (3,6)]; print("first draw whose own pool can offer 200,000:",x[a-1] if a else x[0],"(draw number",a,"from 27 Dec 2026); 150,000 is passed at",x[int(np.ceil((150000-pool0)/(4*um)))-1])
 print("value of waiting for 200,000 per play (20 combinations): %.3f EUR"%(20/N6*(146000-111400)))

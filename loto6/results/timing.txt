@@ -12,9 +12,9 @@ plan (popularity 0.788 from P(alone) 0.98213)
    jackpot 300000: P(>=100,000 | hit) 1.00000 -> 20 combinations 1 in 407253; expected net size of the jackpot win 215403 EUR (alone 217285)
    jackpot 400000: P(>=100,000 | hit) 1.00000 -> 20 combinations 1 in 407253; expected net size of the jackpot win 284776 EUR (alone 287285)
 levels: draws needed without a win, chance to get there, expected number of draws until the level is on offer (including restarts at zero pool)
-   150000: 21 draws (10 weeks), chance 0.618, expected wait 38 draws (19 weeks)
-   200000: 33 draws (16 weeks), chance 0.470, expected wait 70 draws (35 weeks)
-   250000: 45 draws (22 weeks), chance 0.357, expected wait 112 draws (56 weeks)
-   300000: 57 draws (28 weeks), chance 0.271, expected wait 167 draws (84 weeks)
+   150000: 21 th draw from now (10 weeks), chance that nobody wins before it 0.633, expected wait 37 draws (19 weeks)
+   200000: 33 th draw from now (16 weeks), chance that nobody wins before it 0.481, expected wait 68 draws (34 weeks)
+   250000: 45 th draw from now (22 weeks), chance that nobody wins before it 0.365, expected wait 109 draws (55 weeks)
+   300000: 57 th draw from now (28 weeks), chance that nobody wins before it 0.278, expected wait 163 draws (82 weeks)
 first draw whose own pool can offer 200,000: 2027-04-18 (draw number 33 from 27 Dec 2026); 150,000 is passed at 2027-03-07
 value of waiting for 200,000 per play (20 combinations): 0.085 EUR

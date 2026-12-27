@@ -11,6 +11,9 @@ for _ in range(4000):
     for t in range(20): Z[t,rng.choice(45,6,replace=False)]=1
     h=X@Z.T; n=(h==3).sum(1); r.append((n*d.p3.values).sum()/n.sum()/d.p3.mean())
 r=np.array(r); print("same ratio for 4000 random sets of 20: mean %.3f sd %.3f, max %.3f"%(r.mean(),r.std(),r.max()))
-def net1(J): return 56285+.7*(J-70000)
+from value import net; from math import factorial
 o=json.load(open('results/final_table.json'))
-for k in ('plan','random'): z=o[k]; need=(5-(z['net']-z['parts']['6']))*N6/20; print(f"break-even {k}: net jackpot {need:,.0f}, before tax {(need-56285)/.7+70000:,.0f} EUR (alone, sales unchanged)")
+for k in ('plan','random'):
+    z=o[k]; lam=-np.log(z['alone']); need=(5-(z['net']-z['parts']['6']))*N6/20; f=lambda J: sum(np.exp(-lam)*lam**i/factorial(i)*float(net(J/(1+i))) for i in range(12)); lo,hi=1e5,1e7
+    for _ in range(80): m=(lo+hi)/2; lo,hi=(m,hi) if f(m)<need else (lo,m)
+    print(f"break-even {k}: expected net jackpot share {need:,.0f} EUR; jackpot before tax {lo:,.0f} EUR with sharing (P(alone) {z['alone']:.4f}), {(need-56285)/.7+70000:,.0f} if never shared; net of that jackpot {float(net(lo)):,.0f}")

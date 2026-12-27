@@ -7,7 +7,7 @@ def add(n,p,c): rows.append((n,p,c))
 add("Loto 6: 20 combinations",20*pt,5.); add("Loto 6: 16 combinations + 1 Joker",16*pt+pj,5.); add("Loto 6: 12 combinations + 2 Jokers",12*pt+2*pj,5.); add("Loto 6: 4 combinations + 4 Jokers (two slips with 2 each)",4*pt+4*pj,5.)
 add("Loto 6: 20 combinations + 1 Joker",20*pt+pj,6.); add("Loto 6: 20 combinations + 2 Jokers",20*pt+2*pj,7.)
 N7=comb(35,7); w7=sum(comb(7,k)*comb(28,7-k) for k in (4,5,6,7))
-# Loto 7 (7/35 + bonus from 28, 1 EUR): seven = 1,000,000; 6+1 = 7*1/ (N7*28)*28... = 7 draws x 1 of 28 bonus -> 7/N7 outcomes; the 6+1 prize has been >= 50,000, so only the seven is counted here
+# Loto 7 (7/35 + bonus from 28, 1 EUR per combination): seven = 1,000,000 EUR. Second chance: in every draw one losing slip is drawn; its owner may spin a wheel with 60 fields, 7 of them pay 100,000 EUR (sources L18-L21), so 7/60 is the wheel, not the frequency of the draw. The 6+1 prize is not counted.
 lose=.9224       # share of losing one-combination slips, 1-(sum of winning outcomes)/(N7*28)
 hand={"7":1,"6+1":7,"6":189,"5+1":567,"5":7371,"4+1":12285,"4":102375,"3+1":102375,"0+1":296010}; lose=1-sum(hand.values())/N7
 for S in (13000,40437,53100):
