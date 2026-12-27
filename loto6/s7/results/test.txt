@@ -1,0 +1,9 @@
+both win: counted 31470 formula 31470
+both win: counted 18040 formula 18040
+both win: counted 5500 formula 5500
+K 2 system 1 share<=3: true optimum 0.5085935 (cut-offs safe: True) annealing 0.5085935  OK
+K 3 system 1 share<=3: true optimum 0.5648977 (cut-offs safe: True) annealing 0.5648977  OK
+K 2 system 1 share<=1: true optimum 0.5059618 (cut-offs safe: False) annealing 0.5059618  OK
+K 3 system 0 share<=3: true optimum 0.1703845 (cut-offs safe: True) annealing 0.1703845  OK
+K 4 system 0 share<=3: true optimum 0.2267532 (cut-offs safe: True) annealing 0.2267532  OK
+K 3 system 0 share<=1: true optimum 0.1682093 (cut-offs safe: False) annealing 0.1682093  OK

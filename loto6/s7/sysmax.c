@@ -1,0 +1,6 @@
+// value of every 7-number system (sum of its 7 tickets), all C(45,7)=45,379,620; prints the best, writes all with value >= argv[2] (7 bytes each + float)
+#include <stdio.h>
+#include <stdlib.h>
+static long C[46][8]; int main(int c,char**v){ for(int n=0;n<46;n++){ C[n][0]=1; for(int k=1;k<8;k++) C[n][k]=n?C[n-1][k-1]+C[n-1][k]:0; } long ND=C[45][6]; float*V=malloc(ND*4); FILE*f=fopen(v[1],"rb"); if(fread(V,4,ND,f)!=(size_t)ND) return 2; fclose(f); float th=atof(v[2]); FILE*o=fopen(v[3],"wb"); double b=-1; long cnt=0,kept=0; int B[7]={0};
+ int a[7]; for(a[6]=6;a[6]<45;a[6]++)for(a[5]=5;a[5]<a[6];a[5]++)for(a[4]=4;a[4]<a[5];a[4]++)for(a[3]=3;a[3]<a[4];a[3]++)for(a[2]=2;a[2]<a[3];a[2]++)for(a[1]=1;a[1]<a[2];a[1]++)for(a[0]=0;a[0]<a[1];a[0]++){ double s=0; int bad=0; for(int d=0;d<7;d++){ long r=0; int j=1; for(int i=0;i<7;i++) if(i!=d) r+=C[a[i]][j++]; if(V[r]<0) bad=1; s+=V[r]; } cnt++; if(bad) continue; if(s>b){ b=s; for(int i=0;i<7;i++) B[i]=a[i]+1; } if(s>=th){ float x=s; unsigned char u[7]; for(int i=0;i<7;i++) u[i]=a[i]; fwrite(u,1,7,o); fwrite(&x,4,1,o); kept++; } }
+ fclose(o); printf("systems %ld best %.8f :",cnt,b); for(int i=0;i<7;i++) printf(" %d",B[i]); printf("  kept %ld\n",kept); return 0; }

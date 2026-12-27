@@ -1,0 +1,4 @@
+systems 45379620 best 0.39564316 : 14 15 36 37 38 40 41  kept 451
+candidates 150000 others <= 0.052548 ; systems 451 others <= 0.38800
+trivial bound 1.75610
+iterations 8947 proven upper bound TOP 1.73396

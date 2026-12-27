@@ -1,0 +1,4 @@
+tickets 31 draws 309
+3 hits: 210 times (expected 215.0); mean published prize when hit 2.045 EUR, average of all draws 1.787 EUR, ratio 1.144
+4 hits: 11 times (expected 13.1); mean published prize when hit 16.352 EUR, average of all draws 13.886 EUR, ratio 1.178
+5 hits: 0 expected 0.28

@@ -1,0 +1,5 @@
+plan {'3': 1.4194, '4': 0.7481, '5': 1.0908, '5+1': 0.1141, '6': 0.424} net 3.796 EUR of 7.75; top3 1.6288; given a top-3 hit 2059 EUR net, without the jackpot 1523
+random {'3': 1.2516, '4': 0.565, '5': 0.8399, '5+1': 0.112, '6': 0.4225} net 3.191 EUR of 7.75; top3 1.3745; given a top-3 hit 1737 EUR net, without the jackpot 1203
+plan sd over models: top3 0.067 net 0.112; top3 ratio plan/random 1.185
+P(>=100k) plan 1 in 267212, random 1 in 269145; alone 0.9833 / 0.9762
+mean net per winning tier-5 ticket: plan 1257, random 968

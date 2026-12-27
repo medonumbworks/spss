@@ -33,3 +33,4 @@
 - Zadnji krug (T4): 8 sjemena x 3 početka x 60 s, najbolji F 2,29250 < plan 2,29278 → stop.
 - Recenzija 2 (nova): kombinacije, točne šanse i preporuka potvrđene. Ispravljeno: 1,26 mil. je jackpot za nulu bez poreza i dijeljenja (1.257.654 EUR), a ne iznos nakon poreza; sporedna tablica koristi nezaokruženi 0,982134; oznake [D]/[I] u sažetku i uz stupac slučajnih; čekanje na 200.000 EUR spomenuto u sažetku.
 - Recenzija 3 (nova, zadnja): nijedna pogreška koja mijenja broj ili zaključak; dvije preširoke formulacije o dokazanim granicama ispravljene.
+- Novi zadatak 27.12.: 24 + sistem 7, cilj prva tri razreda → s7/ (plan.txt, IZVJESTAJ.md, check.py).
