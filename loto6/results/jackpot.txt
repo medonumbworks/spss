@@ -1,0 +1,51 @@
+jackpot wins:
+   2024-05-23 1 x 302381.05 
+   2025-03-30 1 x 380837.12 draws since last win 88, sum of u 94110.0, jackpot / sum = 4.0467
+   2025-04-06 1 x 150000.0 draws since last win 2, sum of u 2109.0, jackpot / sum = 71.1245
+   2025-09-21 1 x 198568.96 draws since last win 48, sum of u 49642.2, jackpot / sum = 4.0000
+   2026-03-29 1 x 229875.04 draws since last win 54, sum of u 57468.7, jackpot / sum = 4.0000
+   2026-11-01 1 x 255242.84 draws since last win 62, sum of u 63810.9, jackpot / sum = 4.0000
+draws after the last jackpot win 15 accumulated 4u = 64104 EUR
+5+1 wins:
+   2024-01-18 1 x 18341.1 pool 18341.10 
+   2024-02-01 1 x 7000.0 pool 7000.00 accumulated 1u 4108.84  difference to max(7000, acc) 0.00
+   2024-02-04 1 x 7000.0 pool 7000.00 accumulated 1u 1061.68  difference to max(7000, acc) 0.00
+   2024-02-18 1 x 7000.0 pool 7000.00 accumulated 1u 4264.19  difference to max(7000, acc) 0.00
+   2024-03-03 1 x 7000.0 pool 7000.00 accumulated 1u 4165.59  difference to max(7000, acc) 0.00
+   2024-04-04 2 x 4763.36 pool 9526.72 accumulated 1u nan  difference to max(7000, acc) 2526.72
+   2024-05-23 1 x 14426.52 pool 14426.52 accumulated 1u 14426.53  difference to max(7000, acc) -0.01
+   2024-06-09 1 x 7000.0 pool 7000.00 accumulated 1u 5098.99  difference to max(7000, acc) 0.00
+   2024-06-16 1 x 7000.0 pool 7000.00 accumulated 1u 2480.23  difference to max(7000, acc) 0.00
+   2024-07-07 1 x 7000.0 pool 7000.00 accumulated 1u 6320.48  difference to max(7000, acc) 0.00
+   2024-09-15 1 x 20033.75 pool 20033.75 accumulated 1u 20033.78  difference to max(7000, acc) -0.03
+   2024-10-24 1 x 11342.98 pool 11342.98 accumulated 1u 11342.98  difference to max(7000, acc) -0.00
+   2024-12-22 1 x 18512.62 pool 18512.62 accumulated 1u 17412.75  difference to max(7000, acc) 1099.87
+   2025-02-16 1 x 17645.35 pool 17645.35 accumulated 1u 17645.38  difference to max(7000, acc) -0.03
+   2025-02-20 1 x 7000.0 pool 7000.00 accumulated 1u 1211.89  difference to max(7000, acc) 0.00
+   2025-03-02 1 x 7000.0 pool 7000.00 accumulated 1u 3539.57  difference to max(7000, acc) 0.00
+   2025-05-25 1 x 25472.71 pool 25472.71 accumulated 1u 25472.69  difference to max(7000, acc) 0.02
+   2025-05-29 1 x 7000.0 pool 7000.00 accumulated 1u 1067.57  difference to max(7000, acc) 0.00
+   2025-07-10 1 x 12099.55 pool 12099.55 accumulated 1u 12099.56  difference to max(7000, acc) -0.01
+   2025-08-17 1 x 11460.67 pool 11460.67 accumulated 1u 11460.66  difference to max(7000, acc) 0.01
+   2025-09-21 1 x 10674.63 pool 10674.63 accumulated 1u 10674.61  difference to max(7000, acc) 0.02
+   2025-09-25 2 x 3500.0 pool 7000.00 accumulated 1u 1033.52  difference to max(7000, acc) 0.00
+   2025-09-28 1 x 7000.0 pool 7000.00 accumulated 1u 1046.96  difference to max(7000, acc) 0.00
+   2025-10-05 1 x 7000.0 pool 7000.00 accumulated 1u 2072.34  difference to max(7000, acc) 0.00
+   2025-10-09 1 x 7000.0 pool 7000.00 accumulated 1u 1075.36  difference to max(7000, acc) 0.00
+   2025-11-06 1 x 8257.52 pool 8257.52 accumulated 1u 8257.52  difference to max(7000, acc) -0.00
+   2025-11-16 1 x 7000.0 pool 7000.00 accumulated 1u 3202.46  difference to max(7000, acc) 0.00
+   2025-11-27 1 x 7000.0 pool 7000.00 accumulated 1u 3056.07  difference to max(7000, acc) 0.00
+   2025-12-07 1 x 7000.0 pool 7000.00 accumulated 1u 3169.59  difference to max(7000, acc) 0.00
+   2025-12-25 1 x 7000.0 pool 7000.00 accumulated 1u 5463.73  difference to max(7000, acc) 0.00
+   2025-12-28 1 x 7000.0 pool 7000.00 accumulated 1u 1092.38  difference to max(7000, acc) 0.00
+   2026-04-05 1 x 30109.48 pool 30109.48 accumulated 1u 30109.44  difference to max(7000, acc) 0.04
+   2026-05-07 1 x 9290.1 pool 9290.10 accumulated 1u 9290.15  difference to max(7000, acc) -0.05
+   2026-06-04 1 x 8021.11 pool 8021.11 accumulated 1u 8021.12  difference to max(7000, acc) -0.01
+   2026-06-11 1 x 7000.0 pool 7000.00 accumulated 1u 2069.29  difference to max(7000, acc) 0.00
+   2026-07-30 1 x 14250.24 pool 14250.24 accumulated 1u 14250.33  difference to max(7000, acc) -0.09
+   2026-08-30 2 x 4524.71 pool 9049.42 accumulated 1u 9049.37  difference to max(7000, acc) 0.05
+   2026-09-17 1 x 7000.0 pool 7000.00 accumulated 1u 5395.06  difference to max(7000, acc) 0.00
+   2026-09-24 1 x 7000.0 pool 7000.00 accumulated 1u 2103.03  difference to max(7000, acc) 0.00
+   2026-12-10 1 x 23065.2 pool 23065.20 accumulated 1u 23065.24  difference to max(7000, acc) -0.04
+accumulated since the last 5+1 win: 4483 in 4 draws
+number of winners of tier 6 per draw: [304, 6] tier 5+1: [270, 37, 3]

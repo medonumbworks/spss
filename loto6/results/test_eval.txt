@@ -1,0 +1,16 @@
+PASS one combination: 1, 6, 228, 11,115, 182,780 draws (x 39 bonus numbers) in C and Python
+PASS 8,145,060 x 39 = 317,657,340 outcomes
+PASS C = Python for 20 random (20 tickets), any prize 37.2829 %
+PASS    hit pairs = 20 x single combination
+PASS C = Python for 20 inside 9 numbers (heavy overlap) (20 tickets), any prize 8.3948 %
+PASS    hit pairs = 20 x single combination
+PASS C = Python for wheel: 7 of 7 numbers (7 tickets), any prize 3.9370 %
+PASS    hit pairs = 7 x single combination
+PASS C = Python for 5 common numbers (20 tickets), any prize 11.8868 %
+PASS    hit pairs = 20 x single combination
+PASS C = Python for 20 inside 14 numbers (20 tickets), any prize 20.3902 %
+PASS    hit pairs = 20 x single combination
+PASS    20 different tickets: jackpot 20 draws
+PASS pair with 0 common numbers: 400 draws win twice (by hand 400)
+PASS pair with 1 common numbers: 3700 draws win twice (by hand 3700)
+ALL PASS

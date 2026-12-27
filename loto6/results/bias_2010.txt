@@ -1,0 +1,16 @@
+draws 1339 2010-01-03 2026-12-24 simulations 1500
+  numbers_chi2  observed    23.907  fair    43.772 +-   9.282  p = 0.005
+  bonus_chi2    observed    26.157  fair    43.365 +-   9.376  p = 0.037
+  pairs_chi2    observed   890.037  fair   976.178 +-  56.010  p = 0.101
+  max_count     observed   201.000  fair   206.761 +-   5.851  p = 0.368
+  min_count     observed   163.000  fair   151.447 +-   5.201  p = 0.005
+  repeat_mean   observed     0.800  fair     0.800 +-   0.022  p = 1.000
+  repeat_var    observed     0.584  fair     0.614 +-   0.024  p = 0.204
+  repeat3plus   observed    31.000  fair    31.760 +-   5.510  p = 0.993
+  lag_max       observed     0.844  fair     0.834 +-   0.013  p = 0.439
+  lag_min       observed     0.763  fair     0.767 +-   0.012  p = 0.671
+  half_corr     observed    -0.326  fair    -0.002 +-   0.153  p = 0.024
+  neighbours    observed     0.671  fair     0.667 +-   0.020  p = 0.807
+  sum_mean      observed   132.215  fair   132.010 +-   0.808  p = 0.801
+  sum_var       observed   887.495  fair   897.180 +-  33.450  p = 0.784
+  most drawn [(35, 201), (37, 199), (15, 197), (19, 195), (32, 189), (13, 187)] least [(28, 166), (27, 166), (42, 164), (40, 164), (38, 164), (7, 163)] expected 178.5

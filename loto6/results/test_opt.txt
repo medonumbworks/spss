@@ -1,0 +1,6 @@
+PASS 4 of 12, prize from 3 hits, lam 0.0: best of all 68,607,000 sets 4.395258, optimiser 4.395258
+PASS 4 of 12, prize from 3 hits, lam 0.002: best of all 68,607,000 sets 4.677900, optimiser 4.677900
+PASS 4 of 12, prize from 3 hits, lam 0.01: best of all 68,607,000 sets 5.762527, optimiser 5.762527
+PASS 4 of 13, prize from 2 hits, lam 0.001: best of all 585,184,600 sets 5.064738, optimiser 5.064738
+PASS 4 of 13, prize from 2 hits, lam 0.004: best of all 585,184,600 sets 6.956206, optimiser 6.956206
+ALL PASS

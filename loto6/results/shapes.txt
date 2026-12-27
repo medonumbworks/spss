@@ -1,0 +1,12 @@
+  sum 110-160            all combinations  59.37 %   draws  60.19 %   p = 0.559
+  odd 2-4                all combinations  81.32 %   draws  79.31 %   p = 0.063
+  no neighbours          all combinations  47.13 %   draws  47.65 %   p = 0.702
+  2+ neighbour pairs     all combinations  12.48 %   draws  13.59 %   p = 0.215
+  all <=31               all combinations   9.04 %   draws   7.99 %   p = 0.198
+  low (<=22) 2-4         all combinations  81.32 %   draws  81.78 %   p = 0.700
+  5 of 5 ninths          all combinations  14.50 %   draws  15.09 %   p = 0.535
+  <=3 ninths             all combinations  31.80 %   draws  30.55 %   p = 0.333
+  different last digits  all combinations  20.97 %   draws  22.63 %   p = 0.140
+  range >=30             all combinations  70.84 %   draws  70.05 %   p = 0.528
+  has 7                  all combinations  13.33 %   draws  12.17 %   p = 0.228
+smallest p of 11 rules: 0.063, Bonferroni 0.694
