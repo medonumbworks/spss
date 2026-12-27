@@ -1,0 +1,8 @@
+plan {'net': 2.379287, 'net_sd': 0.04192, 'alone': 0.982134, 'alone_sd': 0.001613, 'p100': 2e-06, 'pany': 0.405479, 'per_win': 4.991355, 'net_given_win': 5.867842, 'mean3': 1.960145, 'mean4': 16.287952, 'mean5': 1249.212177, 'parts': {'6': 0.2734, '5+1': 0.0822, '5': 0.6994, '4': 0.4445, '3': 0.8797}}
+random {'net': 2.09595, 'alone': 0.976215, 'p100': 2e-06, 'pany': 0.382734, 'per_win': 4.39696, 'parts': {'6': 0.2726, '5+1': 0.081, '5': 0.5697, '4': 0.3653, '3': 0.8074}, 'mean3': 1.798896, 'mean4': 13.384816, 'mean5': 1017.518628}
+                               cost      P(>=100k)       1 in  any prize    net EUR
+random                            5   2.397073e-06     417175    38.273% (38.273% different last digits)    2.096  = 41.9 % of the cost
+plan                              5   2.411606e-06     414661    40.548% (40.548% different last digits)    2.379  = 47.6 % of the cost
+plan + 1 Joker                    6   3.379145e-06     295933    46.493% (46.493% different last digits)    2.923  = 48.7 % of the cost
+plan + 2 Jokers                   7   4.346683e-06     230060    51.844% (52.438% different last digits)    3.467  = 49.5 % of the cost
+break-even jackpot before tax for 5 EUR on the plan: other tiers 2.106 EUR net -> net jackpot needed 1178637 -> before tax about 1673360 EUR

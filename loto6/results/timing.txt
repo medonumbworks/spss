@@ -5,15 +5,16 @@ average ticket
    jackpot 250000: P(>=100,000 | hit) 0.99974 -> 20 combinations 1 in 407358; expected net size of the jackpot win 180297 EUR (alone 182285)
    jackpot 300000: P(>=100,000 | hit) 1.00000 -> 20 combinations 1 in 407254; expected net size of the jackpot win 214900 EUR (alone 217285)
    jackpot 400000: P(>=100,000 | hit) 1.00000 -> 20 combinations 1 in 407253; expected net size of the jackpot win 284105 EUR (alone 287285)
-plan (popularity 0.45)
-   jackpot 150000: P(>=100,000 | hit) 0.98975 -> 20 combinations 1 in 411469; expected net size of the jackpot win 111746 EUR (alone 112285)
-   jackpot 200000: P(>=100,000 | hit) 0.99995 -> 20 combinations 1 in 407274; expected net size of the jackpot win 146566 EUR (alone 147285)
-   jackpot 250000: P(>=100,000 | hit) 0.99995 -> 20 combinations 1 in 407274; expected net size of the jackpot win 181387 EUR (alone 182285)
-   jackpot 300000: P(>=100,000 | hit) 1.00000 -> 20 combinations 1 in 407253; expected net size of the jackpot win 216207 EUR (alone 217285)
-   jackpot 400000: P(>=100,000 | hit) 1.00000 -> 20 combinations 1 in 407253; expected net size of the jackpot win 285848 EUR (alone 287285)
+plan (popularity 0.788 from P(alone) 0.98213)
+   jackpot 150000: P(>=100,000 | hit) 0.98213 -> 20 combinations 1 in 414661; expected net size of the jackpot win 111344 EUR (alone 112285)
+   jackpot 200000: P(>=100,000 | hit) 0.99984 -> 20 combinations 1 in 407318; expected net size of the jackpot win 146031 EUR (alone 147285)
+   jackpot 250000: P(>=100,000 | hit) 0.99984 -> 20 combinations 1 in 407318; expected net size of the jackpot win 180717 EUR (alone 182285)
+   jackpot 300000: P(>=100,000 | hit) 1.00000 -> 20 combinations 1 in 407253; expected net size of the jackpot win 215403 EUR (alone 217285)
+   jackpot 400000: P(>=100,000 | hit) 1.00000 -> 20 combinations 1 in 407253; expected net size of the jackpot win 284776 EUR (alone 287285)
 levels: draws needed without a win, chance to get there, expected number of draws until the level is on offer (including restarts at zero pool)
    150000: 21 draws (10 weeks), chance 0.618, expected wait 38 draws (19 weeks)
    200000: 33 draws (16 weeks), chance 0.470, expected wait 70 draws (35 weeks)
    250000: 45 draws (22 weeks), chance 0.357, expected wait 112 draws (56 weeks)
    300000: 57 draws (28 weeks), chance 0.271, expected wait 167 draws (84 weeks)
-jackpot that would make a 0.25 EUR ticket break even after tax with the other tiers as now: see results/final
+first draw whose own pool can offer 200,000: 2027-04-18 (draw number 33 from 27 Dec 2026); 150,000 is passed at 2027-03-07
+value of waiting for 200,000 per play (20 combinations): 0.085 EUR

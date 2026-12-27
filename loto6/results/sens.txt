@@ -1,0 +1,4 @@
+as planned: net 2.3893 EUR, P(alone) 0.9817
+last draw other numbers (as if 20 Dec was the last draw): net 2.3822 EUR, P(alone) 0.9817
+sales 15 % lower: net 2.3855 EUR, P(alone) 0.9845
+sales 30 % higher: net 2.3941 EUR, P(alone) 0.9763

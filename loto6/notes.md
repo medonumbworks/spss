@@ -28,3 +28,4 @@
 - Kriterij 1: skup s najmanje popularnim kombinacijama bez uvjeta preklapanja ima P(sam | šestica) 0,9837, plan 0,982 (razlika 0,17 %, manja od nesigurnosti modela 0,25 %) → smatra se jednakim; zadržava se preklapanje ≤ 1 zbog kriterija 2.
 - Doslovni E[neto | dobitak] najveći je za podskup projektivne ravnine (5,99 prema 5,88 EUR), ali samo zato što rjeđe dobiva pri istom ukupnom povratu → ne koristi se.
 - 60 s po sjemenu; sjeme iz `secrets` (results/seeds_T.txt).
+- sa.c na maloj lutriji: prvi test 4 od 13 nije dao rezultat jer su vrijednosti bile 8 puta raspršenije od stvarnih pa cijena beta (u EUR) nije bila dovoljna; s raspršenošću kao u stvarnoj tablici 6 od 6 točno (results/test_sa.txt)

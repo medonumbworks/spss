@@ -1,0 +1,7 @@
+PASS 4 of 12, price per shared number 0.0: best of all 68,607,000 sets 0.450858, search from two seeds [0.45085779, 0.45085779]
+PASS 4 of 12, price per shared number 0.0005: best of all 68,607,000 sets 0.446076, search from two seeds [0.44607641, 0.44607641]
+PASS 4 of 12, price per shared number 0.002: best of all 68,607,000 sets 0.444068, search from two seeds [0.44406821, 0.44406821]
+PASS 4 of 13, price per shared number 0.0: best of all 585,184,600 sets 0.450062, search from two seeds [0.45006167, 0.45006167]
+PASS 4 of 13, price per shared number 0.0005: best of all 585,184,600 sets 0.439851, search from two seeds [0.43985075, 0.43985075]
+PASS 4 of 13, price per shared number 0.002: best of all 585,184,600 sets 0.460711, search from two seeds [0.46071087, 0.46071087]
+ALL PASS
